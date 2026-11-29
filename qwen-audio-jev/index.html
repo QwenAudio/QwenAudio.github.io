@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="试听 Qwen-Audio-Jev 的音频决策样本，查看 Choice、Noul、Score 的预测与 Tiny 流式记录。">
+  <title>Qwen-Audio-Jev · 音频决策演示</title>
+  <link rel="icon" href="assets/logo.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="demo-data.js"></script>
+  <script defer src="stream-data.js"></script>
+  <script defer src="language.js"></script>
+  <script defer src="assets/tour-waveforms.js"></script>
+  <script defer src="tour.js"></script>
+  <script defer src="sample-language.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#demos"><span data-en="Skip to demos">跳至演示</span></a>
+  <header><div class="shell topbar">
+    <a href="#top" class="brand"><img src="assets/logo.svg" alt="">Qwen-Audio-Jev</a>
+    <nav aria-label="主导航" data-aria-en="Main navigation"><a href="#overview"><span data-en="Overview">项目概览</span></a><a href="#models"><span data-en="Models">模型家族</span></a><a href="#demos"><span data-en="Demos">效果演示</span></a></nav>
+    <a class="report-link" href="https://arxiv.org/abs/2610.21614" target="_blank" rel="noreferrer"><span aria-hidden="true">▤</span> <span data-en="Report">技术报告</span></a>
+    <div class="languages" role="group" aria-label="页面语言" data-aria-en="Page language"><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="zh" lang="zh-CN">中文</button></div>
+  </div></header>
+  <main>
+    <section class="hero" id="overview">
+      <div class="shell hero-grid">
+        <div class="intro">
+          <h1>Qwen-Audio<span>-Jev</span></h1>
+          <h2><span data-en="A unified interface for audio decisions">统一的音频决策接口</span></h2>
+          <p><span data-en="Qwen-Audio-Jev is a unified audio decision model that supports selection, binary judgment and scoring through three interfaces: Choice, Noul and Score. Given audio, a natural-language question and answer specifications, its dedicated decision head directly outputs a probability distribution or numerical score, without autoregressive answer generation.">Qwen-Audio-Jev 是面向音频理解的统一决策模型，通过 Choice、Noul 和 Score 三种接口支持选择、二元判断与评分。模型以音频、自然语言问题和答案规范为输入，通过专用决策头直接输出概率分布或数值评分，无需自回归生成答案。</span></p>
+          <div class="actions"><a class="button primary" href="#demos"><i class="play-icon"></i> <span data-en="Explore demos">探索效果演示</span></a><a class="button outline" href="#models"><span data-en="Meet the models">了解模型</span></a></div>
+        </div>
+        <section id="tour" class="tour" aria-label="能力概览动画" data-aria-en="Animated capability overview">
+          <div class="tour-head"><span class="tour-index" id="tour-index">01 / 04</span><span id="tour-type"></span></div>
+          <div id="scene-content"></div>
+          <div class="tour-controls"><div class="tour-scenes" id="tour-scenes"></div><button id="tour-toggle" type="button"></button><button id="tour-replay" type="button" aria-label="重播本幕" data-aria-en="Replay scene">↻</button></div>
+          <div class="tour-progress" aria-hidden="true"><i id="tour-progress"></i></div>
+        </section>
+      </div>
+      <div class="shell primitive-strip" aria-label="选择演示类型" data-aria-en="Choose a demo type">
+        <a href="#demos" data-jump="choice"><span class="primitive-mark choice-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span><strong><span data-en="Choice">选择</span></strong><small><span data-en="Probability across candidates">候选项概率分布</span></small></span></a>
+        <a href="#demos" data-jump="noul"><span class="primitive-mark noul-mark" aria-hidden="true"><i></i><i></i></span><span><strong><span data-en="Noul">判断</span></strong><small><span data-en="Probability of a proposition">命题成立概率</span></small></span></a>
+        <a href="#demos" data-jump="score"><span class="primitive-mark score-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span><strong><span data-en="Score">评分</span></strong><small><span data-en="Rating distribution and expectation">等级分布与期望值</span></small></span></a>
+      </div>
+    </section>
+    <section id="models" class="shell section">
+      <div class="section-title"><h2><span data-en="Model family">模型家族</span></h2></div>
+      <div class="model-grid">
+        <article>
+          <span class="model-label"><span data-en="Non-streaming decisions only">仅支持非流式决策</span></span>
+          <h3>Qwen-Audio-Jev-Base</h3>
+          <p><span data-en="A full-attention audio encoder supports selection, judgment and scoring on complete recordings.">使用全注意力音频编码器，对完整录音进行选择、判断和评分。</span></p>
+          <dl class="model-spec">
+            <dt><span data-en="Language model">语言模型</span></dt><dd>Qwen3.5-35B-A3B</dd>
+            <dt><span data-en="Audio encoder parameters">音频编码器参数量</span></dt><dd>≈0.636B</dd>
+          </dl>
+        </article>
+        <article>
+          <span class="model-label"><span data-en="Non-streaming and streaming decisions">支持非流式与流式决策</span></span>
+          <h3>Qwen-Audio-Jev-Tiny</h3>
+          <p><span data-en="Local attention over 160 ms supports both full-clip and streaming decisions.">使用 160 毫秒局部注意力，既能处理完整录音，也能随音频更新判断。</span></p>
+          <dl class="model-spec">
+            <dt><span data-en="Language model">语言模型</span></dt><dd>Qwen3.5-0.8B</dd>
+            <dt><span data-en="Audio encoder parameters">音频编码器参数量</span></dt><dd>≈0.16B</dd>
+          </dl>
+        </article>
+      </div>
+      <div class="benchmarks" id="benchmarks">
+        <h3><span data-en="Benchmark results">基准评测</span></h3>
+        <div class="switches bench-switches" role="group" aria-label="评测任务" data-aria-en="Benchmark task">
+          <button type="button" data-benchmark="choice" aria-controls="bench-choice" aria-pressed="true"><span data-en="Choice">选择</span></button>
+          <button type="button" data-benchmark="noul" aria-controls="bench-noul" aria-pressed="false"><span data-en="Noul">判断</span></button>
+          <button type="button" data-benchmark="score" aria-controls="bench-score" aria-pressed="false"><span data-en="Score">评分</span></button>
+          <button type="button" data-benchmark="stream" aria-controls="bench-stream" aria-pressed="false"><span data-en="Streaming decisions">流式决策</span></button>
+        </div>
+        <article class="bench-panel" id="bench-choice">
+          <div class="bench-heading"><h4 id="bench-choice-title"><span data-en="Acoustic classification and audio QA">声学分类与音频问答</span></h4></div>
+          <div class="bench-scroll" tabindex="0" role="region" aria-labelledby="bench-choice-title">
+            <table aria-labelledby="bench-choice-title">
+            <thead><tr><th rowspan="2" scope="col"><span data-en="Benchmark">基准</span></th><th colspan="2" scope="colgroup"><span data-en="Accuracy">准确率</span> % ↑</th><th colspan="2" scope="colgroup"><span data-en="Macro-F1">宏平均 F1</span> % ↑</th></tr>
+              <tr><th scope="col">Base</th><th scope="col">Tiny</th><th scope="col">Base</th><th scope="col">Tiny</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">CochlScene</th><td>79.16</td><td>78.24</td><td>78.96</td><td>78.08</td></tr>
+              <tr><th scope="row">NSynth</th><td>73.44</td><td>77.20</td><td>73.48</td><td>78.14</td></tr>
+              <tr><th scope="row">NonSpeech7k</th><td>92.69</td><td>92.41</td><td>92.35</td><td>92.55</td></tr>
+              <tr><th scope="row">DiDiSpeech</th><td>100.00</td><td>100.00</td><td>100.00</td><td>100.00</td></tr>
+              <tr><th scope="row">MELD</th><td>56.85</td><td>53.93</td><td>38.84</td><td>33.24</td></tr>
+              <tr><th scope="row">MMAU</th><td>79.23</td><td>71.79</td><td>–</td><td>–</td></tr>
+              <tr><th scope="row">MMSU</th><td>82.38</td><td>66.58</td><td>–</td><td>–</td></tr>
+              <tr><th scope="row">MMAR</th><td>67.70</td><td>52.90</td><td>–</td><td>–</td></tr>
+              <tr><th scope="row">UrbanSound8K</th><td>64.55</td><td>65.17</td><td>59.80</td><td>59.51</td></tr>
+              <tr><th scope="row"><span data-en="LibriSpeech gender">LibriSpeech 性别</span></th><td>98.93</td><td>98.59</td><td>98.93</td><td>98.58</td></tr>
+              <tr><th scope="row">MINDS-14</th><td>82.88</td><td>46.41</td><td>83.33</td><td>44.00</td></tr>
+              <tr><th scope="row">Speech Commands v2</th><td>93.48</td><td>83.15</td><td>93.30</td><td>78.88</td></tr>
+              <tr><th scope="row">FLEURS-20</th><td>99.10</td><td>40.10</td><td>99.10</td><td>36.34</td></tr>
+              <tr><th scope="row">Samrómur-Age</th><td>67.50</td><td>55.50</td><td>68.17</td><td>52.91</td></tr>
+            </tbody>
+            </table>
+          </div>
+        </article>
+        <article class="bench-panel" id="bench-noul" hidden>
+          <div class="bench-heading"><h4 id="bench-noul-title"><span data-en="Speaker verification and audio judgments">说话人验证与音频判断</span></h4></div>
+          <div class="bench-scroll" tabindex="0" role="region" aria-labelledby="bench-noul-title">
+            <table aria-labelledby="bench-noul-title">
+            <thead><tr><th rowspan="2" scope="col"><span data-en="Benchmark">基准</span></th><th colspan="2" scope="colgroup"><span data-en="Accuracy">准确率</span> % ↑</th><th colspan="2" scope="colgroup"><span data-en="ROC AUC">ROC AUC</span> % ↑</th><th colspan="2" scope="colgroup"><span data-en="EER">等错误率</span> % ↓</th><th colspan="2" scope="colgroup"><span data-en="Brier">Brier 分数</span> ↓</th></tr>
+              <tr><th scope="col">Base</th><th scope="col">Tiny</th><th scope="col">Base</th><th scope="col">Tiny</th><th scope="col">Base</th><th scope="col">Tiny</th><th scope="col">Base</th><th scope="col">Tiny</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">VoxCeleb1-O</th><td>94.20</td><td>93.23</td><td>98.41</td><td>98.01</td><td>5.66</td><td>6.85</td><td>0.0471</td><td>0.0532</td></tr>
+              <tr><th scope="row">Clotho-AQA</th><td>77.14</td><td>69.67</td><td>84.14</td><td>77.00</td><td>22.36</td><td>29.28</td><td>0.1759</td><td>0.2344</td></tr>
+              <tr><th scope="row">PodSarc</th><td>99.86</td><td>99.86</td><td>100.00</td><td>99.98</td><td>0.13</td><td>0.23</td><td>0.0010</td><td>0.0014</td></tr>
+              <tr><th scope="row"><span data-en="In-the-Wild synthetic speech detection">In-the-Wild 合成音检测</span></th><td>69.04</td><td>69.46</td><td>72.55</td><td>78.70</td><td>33.36</td><td>27.94</td><td>0.2276</td><td>0.2029</td></tr>
+              <tr><th scope="row"><span data-en="AMI segment-level speech activity">AMI 段级语音活动</span></th><td>93.70</td><td>91.30</td><td>98.49</td><td>96.36</td><td>5.20</td><td>8.40</td><td>0.0474</td><td>0.0743</td></tr>
+              <tr><th scope="row"><span data-en="AMI speech overlap">AMI 重叠语音</span></th><td>89.80</td><td>86.90</td><td>94.68</td><td>94.83</td><td>10.00</td><td>11.40</td><td>0.0910</td><td>0.1163</td></tr>
+              <tr><th scope="row">Smart Turn v3.2</th><td>96.39</td><td>95.49</td><td>99.20</td><td>99.00</td><td>3.65</td><td>4.57</td><td>0.0314</td><td>0.0379</td></tr>
+            </tbody>
+            </table>
+          </div>
+          <p class="bench-note"><span data-en="Brier scores use the 0–1 scale.">Brier 分数范围为 0–1。</span></p>
+        </article>
+        <article class="bench-panel" id="bench-score" hidden>
+          <div class="bench-heading"><h4 id="bench-score-title"><span data-en="Agreement with human ratings">模型评分与人工评分的一致性</span></h4></div>
+          <div class="bench-scroll" tabindex="0" role="region" aria-labelledby="bench-score-title">
+            <table aria-labelledby="bench-score-title">
+            <thead><tr><th rowspan="2" scope="col"><span data-en="Benchmark">基准</span></th><th colspan="2" scope="colgroup"><span data-en="MAE">MAE</span> ↓</th><th colspan="2" scope="colgroup"><span data-en="RMSE">RMSE</span> ↓</th><th colspan="2" scope="colgroup"><span data-en="Pearson">Pearson</span> ↑</th><th colspan="2" scope="colgroup"><span data-en="Spearman">Spearman</span> ↑</th></tr>
+              <tr><th scope="col">Base</th><th scope="col">Tiny</th><th scope="col">Base</th><th scope="col">Tiny</th><th scope="col">Base</th><th scope="col">Tiny</th><th scope="col">Base</th><th scope="col">Tiny</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span data-en="NISQA overall">NISQA 整体音质</span></th><td>0.1110</td><td>0.1090</td><td>0.1405</td><td>0.1402</td><td>0.8164</td><td>0.8057</td><td>0.8113</td><td>0.7824</td></tr>
+              <tr><th scope="row"><span data-en="NISQA noisiness">NISQA 噪声</span></th><td>0.1464</td><td>0.1468</td><td>0.1898</td><td>0.1856</td><td>0.6689</td><td>0.7253</td><td>0.7074</td><td>0.7581</td></tr>
+              <tr><th scope="row"><span data-en="NISQA coloration">NISQA 音色失真</span></th><td>0.0994</td><td>0.1035</td><td>0.1286</td><td>0.1324</td><td>0.7823</td><td>0.7684</td><td>0.7893</td><td>0.7413</td></tr>
+              <tr><th scope="row"><span data-en="NISQA discontinuity">NISQA 断续</span></th><td>0.1202</td><td>0.1040</td><td>0.1523</td><td>0.1333</td><td>0.8513</td><td>0.8617</td><td>0.8002</td><td>0.8328</td></tr>
+              <tr><th scope="row"><span data-en="NISQA loudness">NISQA 响度</span></th><td>0.1472</td><td>0.1443</td><td>0.1749</td><td>0.1731</td><td>0.7355</td><td>0.7153</td><td>0.6944</td><td>0.6963</td></tr>
+              <tr><th scope="row">VoiceMOS/BVCC</th><td>0.0969</td><td>0.0918</td><td>0.1222</td><td>0.1178</td><td>0.8673</td><td>0.8785</td><td>0.8616</td><td>0.8734</td></tr>
+              <tr><th scope="row"><span data-en="SpeechOcean762 accuracy">SpeechOcean762 发音准确度</span></th><td>0.2164</td><td>0.1572</td><td>0.2369</td><td>0.1810</td><td>0.4117</td><td>0.3291</td><td>0.4266</td><td>0.3499</td></tr>
+              <tr><th scope="row"><span data-en="SpeechOcean762 fluency">SpeechOcean762 流畅度</span></th><td>0.1612</td><td>0.0979</td><td>0.1866</td><td>0.1288</td><td>0.3906</td><td>0.4299</td><td>0.3747</td><td>0.4654</td></tr>
+              <tr><th scope="row"><span data-en="SpeechOcean762 prosody">SpeechOcean762 韵律</span></th><td>0.1885</td><td>0.1212</td><td>0.2143</td><td>0.1445</td><td>0.3249</td><td>0.4025</td><td>0.3110</td><td>0.4196</td></tr>
+              <tr><th scope="row"><span data-en="TMHINT-QI intelligibility">TMHINT-QI 可懂度</span></th><td>0.1959</td><td>0.2340</td><td>0.2315</td><td>0.2813</td><td>0.6085</td><td>0.6415</td><td>0.6288</td><td>0.6767</td></tr>
+            </tbody>
+            </table>
+          </div>
+          <p class="bench-note"><span data-en="MAE and RMSE use ratings normalized to 0–1.">MAE 和 RMSE 按 0–1 归一化评分计算。</span></p>
+        </article>
+        <article class="bench-panel" id="bench-stream" hidden>
+          <div class="bench-heading"><h4 id="bench-stream-title"><span data-en="Speech activity and rolling SNR">语音活动检测与滚动信噪比</span></h4></div>
+          <div class="bench-scroll" tabindex="0" role="region" aria-labelledby="bench-stream-title">
+            <table aria-labelledby="bench-stream-title">
+            <thead><tr><th scope="col"><span data-en="Benchmark">基准</span></th><th scope="col"><span data-en="Metric">指标</span></th><th scope="col">Tiny</th></tr></thead>
+            <tbody>
+              <tr><th scope="rowgroup" rowspan="5">AISHELL-4 VAD</th><th scope="row"><span data-en="Accuracy">准确率</span> ↑</th><td>92.03%</td></tr>
+              <tr><th scope="row"><span data-en="F1">F1</span> ↑</th><td>95.67%</td></tr>
+              <tr><th scope="row"><span data-en="Recall">召回率</span> ↑</th><td>97.35%</td></tr>
+              <tr><th scope="row"><span data-en="ROC AUC">ROC AUC</span> ↑</th><td>89.88%</td></tr>
+              <tr><th scope="row"><span data-en="EER">等错误率</span> ↓</th><td>18.35%</td></tr>
+            </tbody>
+            <tbody>
+              <tr><th scope="rowgroup" rowspan="3"><span data-en="Rolling SNR">滚动信噪比</span></th><th scope="row"><span data-en="Ordinal MAE">平均绝对等级误差</span> ↓</th><td><span data-en="0.6348 levels">0.6348 级</span></td></tr>
+              <tr><th scope="row"><span data-en="Exact-level accuracy">等级完全匹配率</span> ↑</th><td>53.13%</td></tr>
+              <tr><th scope="row"><span data-en="Within one level">相差一级以内的比例</span> ↑</th><td>88.79%</td></tr>
+            </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="demos" class="shell section">
+      <div class="section-title"><h2><span data-en="Demos">效果演示</span></h2></div>
+      <section class="demo-subsection" id="full-clip-demos" aria-labelledby="full-clip-title">
+        <div class="section-title"><h3 id="full-clip-title"><span data-en="Listen to the full clip, then decide">听完音频，做出决策</span></h3></div>
+        <div class="switches" aria-label="输出类型" data-aria-en="Output type" id="tasks"></div>
+        <div class="workbench"><aside><h3><span data-en="Samples">样本列表</span></h3><div id="samples"></div></aside><article id="case-view" aria-label="选中的样本" data-aria-en="Selected sample"></article></div>
+      </section>
+      <section class="demo-subsection" id="streaming" aria-labelledby="streaming-title">
+        <div class="section-title"><h3 id="streaming-title"><span data-en="Decide as the audio plays">边听边判断</span></h3></div>
+        <div class="switches" id="stream-tasks" aria-label="流式案例" data-aria-en="Streaming examples"></div>
+        <article id="stream-view"></article>
+      </section>
+    </section>
+  </main>
+  <footer><div class="shell">
+    <a class="brand" href="#top"><img src="assets/logo.svg" alt="">Qwen-Audio-Jev</a>
+    <span class="footer-credit" lang="en">Alibaba · Qwen Audio</span>
+    <a class="footer-top" href="#top"><span data-en="Back to top">回到顶部</span></a>
+  </div></footer>
+</body>
+</html>
