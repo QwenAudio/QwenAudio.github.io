@@ -92,11 +92,11 @@ window.JEV_DEMOS = [
       }
     },
     "model": "qwen-audio-jev-base",
-    "checkpointLabel": "Base · RLCD iter 6000",
+    "checkpointLabel": "Qwen-Audio-3.1-Jev · RLCD iter 6000",
     "questionId": "e00015751",
     "sourceId": "b6fd8b14-ea4e-4b8f-a045-0a93b29752e8",
     "gold": "(B) She has decided she is not coming back.",
-    "provenance": "历史精选样本 · MMAU-mini · Base · RLCD iter 6000 · 正确性按原始标签核对。",
+    "provenance": "历史精选样本 · MMAU-mini · Qwen-Audio-3.1-Jev · RLCD iter 6000 · 正确性按原始标签核对。",
     "recordedPrediction": {
       "question_id": "e00015751",
       "primitive": "choice",
@@ -201,11 +201,11 @@ window.JEV_DEMOS = [
       }
     },
     "model": "qwen-audio-jev-base",
-    "checkpointLabel": "Base · RLCD iter 6000",
+    "checkpointLabel": "Qwen-Audio-3.1-Jev · RLCD iter 6000",
     "questionId": "e00016830",
     "sourceId": "casual_reasoning_6a6c98a9-8bc4-4991-af73-3c720dfeef1a",
     "gold": "(C) The debate and investment resulted in benefits for everyone.",
-    "provenance": "历史精选样本 · MMSU · Base · RLCD iter 6000 · 正确性按原始标签核对。",
+    "provenance": "历史精选样本 · MMSU · Qwen-Audio-3.1-Jev · RLCD iter 6000 · 正确性按原始标签核对。",
     "recordedPrediction": {
       "question_id": "e00016830",
       "primitive": "choice",
@@ -330,11 +330,11 @@ window.JEV_DEMOS = [
       }
     },
     "model": "qwen-audio-jev-base",
-    "checkpointLabel": "Base · RLCD iter 6000",
+    "checkpointLabel": "Qwen-Audio-3.1-Jev · RLCD iter 6000",
     "questionId": "e00128702",
     "sourceId": "en-US~ADDRESS_602baaa805f96973d67944af",
     "gold": "address",
-    "provenance": "历史精选样本 · MINDS-14 · public probe · Base · RLCD iter 6000 · 正确性按原始标签核对。 MINDS-14 此处为 public probe，不是官方独立测试成绩。",
+    "provenance": "历史精选样本 · MINDS-14 · public probe · Qwen-Audio-3.1-Jev · RLCD iter 6000 · 正确性按原始标签核对。 MINDS-14 此处为 public probe，不是官方独立测试成绩。",
     "recordedPrediction": {
       "question_id": "e00128702",
       "primitive": "choice",
@@ -467,11 +467,11 @@ window.JEV_DEMOS = [
       }
     },
     "model": "qwen-audio-jev-base",
-    "checkpointLabel": "Base · dialect SFT iter 6000",
+    "checkpointLabel": "Qwen-Audio-3.1-Jev · dialect SFT iter 6000",
     "questionId": "e00140082",
     "sourceId": "coarse_choice/4a0fce4097df1d76faf9f032",
     "gold": "粤语",
-    "provenance": "历史精选样本 · Chinese dialect · coarse labels · Base · dialect SFT iter 6000 · 正确性按原始标签核对。",
+    "provenance": "历史精选样本 · Chinese dialect · coarse labels · Qwen-Audio-3.1-Jev · dialect SFT iter 6000 · 正确性按原始标签核对。",
     "recordedPrediction": {
       "question_id": "e00140082",
       "primitive": "choice",
@@ -644,11 +644,11 @@ window.JEV_DEMOS = [
       "noul": 0.9998313188552856
     },
     "model": "qwen-audio-jev-base",
-    "checkpointLabel": "Base · RLCD iter 6000",
+    "checkpointLabel": "Qwen-Audio-3.1-Jev · RLCD iter 6000",
     "questionId": "e00022418",
     "sourceId": "VoxCeleb1-O/0000001",
     "gold": true,
-    "provenance": "历史精选样本 · VoxCeleb1-O · Base · RLCD iter 6000 · 正确性按原始标签核对。",
+    "provenance": "历史精选样本 · VoxCeleb1-O · Qwen-Audio-3.1-Jev · RLCD iter 6000 · 正确性按原始标签核对。",
     "recordedPrediction": {
       "question_id": "e00022418",
       "primitive": "noul",
@@ -740,11 +740,11 @@ window.JEV_DEMOS = [
       "noul": 0.9999985694885254
     },
     "model": "qwen-audio-jev-base",
-    "checkpointLabel": "Base · RLCD iter 6000",
+    "checkpointLabel": "Qwen-Audio-3.1-Jev · RLCD iter 6000",
     "questionId": "e00069481",
     "sourceId": "Fast food soda with ice, sip slurp straw.wav/88c604f459e7947e",
     "gold": true,
-    "provenance": "历史精选样本 · Clotho-AQA · Base · RLCD iter 6000 · 正确性按原始标签核对。",
+    "provenance": "历史精选样本 · Clotho-AQA · Qwen-Audio-3.1-Jev · RLCD iter 6000 · 正确性按原始标签核对。",
     "recordedPrediction": {
       "question_id": "e00069481",
       "primitive": "noul",
@@ -836,11 +836,11 @@ window.JEV_DEMOS = [
       "noul": 1.0
     },
     "model": "qwen-audio-jev-base",
-    "checkpointLabel": "Base · RLCD iter 6000",
+    "checkpointLabel": "Qwen-Audio-3.1-Jev · RLCD iter 6000",
     "questionId": "e00150015",
     "sourceId": "e00150015",
     "gold": true,
-    "provenance": "历史精选样本 · Smart Turn v3.2 official · Base · RLCD iter 6000 · 正确性按原始标签核对。",
+    "provenance": "历史精选样本 · Smart Turn v3.2 official · Qwen-Audio-3.1-Jev · RLCD iter 6000 · 正确性按原始标签核对。",
     "recordedPrediction": {
       "question_id": "e00150015",
       "primitive": "noul",
@@ -943,11 +943,11 @@ window.JEV_DEMOS = [
       }
     },
     "model": "qwen-audio-jev-base",
-    "checkpointLabel": "Base · RLCD iter 3000",
+    "checkpointLabel": "Qwen-Audio-3.1-Jev · RLCD iter 3000",
     "questionId": "e00105510",
     "sourceId": "c01_f1.wav",
     "gold": 4.75,
-    "provenance": "历史精选样本 · NISQA LiveTalk · Base · RLCD iter 3000。展示已有评测的五级投影概率；人工评分 4.750 / 5，预测 4.418 / 5。",
+    "provenance": "历史精选样本 · NISQA LiveTalk · Qwen-Audio-3.1-Jev · RLCD iter 3000。展示已有评测的五级投影概率；人工评分 4.750 / 5，预测 4.418 / 5。",
     "recordedPrediction": {
       "question_id": "e00105510",
       "primitive": "score",
@@ -1081,11 +1081,11 @@ window.JEV_DEMOS = [
       }
     },
     "model": "qwen-audio-jev-base",
-    "checkpointLabel": "Base · RLCD iter 3000",
+    "checkpointLabel": "Qwen-Audio-3.1-Jev · RLCD iter 3000",
     "questionId": "e00105742",
     "sourceId": "c01_f1.wav",
     "gold": 4.47060306666667,
-    "provenance": "历史精选样本 · NISQA LiveTalk · Base · RLCD iter 3000。展示已有评测的五级投影概率；人工评分 4.471 / 5，预测 4.444 / 5。",
+    "provenance": "历史精选样本 · NISQA LiveTalk · Qwen-Audio-3.1-Jev · RLCD iter 3000。展示已有评测的五级投影概率；人工评分 4.471 / 5，预测 4.444 / 5。",
     "recordedPrediction": {
       "question_id": "e00105742",
       "primitive": "score",
@@ -1219,11 +1219,11 @@ window.JEV_DEMOS = [
       }
     },
     "model": "qwen-audio-jev-base",
-    "checkpointLabel": "Base · RLCD iter 1000",
+    "checkpointLabel": "Qwen-Audio-3.1-Jev · RLCD iter 1000",
     "questionId": "e00106206",
     "sourceId": "c01_f1.wav",
     "gold": 4.63667481666667,
-    "provenance": "历史精选样本 · NISQA LiveTalk · Base · RLCD iter 1000。展示已有评测的五级投影概率；人工评分 4.637 / 5，预测 4.510 / 5。",
+    "provenance": "历史精选样本 · NISQA LiveTalk · Qwen-Audio-3.1-Jev · RLCD iter 1000。展示已有评测的五级投影概率；人工评分 4.637 / 5，预测 4.510 / 5。",
     "recordedPrediction": {
       "question_id": "e00106206",
       "primitive": "score",

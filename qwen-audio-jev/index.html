@@ -3,17 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="试听 Qwen-Audio-Jev 的音频决策样本，查看 Choice、Noul、Score 的预测与 Tiny 流式记录。">
-  <title>Qwen-Audio-Jev · 音频决策演示</title>
+  <title>Qwen-Audio-Jev</title>
   <link rel="icon" href="assets/logo.svg">
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="demo-data.js"></script>
-  <script defer src="stream-data.js"></script>
-  <script defer src="language.js"></script>
+  <link rel="stylesheet" href="styles.css?v=jev31">
+  <script defer src="demo-data.js?v=jev31"></script>
+  <script defer src="stream-data.js?v=jev31"></script>
+  <script defer src="language.js?v=jev31"></script>
   <script defer src="assets/tour-waveforms.js"></script>
-  <script defer src="tour.js"></script>
+  <script defer src="tour.js?v=jev31"></script>
   <script defer src="sample-language.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="app.js?v=jev31"></script>
 </head>
 <body id="top">
   <a class="skip" href="#demos"><span data-en="Skip to demos">跳至演示</span></a>
@@ -50,7 +49,7 @@
       <div class="model-grid">
         <article>
           <span class="model-label"><span data-en="Non-streaming decisions only">仅支持非流式决策</span></span>
-          <h3>Qwen-Audio-Jev-Base</h3>
+          <h3>Qwen-Audio-3.1-Jev</h3>
           <p><span data-en="A full-attention audio encoder supports selection, judgment and scoring on complete recordings.">使用全注意力音频编码器，对完整录音进行选择、判断和评分。</span></p>
           <dl class="model-spec">
             <dt><span data-en="Language model">语言模型</span></dt><dd>Qwen3.5-35B-A3B</dd>
@@ -59,7 +58,7 @@
         </article>
         <article>
           <span class="model-label"><span data-en="Non-streaming and streaming decisions">支持非流式与流式决策</span></span>
-          <h3>Qwen-Audio-Jev-Tiny</h3>
+          <h3>Qwen-Audio-3.1-Jev-Tiny</h3>
           <p><span data-en="Local attention over 160 ms supports both full-clip and streaming decisions.">使用 160 毫秒局部注意力，既能处理完整录音，也能随音频更新判断。</span></p>
           <dl class="model-spec">
             <dt><span data-en="Language model">语言模型</span></dt><dd>Qwen3.5-0.8B</dd>
@@ -80,7 +79,7 @@
           <div class="bench-scroll" tabindex="0" role="region" aria-labelledby="bench-choice-title">
             <table aria-labelledby="bench-choice-title">
             <thead><tr><th rowspan="2" scope="col"><span data-en="Benchmark">基准</span></th><th colspan="2" scope="colgroup"><span data-en="Accuracy">准确率</span> % ↑</th><th colspan="2" scope="colgroup"><span data-en="Macro-F1">宏平均 F1</span> % ↑</th></tr>
-              <tr><th scope="col">Base</th><th scope="col">Tiny</th><th scope="col">Base</th><th scope="col">Tiny</th></tr></thead>
+              <tr><th scope="col">Qwen-Audio-3.1-Jev</th><th scope="col">Qwen-Audio-3.1-Jev-Tiny</th><th scope="col">Qwen-Audio-3.1-Jev</th><th scope="col">Qwen-Audio-3.1-Jev-Tiny</th></tr></thead>
             <tbody>
               <tr><th scope="row">CochlScene</th><td>79.16</td><td>78.24</td><td>78.96</td><td>78.08</td></tr>
               <tr><th scope="row">NSynth</th><td>73.44</td><td>77.20</td><td>73.48</td><td>78.14</td></tr>
@@ -105,7 +104,7 @@
           <div class="bench-scroll" tabindex="0" role="region" aria-labelledby="bench-noul-title">
             <table aria-labelledby="bench-noul-title">
             <thead><tr><th rowspan="2" scope="col"><span data-en="Benchmark">基准</span></th><th colspan="2" scope="colgroup"><span data-en="Accuracy">准确率</span> % ↑</th><th colspan="2" scope="colgroup"><span data-en="ROC AUC">ROC AUC</span> % ↑</th><th colspan="2" scope="colgroup"><span data-en="EER">等错误率</span> % ↓</th><th colspan="2" scope="colgroup"><span data-en="Brier">Brier 分数</span> ↓</th></tr>
-              <tr><th scope="col">Base</th><th scope="col">Tiny</th><th scope="col">Base</th><th scope="col">Tiny</th><th scope="col">Base</th><th scope="col">Tiny</th><th scope="col">Base</th><th scope="col">Tiny</th></tr></thead>
+              <tr><th scope="col">Qwen-Audio-3.1-Jev</th><th scope="col">Qwen-Audio-3.1-Jev-Tiny</th><th scope="col">Qwen-Audio-3.1-Jev</th><th scope="col">Qwen-Audio-3.1-Jev-Tiny</th><th scope="col">Qwen-Audio-3.1-Jev</th><th scope="col">Qwen-Audio-3.1-Jev-Tiny</th><th scope="col">Qwen-Audio-3.1-Jev</th><th scope="col">Qwen-Audio-3.1-Jev-Tiny</th></tr></thead>
             <tbody>
               <tr><th scope="row">VoxCeleb1-O</th><td>94.20</td><td>93.23</td><td>98.41</td><td>98.01</td><td>5.66</td><td>6.85</td><td>0.0471</td><td>0.0532</td></tr>
               <tr><th scope="row">Clotho-AQA</th><td>77.14</td><td>69.67</td><td>84.14</td><td>77.00</td><td>22.36</td><td>29.28</td><td>0.1759</td><td>0.2344</td></tr>
@@ -124,7 +123,7 @@
           <div class="bench-scroll" tabindex="0" role="region" aria-labelledby="bench-score-title">
             <table aria-labelledby="bench-score-title">
             <thead><tr><th rowspan="2" scope="col"><span data-en="Benchmark">基准</span></th><th colspan="2" scope="colgroup"><span data-en="MAE">MAE</span> ↓</th><th colspan="2" scope="colgroup"><span data-en="RMSE">RMSE</span> ↓</th><th colspan="2" scope="colgroup"><span data-en="Pearson">Pearson</span> ↑</th><th colspan="2" scope="colgroup"><span data-en="Spearman">Spearman</span> ↑</th></tr>
-              <tr><th scope="col">Base</th><th scope="col">Tiny</th><th scope="col">Base</th><th scope="col">Tiny</th><th scope="col">Base</th><th scope="col">Tiny</th><th scope="col">Base</th><th scope="col">Tiny</th></tr></thead>
+              <tr><th scope="col">Qwen-Audio-3.1-Jev</th><th scope="col">Qwen-Audio-3.1-Jev-Tiny</th><th scope="col">Qwen-Audio-3.1-Jev</th><th scope="col">Qwen-Audio-3.1-Jev-Tiny</th><th scope="col">Qwen-Audio-3.1-Jev</th><th scope="col">Qwen-Audio-3.1-Jev-Tiny</th><th scope="col">Qwen-Audio-3.1-Jev</th><th scope="col">Qwen-Audio-3.1-Jev-Tiny</th></tr></thead>
             <tbody>
               <tr><th scope="row"><span data-en="NISQA overall">NISQA 整体音质</span></th><td>0.1110</td><td>0.1090</td><td>0.1405</td><td>0.1402</td><td>0.8164</td><td>0.8057</td><td>0.8113</td><td>0.7824</td></tr>
               <tr><th scope="row"><span data-en="NISQA noisiness">NISQA 噪声</span></th><td>0.1464</td><td>0.1468</td><td>0.1898</td><td>0.1856</td><td>0.6689</td><td>0.7253</td><td>0.7074</td><td>0.7581</td></tr>
@@ -145,7 +144,7 @@
           <div class="bench-heading"><h4 id="bench-stream-title"><span data-en="Speech activity and rolling SNR">语音活动检测与滚动信噪比</span></h4></div>
           <div class="bench-scroll" tabindex="0" role="region" aria-labelledby="bench-stream-title">
             <table aria-labelledby="bench-stream-title">
-            <thead><tr><th scope="col"><span data-en="Benchmark">基准</span></th><th scope="col"><span data-en="Metric">指标</span></th><th scope="col">Tiny</th></tr></thead>
+            <thead><tr><th scope="col"><span data-en="Benchmark">基准</span></th><th scope="col"><span data-en="Metric">指标</span></th><th scope="col">Qwen-Audio-3.1-Jev-Tiny</th></tr></thead>
             <tbody>
               <tr><th scope="rowgroup" rowspan="5">AISHELL-4 VAD</th><th scope="row"><span data-en="Accuracy">准确率</span> ↑</th><td>92.03%</td></tr>
               <tr><th scope="row"><span data-en="F1">F1</span> ↑</th><td>95.67%</td></tr>

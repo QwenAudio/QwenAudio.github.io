@@ -64,7 +64,7 @@
     }
     const view = byId('case-view');
     stopInside(view);
-    view.innerHTML = `<div class="case-head"><h3>${words(demo.title,titles[demo.id])}</h3></div>
+    view.innerHTML = `<div class="case-head"><p class="model-name">Qwen-Audio-3.1-Jev</p><h3>${words(demo.title,titles[demo.id])}</h3></div>
       <div class="case-body"><div class="case-input"><p class="field-label">${words('音频输入','Audio input')}</p>
       <div class="audio-group">${audio || '<p class="audio-unavailable">' + words('此样本暂未附音频。','Audio unavailable for this sample.') + '</p>'}</div>
       <p class="field-label">${words('问题','Question')}</p><p class="question">${question(demo)}</p></div>
@@ -123,7 +123,7 @@
     stopInside(view);
     chartObserver?.disconnect();
     byId('stream-tasks').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.stream === d.id));
-    view.innerHTML = `<div class="case-head"><h3>${words(...streamNames[d.id])}</h3></div>
+    view.innerHTML = `<div class="case-head"><p class="model-name">Qwen-Audio-3.1-Jev-Tiny</p><h3>${words(...streamNames[d.id])}</h3></div>
       <div class="stream-body"><div class="stream-input"><p class="field-label">${words('音频时间轴','Audio timeline')}</p>
       ${player(d.audio, streamNames[d.id])}<p class="question">${question(d)}</p>
       <p class="field-label">${words(...chartLabels[d.id])}</p><div class="chart"><canvas id="timeline" ${aria(...chartLabels[d.id])}></canvas><i id="cursor"></i></div>

@@ -17,20 +17,20 @@
 | 文件 | 内容 |
 | --- | --- |
 | `index.html`、`styles.css`、`language.js` | 中英文页面、语言切换、模型版本说明和响应式布局 |
-| `tour.js` | 首页四幕动画。选择、判断、评分引用 Base 样本，流式一幕回放 Tiny 的语音活动预测 |
+| `tour.js` | 首页四幕动画。选择、判断、评分引用 Qwen-Audio-3.1-Jev 样本，流式一幕回放 Qwen-Audio-3.1-Jev-Tiny 的语音活动预测 |
 | `app.js` | 完整音频的候选分布、逐帧预测和播放联动 |
 | `sample-language.js` | 演示问题、候选项和结果的中文译文 |
 | `assets/tour-waveforms.js` | 首页样本从 WAV 每 40 毫秒提取的波形包络，供滚动窗口和试听共用 |
-| `demo-data.js`、`demo-provenance.json` | 10 个 Base 演示、样本标识、原始预测与来源 |
-| `stream-data.js` | 2 个 Tiny 演示的音频路径、决策时刻、参考标签和概率 |
+| `demo-data.js`、`demo-provenance.json` | 10 个 Qwen-Audio-3.1-Jev 演示、样本标识、原始预测与来源 |
+| `stream-data.js` | 2 个 Qwen-Audio-3.1-Jev-Tiny 演示的音频路径、决策时刻、参考标签和概率 |
 | `audio/` | 13 个 WAV 文件，覆盖全部 12 个演示；说话人验证有两段录音 |
 | `assets/logo.svg` | 来自指定 3.1 参考素材目录的品牌标志 |
 | `assets/Qwen-Audio-Jev-English.pdf` | 正式英文技术报告，也是页面模型参数和基准评测的来源 |
 
 ## 版本口径
 
-模型介绍采用技术报告的架构说明。Tiny 基准评测已与更新后的报告同步。MMAU 仅展示 Full 成绩，合并 Test Mini 与经官方服务评分的 Test。技术报告仅保留右上角 arXiv 入口。
+模型介绍采用技术报告的架构说明。Qwen-Audio-3.1-Jev-Tiny 基准评测已与更新后的报告同步。MMAU 仅展示 Full 成绩，合并 Test Mini 与经官方服务评分的 Test。技术报告仅保留右上角 arXiv 入口。
 
-本次只刷新基准测试指标，Base 和 Tiny 演示样例、录音及预测均保持原样。流式样例的记录间隔为 160 ms。Score 的整段音质案例使用 1–5 级投影，流式 SNR 案例输出 0–9 的期望等级。
+本次只刷新基准测试指标，Qwen-Audio-3.1-Jev 和 Qwen-Audio-3.1-Jev-Tiny 演示样例、录音及预测均保持原样。流式样例的记录间隔为 160 ms。Score 的整段音质案例使用 1–5 级投影，流式 SNR 案例输出 0–9 的期望等级。
 
 意图识别、方言识别、Clotho-AQA 和 Smart Turn v3.2 的原始录音来自“四个 Demo 音频补充”包，可用该包的 `audio-recovery-manifest.json` 核对样本 ID 和文件校验值。
