@@ -75,7 +75,10 @@ nav a[aria-current=location] {color:#5932aa;text-decoration:underline;text-decor
 .scanner,.trace i {height:100%;width:2px;background:#e3d1ff;position:absolute;top:0;left:0;box-shadow:0 0 8px #cab0ff}
 .wave-clock {display:inline-block;margin-inline-start:4px;color:#decff3;font:11px/1.5 var(--mono);font-variant-numeric:tabular-nums}
 .jev-node {position:relative;aspect-ratio:1;display:flex;flex-direction:column;justify-content:center;align-items:center;border-radius:50%;background:radial-gradient(circle at 40% 25%,#faf5ff,#ceb6f1 72%,#a68cc9);border:1px solid #f0dfff;color:#4d3281;box-shadow:0 0 28px #c6a2ff59;z-index:1}
-.jev-node img {width:37%;height:37%}.jev-node b {font-size:12px;line-height:1.2;margin-top:2px}
+.jev-node img {width:48%;height:48%}
+.model-name {font-size:14px;font-weight:600;line-height:1.5;overflow-wrap:anywhere}
+.case-head .model-name {color:var(--deep);margin-bottom:6px}
+.tour-model {color:#e7dafa;margin-bottom:8px}
 .jev-node:before,.jev-node:after {content:"";position:absolute;width:12px;height:2px;background:var(--glow);top:50%}
 .jev-node:before {right:100%}.jev-node:after {left:100%}
 .jev-node:before,.jev-node:after {background:linear-gradient(90deg,#9676b7,#faf2ff,#9676b7);background-size:200% 100%;animation:transmit 1.3s linear infinite}
@@ -237,6 +240,7 @@ pre {font:12px/1.6 var(--mono);background:var(--inset,#f2eef8);border-radius:6px
 .bench-scroll tbody tr:nth-child(even) {background:var(--table-stripe)}
 .bench-scroll thead th {white-space:nowrap;text-align:center}
 .bench-scroll thead tr:nth-child(2) th {color:var(--muted);font-size:13px;font-weight:500;text-align:right}
+.bench-scroll thead tr:nth-child(2) th,#bench-stream thead th:last-child {min-width:9rem;max-width:12rem;white-space:normal;overflow-wrap:anywhere}
 .bench-scroll tbody th,.bench-scroll thead tr:first-child th:first-child {text-align:left}
 .bench-scroll tbody th {font-weight:550}
 .bench-scroll td {text-align:right;white-space:nowrap}

@@ -87,10 +87,10 @@
     tour.dataset.scene = index;
     el('tour-index').textContent = `${String(index + 1).padStart(2,'0')} / 04`;
     el('tour-type').innerHTML = words(...scene.type);
-    el('scene-content').innerHTML = `<h3>${words(...scene.question)}</h3>
+    el('scene-content').innerHTML = `<p class="model-name tour-model">${scene.stream ? 'Qwen-Audio-3.1-Jev-Tiny' : 'Qwen-Audio-3.1-Jev'}</p><h3>${words(...scene.question)}</h3>
       <div class="signal-flow">
         <div class="signal-input"><div class="channel-label">${words('音频输入','Audio input')}</div>${input(demo)}</div>
-        <div class="jev-node"><span class="node-halo"></span><img src="assets/logo.svg" alt=""><b>Jev</b></div>
+        <div class="jev-node"><span class="node-halo"></span><img src="assets/logo.svg" alt=""></div>
         <div class="signal-output"><div class="channel-label">${words('预测结果','Prediction')}</div>${result(demo)}</div>
       </div>
       <div class="scene-foot"><a id="tour-open" href="${demo?'#demos':'#streaming'}">${words('查看此样本','Inspect sample')}</a></div>`;

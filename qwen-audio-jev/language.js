@@ -11,8 +11,7 @@
   }
   function apply() {
     document.documentElement.lang = text('zh-CN', 'en');
-    document.title = 'Qwen-Audio-Jev · ' + text('音频决策演示', 'Audio decision demos');
-    document.querySelector('meta[name=description]').content = text('试听音频并查看 Jev 的选择、判断、评分与 Tiny 流式预测。','Listen to recordings and explore Jev’s choices, judgments, ratings and streaming predictions.');
+    document.title = 'Qwen-Audio-Jev';
     document.querySelectorAll('[data-en]').forEach(el => {
       el.dataset.zh ??= el.textContent;
       el.textContent = text(el.dataset.zh, el.dataset.en);

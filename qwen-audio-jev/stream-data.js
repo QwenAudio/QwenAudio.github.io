@@ -9,7 +9,7 @@ window.JEV_STREAMS = [
       "false": "No speech is active"
     },
     "dataset": "AISHELL-4 · test",
-    "checkpointLabel": "Tiny · mixed iter 16000",
+    "checkpointLabel": "Qwen-Audio-3.1-Jev-Tiny · mixed iter 16000",
     "interval": 0.16,
     "audio": {
       "path": "audio/stream-vad.wav"
@@ -988,7 +988,7 @@ window.JEV_STREAMS = [
         "scored": true
       }
     ],
-    "provenance": "历史流式预测 · Tiny · mixed iter 16000 · 每 160 ms 读出一次。该精选片段的逐帧准确率为 97.5%（阈值 0.5）。这是精选单例，不是整体成绩。"
+    "provenance": "历史流式预测 · Qwen-Audio-3.1-Jev-Tiny · mixed iter 16000 · 每 160 ms 读出一次。该精选片段的逐帧准确率为 97.5%（阈值 0.5）。这是精选单例，不是整体成绩。"
   },
   {
     "id": "snr",
@@ -1007,7 +1007,7 @@ window.JEV_STREAMS = [
       "9": "SNR level 9"
     },
     "dataset": "Rolling SNR · DNS5 test",
-    "checkpointLabel": "Tiny · mixed iter 16000",
+    "checkpointLabel": "Qwen-Audio-3.1-Jev-Tiny · mixed iter 16000",
     "interval": 0.16,
     "audio": {
       "path": "audio/stream-rolling_snr.wav"
@@ -2814,6 +2814,6 @@ window.JEV_STREAMS = [
         "scored": true
       }
     ],
-    "provenance": "历史流式预测 · Tiny · mixed iter 16000 · 每 160 ms 读出一次。该精选片段的期望等级 MAE 为 0.247 / 9。这是精选单例，不是整体成绩。 前 1.28 s 为窗口预热区间，不计入误差。"
+    "provenance": "历史流式预测 · Qwen-Audio-3.1-Jev-Tiny · mixed iter 16000 · 每 160 ms 读出一次。该精选片段的期望等级 MAE 为 0.247 / 9。这是精选单例，不是整体成绩。 前 1.28 s 为窗口预热区间，不计入误差。"
   }
 ];
