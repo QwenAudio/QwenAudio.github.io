@@ -8,13 +8,18 @@ series and connects each project to its demonstrations and research materials.
 
 | Project | Focus | Project page |
 | --- | --- | --- |
+| Qwen-Audio-Jev | Audio choices, yes/no judgments and ratings, with full-clip and streaming demos | [Explore Jev](https://qwenaudio.github.io/qwen-audio-jev/) |
 | Qwen-Audio-3.1-ASR | Multilingual ASR, non-streaming speaker diarization (Flash and Next), and general audio understanding (Next) | [Explore ASR 3.1](https://qwenaudio.github.io/qwen-audio-3.1-asr/) |
 | Qwen-Audio-3.1-Realtime | Spoken reasoning, tool use and natural voice interaction | [Explore Realtime](https://qwenaudio.github.io/qwen-audio-3.1-realtime/) |
 | Qwen-Audio-3.0-ASR | Multilingual and dialect recognition, streaming, contextual recognition and hotwords | [Explore ASR](https://qwenaudio.github.io/qwen-audio-3.0-asr/) |
 | Qwen-Audio-3.0-TTS | Controllable speech synthesis, cross-lingual voice cloning and long-form generation | [Explore TTS](https://qwenaudio.github.io/qwen-audio-3.0-tts/) |
 
-The homepage features Qwen-Audio-3.1-ASR and Qwen-Audio-3.1-Realtime while
-retaining the 3.0 project pages. The Realtime page also presents a separate
+Jev's [full-clip demos](https://qwenaudio.github.io/qwen-audio-jev/#full-clip-demos)
+pair each recording with a question and a recorded decision. The
+[streaming demos](https://qwenaudio.github.io/qwen-audio-jev/#streaming) replay
+how Jev-Tiny's predictions change as more audio arrives.
+
+The Realtime page also presents a separate
 persistent voice-agent runtime extension, not native model memory. Project
 pages include recorded demonstrations; refer to each project for model
 availability and licensing.
@@ -34,7 +39,7 @@ availability and licensing.
 ## Site Structure
 
 - `index.html` and `hub/`: bilingual Qwen Audio project directory.
-- `qwen-audio-3.1-asr/` and `qwen-audio-3.1-realtime/`: current featured projects.
+- `qwen-audio-jev/`, `qwen-audio-3.1-asr/` and `qwen-audio-3.1-realtime/`: featured project pages.
 - `qwen-audio-3.0-asr/` and `qwen-audio-3.0-tts/`: retained 3.0 project pages.
 - `sensevoice-cosyvoice/index.html`: the original SenseVoice & CosyVoice page.
 - Other project directories retain their existing pages and URLs.
