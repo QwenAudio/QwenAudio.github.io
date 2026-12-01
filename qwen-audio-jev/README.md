@@ -2,6 +2,8 @@
 
 先完整解压 ZIP。电脑上用浏览器打开 `index.html`，即可离线试听。右上角“技术报告”链接指向 arXiv，访问报告页面需要联网；包内仍附正式英文报告 PDF。页面展示已记录的预测，运行演示无需安装模型或前端依赖。
 
+想自己做一次判断？[FunASR 乐器判断教程](https://github.com/modelscope/FunASR/blob/main/examples/qwen_audio_jev/README_zh.md)用 Python 和 Jev-Tiny 对一段音乐做十选一，生成 `decision.json`。教程列出了源码、模型权重和 GPU 环境要求；试听本页不需要这些条件。
+
 要在自己的 GPU 上对音频进行推理，可按[官方 vLLM 指南](https://github.com/QwenAudio/Qwen-Audio-Jev/blob/main/docs/vllm.md)安装 FunASR 后端，使用 Jev CLI 或 Python SDK 运行两个模型。
 
 ## 手机预览
