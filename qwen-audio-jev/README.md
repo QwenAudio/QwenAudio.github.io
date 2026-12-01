@@ -2,6 +2,8 @@
 
 先完整解压 ZIP。电脑上用浏览器打开 `index.html`，即可离线试听。右上角“技术报告”链接指向 arXiv，访问报告页面需要联网；包内仍附正式英文报告 PDF。页面展示已记录的预测，运行演示无需安装模型或前端依赖。
 
+要在自己的 GPU 上对音频进行推理，可按[官方 vLLM 指南](https://github.com/QwenAudio/Qwen-Audio-Jev/blob/main/docs/vllm.md)安装 FunASR 后端，使用 Jev CLI 或 Python SDK 运行两个模型。
+
 ## 手机预览
 
 1. 让电脑和手机连接同一 Wi-Fi，在解压后的 `qwen-audio-jev-demo` 文件夹中打开终端。
