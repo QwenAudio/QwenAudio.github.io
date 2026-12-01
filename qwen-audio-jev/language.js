@@ -16,6 +16,10 @@
       el.dataset.zh ??= el.textContent;
       el.textContent = text(el.dataset.zh, el.dataset.en);
     });
+    document.querySelectorAll('a[data-href-en]').forEach(link => {
+      link.dataset.hrefZh ??= link.getAttribute('href');
+      link.setAttribute('href', text(link.dataset.hrefZh, link.dataset.hrefEn));
+    });
     document.querySelectorAll('[data-aria-en]').forEach(el => {
       el.dataset.ariaZh ??= el.getAttribute('aria-label');
       el.setAttribute('aria-label', text(el.dataset.ariaZh, el.dataset.ariaEn));

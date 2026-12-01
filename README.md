@@ -18,6 +18,8 @@ Jev's [full-clip demos](https://qwenaudio.github.io/qwen-audio-jev/#full-clip-de
 pair each recording with a question and a recorded decision. The
 [streaming demos](https://qwenaudio.github.io/qwen-audio-jev/#streaming) replay
 how Jev-Tiny's predictions change as more audio arrives.
+To make a decision on your own GPU, [classify an instrument with FunASR and Jev-Tiny](https://github.com/modelscope/FunASR/blob/main/examples/qwen_audio_jev/README.md)
+and write the answer to `decision.json`.
 
 The Realtime page also presents a separate
 persistent voice-agent runtime extension, not native model memory. Project

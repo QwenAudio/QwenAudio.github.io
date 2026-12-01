@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="styles.css?v=jev31">
   <script defer src="demo-data.js?v=jev31"></script>
   <script defer src="stream-data.js?v=jev31"></script>
-  <script defer src="language.js?v=jev31"></script>
+  <script defer src="language.js?v=jev-guide1"></script>
   <script defer src="assets/tour-waveforms.js"></script>
   <script defer src="tour.js?v=jev31"></script>
   <script defer src="sample-language.js"></script>
@@ -168,7 +168,13 @@
     <section id="demos" class="shell section">
       <div class="section-title"><h2><span data-en="Demos">效果演示</span></h2></div>
       <section class="demo-subsection" id="full-clip-demos" aria-labelledby="full-clip-title">
-        <div class="section-title"><h3 id="full-clip-title"><span data-en="Listen to the full clip, then decide">听完音频，做出决策</span></h3></div>
+        <div class="section-title">
+          <div>
+            <h3 id="full-clip-title"><span data-en="Listen to the full clip, then decide">听完音频，做出决策</span></h3>
+            <p><span data-en="These clips replay recorded predictions. In the Python tutorial, Jev-Tiny picks one of ten instruments for a music clip on your GPU and writes the result to">这里回放的是已记录的预测。在 Python 教程里，Jev-Tiny 会在你的 GPU 上听一段音乐，从十种乐器中选出一种，把结果写入</span> <code>decision.json</code><span data-en=".">。</span></p>
+          </div>
+          <a class="button outline" href="https://github.com/modelscope/FunASR/blob/main/examples/qwen_audio_jev/README_zh.md" data-href-en="https://github.com/modelscope/FunASR/blob/main/examples/qwen_audio_jev/README.md"><span data-en="FunASR instrument tutorial">FunASR 乐器判断教程</span></a>
+        </div>
         <div class="switches" aria-label="输出类型" data-aria-en="Output type" id="tasks"></div>
         <div class="workbench"><aside><h3><span data-en="Samples">样本列表</span></h3><div id="samples"></div></aside><article id="case-view" aria-label="选中的样本" data-aria-en="Selected sample"></article></div>
       </section>
