@@ -20,7 +20,7 @@
   const conversation=(kind)=>head(61,65,lilac)+head(162,65,jade)+group(bubble(94,35,kind==='end'?'···':kind==='sarcasm'?'♪ ?':'···'),'bubble-left')+group(bubble(143,28,kind==='verify'?'≈':kind==='end'?'✓':'···','#486862'),'bubble-right');
   const pin=(x,y)=>move(fill('M0 4q-15-16-7-23 7-7 14 0Q14-12 0 4z',gold)+dot(0,-13,3,'#51465d'),x,y);
   const globe=(label)=>move(line('M-30 0a30 30 0 1 0 60 0a30 30 0 1 0-60 0M-30 0h60M-25-15q25 9 50 0M-25 15q25-9 50 0',lilac)+line('M0-30Q-26 0 0 30Q26 0 0-30',jade),80,58)+group(bubble(151,52,label),'caption-pop');
-  const music=(kind)=>kind==='bass'?move(fill('M-23 21q-12-13 0-21 5-3 5-9 4-10 12-4l3 8 30-32 8 7L3 2q6 10-1 18-11 13-25 1z',lilac)+line('M-15 11 32-34m-45 48 47-45',gold,1.5)+dot(-9,7,3,ink),98,63,1.25)+rings(157,47):move(mic(),86,57)+group(text(138,60,'♫',29,jade)+text(158,41,'♪',17,gold),'notes');
+  const music=(kind)=>['bass','guitar'].includes(kind)?move(fill('M-23 21q-12-13 0-21 5-3 5-9 4-10 12-4l3 8 30-32 8 7L3 2q6 10-1 18-11 13-25 1z',kind==='guitar'?gold:lilac)+dot(-9,7,kind==='guitar'?6:3,ink)+line('M-15 11 32-34m-45 48 47-45',kind==='guitar'?lilac:gold,1.5),98,63,1.25)+rings(157,47):move(mic(),86,57)+group(text(138,60,'♫',29,jade)+text(158,41,'♪',17,gold),'notes');
   const trace=(kind)=>{
     const paths={
       color:'M31 67q11-33 22-14t21-1 22-2 23 2 22-1 25-3 24 3',
@@ -46,22 +46,22 @@
   function artwork(c){
     switch(c.id){
       case 'C01':case 'C04':return line('M26 84q70 10 154-27M59 86 43 65m76 12 13-16',jade,3)+move(bird(),95,55)+rings(135,44)+(c.id==='C04'?move(bird(),153,43,.51):'');
-      case 'C02':return bus();case 'C16':return dog();case 'T01':return skyline()+move(burst(),130,62);
+      case 'C02':return bus();case 'C15':return dog();
       case 'C03':return micScene('声');case 'C06':return micScene('Voice');case 'C09':return head(91,59,lilac)+rings(114,49);
-      case 'C05':return globe('أ ب');case 'C11':return globe('NZ');case 'C17':case 'C21':return globe('粵');case 'N09':return globe('方言');
+      case 'C05':return globe('أ ب');case 'C10':return globe('NZ');case 'C16':case 'C21':return globe('粵');case 'N08':return globe('方言');
       case 'C07':return conversation('surprise')+group(text(109,68,'!',18,gold),'caption-pop');
       case 'C08':return air();case 'C20':return location();
-      case 'C10':return tiles(['˘','ˈ','˘','˘']);case 'C12':return move(line('M-28 5q13-17 27-6t31-5m-50 17q10-8 19-4t27-3',jade,3,'traced'),105,56)+rings(145,57);
-      case 'C13':return music('bass');case 'C14':return head(66,65,lilac)+head(108,60,jade)+head(151,56,gold);
-      case 'C15':return move(mic(),74,56)+line('M102 60h70',jade,2,'traced');
+      case 'C11':return move(line('M-28 5q13-17 27-6t31-5m-50 17q10-8 19-4t27-3',jade,3,'traced'),105,56)+rings(145,57);
+      case 'C12':return music('guitar');case 'C13':return head(66,65,lilac)+head(108,60,jade)+head(151,56,gold);
+      case 'C14':return move(mic(),74,56)+line('M102 60h70',jade,2,'traced');
       case 'C18':return music('sing');case 'C19':return conversation('debate')+move(burst(),102,70);
-      case 'N01':case 'T07':return lane('overlap');case 'N02':case 'T02':case 'T08':return trace('activity');
+      case 'N01':case 'T07':return lane('overlap');case 'N02':case 'T01':case 'T08':return trace('activity');
       case 'N03':return head(71,64,lilac)+group(text(123,62,'♫',29,jade)+text(149,47,'♪',19,gold),'notes');
-      case 'N04':return trace('synthetic');case 'N05':return micScene('Aa ✓');case 'N06':return conversation('sarcasm');
-      case 'N07':case 'N12':case 'T05':return conversation('end');case 'N08':case 'N10':return conversation('verify');case 'N11':return bottle();
+      case 'N04':return trace('synthetic');case 'N05':return conversation('sarcasm');
+      case 'N06':case 'N12':case 'T05':return conversation('end');case 'N07':case 'N10':return conversation('verify');case 'N11':return bottle();
       case 'S01':return trace('color');case 'S02':case 'S13':return trace('gaps');case 'S03':return trace('volume');case 'S04':case 'S12':return trace('noise');
       case 'S05':case 'S10':case 'S11':return meter();case 'S06':return tiles(['/p/','/æ/','/t/','✓']);case 'S07':return trace('fluent');case 'S08':return trace('prosody');
-      case 'S09':return tiles(['听','音','辨','字']);case 'T03':case 'T09':return trace('snr');
+      case 'S09':return tiles(['听','音','辨','字']);case 'T02':case 'T03':case 'T09':return trace('snr');
       case 'T04':return fill('M61 57l49-34 49 34v30H61z','#71638d')+rect(83,62,18,25,2,'#a8d9cc')+rings(123,56);
       case 'T06':return lane('dialogue');
     }

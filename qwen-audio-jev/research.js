@@ -20,11 +20,6 @@
     timing=b.dataset.timing;renderTiming();
   });
 
-  const notes={
-    choice:['在 FLEURS 的 20 语种识别中，Jev 准确率为 99.10%，Tiny 为 40.10%。在 NSynth 乐器分类中，Tiny 的准确率更高。','On 20-language FLEURS identification, Jev reaches 99.10% accuracy and Tiny reaches 40.10%. Tiny has the higher accuracy on NSynth instrument classification.'],
-    noul:['VoxCeleb1-O 中，两种模型的 ROC AUC 都超过 98%。在 In-the-Wild 合成语音检测上，两者都更难区分真假语音。','Both models exceed 98% ROC AUC on VoxCeleb1-O. Discriminating synthetic speech on In-the-Wild is more difficult for both.'],
-    score:['在 VoiceMOS/BVCC 上，Tiny 与人工评分的 Pearson 相关系数为 0.8785。在 SpeechOcean762 发音准确度上，这个值降至 0.3291。','For Tiny, Pearson correlation with human scores is 0.8785 on VoiceMOS/BVCC and 0.3291 on SpeechOcean762 pronunciation accuracy.']
-  };
   const selected = {choice:0,noul:0,score:2};
   function pairedChart(host,key){
     const table=host.parentElement.querySelector('table');
@@ -38,16 +33,10 @@
     const limit=isPercent?100:(key==='score'&&index<2||key==='noul'?0.3:1);
     const max=Math.max(limit,...rows.flatMap(r=>r.values.map(Number)));
     const unit=isPercent?'%':'';
-    const widest=rows.reduce((best,row)=>Math.abs(row.values[0]-row.values[1])>Math.abs(best.values[0]-best.values[1])?row:best);
-    const gap=Math.abs(widest.values[0]-widest.values[1]).toFixed(isPercent?2:4);
-    const chartNote=(key==='choice'&&index===0||key==='noul'&&index===1||key==='score'&&index===2)
-      ? t(...notes[key])
-      : t(`在有该指标的评测集中，${widest.name} 上两种模型的差距最大，相差 ${gap}${isPercent?' 个百分点':''}。`,
-          `Among benchmarks reporting this metric, the largest gap is on ${widest.name}: ${gap}${isPercent?' percentage points':''}.`);
     const options=metrics.map((m,i)=>`<option value="${i}" ${i===index?'selected':''}>${html(m)}</option>`).join('');
     const cards=rows.map(r=>`<article class="metric-card"><h5>${html(r.name)}</h5>${r.values.map((v,i)=>`<div class="metric-reading"><span>${i?'Jev-Tiny':'Jev'}</span><strong>${v}${unit}</strong><div><i class="series-${i}" style="width:${Number(v)/max*100}%"></i></div></div>`).join('')}</article>`).join('');
     host.innerHTML=`<div class="chart-controls"><label>${t('比较指标','Compare metric')} <select data-metric="${key}">${options}</select></label><small>${t('统一刻度','Shared scale')} · 0–${max}${unit}</small></div>
-      <div class="metric-grid">${cards}</div><p class="finding">${html(chartNote)}</p>`;
+      <div class="metric-grid">${cards}</div>`;
   }
   function streamingChart(host){
     const table=host.parentElement.querySelector('table');

@@ -5,13 +5,13 @@
   // Each link selects an existing, labeled recording in the listening lab.
   const directions = [
     {title:['环境与声源','Scenes & sound sources'], note:['声景、城市声与环境事件','Places, sources and events'], icon:'M3 19V11h4v8m2 0V5h5v14m3 0V9h4v10M2 20h20', cases:[['C02','声学场景','Acoustic scene'],['C04','环境声音','Sound events'],['C01','声源推理','Source reasoning']]},
-    {title:['音乐与乐器','Music & instruments'], note:['辨认乐器，判断音乐线索','Instrument families and musical cues'], icon:'M8 17V6l12-3v12M8 9l12-3M8 17a3 2.5 0 1 1-3-2.5q3 0 3 2.5m12-2a3 2.5 0 1 1-3-2.5q3 0 3 2.5', cases:[['C13','乐器类别','Instrument family'],['N03','音乐问答','Music question']]},
-    {title:['语言与内容','Language & content'], note:['识别语种、指令和意图','Languages, commands and intent'], icon:'M3 5h18v12H9l-5 4v-4H3zM7 9h10M7 13h6', cases:[['C05','语种识别','Language ID'],['C08','用户意图','Spoken intent'],['N05','语音与文本匹配','Speech–text match']]},
-    {title:['说话人与声线','Speaker & voice'], note:['比较说话人，判断语音真伪','Speaker matching and voice authenticity'], icon:'M9 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 8q1-6 7-6t7 6m1-13q3 3 0 6m3-8q5 5 0 10', cases:[['N08','同一说话人','Speaker match'],['N04','合成语音','Synthetic speech']]},
-    {title:['情绪与语气','Emotion & tone'], note:['听出情绪与讽刺语气','Emotion and sarcasm in speech'], icon:'M4 9q8-9 16 0v3q0 7-8 10-8-3-8-10zM7 10h2m6 0h2m-9 5q4 4 8 0', cases:[['C07','语音情绪','Speech emotion'],['N06','讽刺语气','Sarcasm']]},
+    {title:['音乐与乐器','Music & instruments'], note:['辨认乐器，判断音乐线索','Instrument families and musical cues'], icon:'M8 17V6l12-3v12M8 9l12-3M8 17a3 2.5 0 1 1-3-2.5q3 0 3 2.5m12-2a3 2.5 0 1 1-3-2.5q3 0 3 2.5', cases:[['C12','乐器类别','Instrument family'],['N03','音乐问答','Music question']]},
+    {title:['语言与内容','Language & content'], note:['识别语种、指令和意图','Languages, commands and intent'], icon:'M3 5h18v12H9l-5 4v-4H3zM7 9h10M7 13h6', cases:[['C05','语种识别','Language ID'],['C08','用户意图','Spoken intent']]},
+    {title:['说话人与声线','Speaker & voice'], note:['比较说话人，判断语音真伪','Speaker matching and voice authenticity'], icon:'M9 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 8q1-6 7-6t7 6m1-13q3 3 0 6m3-8q5 5 0 10', cases:[['N07','同一说话人','Speaker match'],['N04','合成语音','Synthetic speech']]},
+    {title:['情绪与语气','Emotion & tone'], note:['听出情绪与讽刺语气','Emotion and sarcasm in speech'], icon:'M4 9q8-9 16 0v3q0 7-8 10-8-3-8-10zM7 10h2m6 0h2m-9 5q4 4 8 0', cases:[['C07','语音情绪','Speech emotion'],['N05','讽刺语气','Sarcasm']]},
     {title:['音质与发音','Quality & pronunciation'], note:['为听感、发音和韵律评分','Perceived quality, articulation and prosody'], icon:'M3 6h9m4 0h5M3 12h3m4 0h11M3 18h12m4 0h2M12 3v6M7 9v6m9 0v6', cases:[['S05','整体音质','Overall quality'],['S06','发音准确度','Pronunciation'],['S08','韵律','Prosody']]},
-    {title:['对话与话轮','Conversation & turns'], note:['判断话轮结束和多人重叠','Turn completion and overlapping voices'], icon:'M2 4h14v9H8l-4 3v-3H2zM18 9h4v11h-3v2l-5-3h-4v-3', cases:[['N07','话轮结束','End of turn'],['N01','重叠说话','Speech overlap']]},
-    {title:['流式感知','Streaming decisions'], note:['Jev-Tiny 随录音更新判断','Jev-Tiny updates as audio arrives'], icon:'M2 12h3l2-8 3 16 3-14 3 11 2-5h4', cases:[['T01','城市声音事件','Urban events'],['T02','语音活动','Voice activity'],['T03','滚动信噪比','Rolling SNR']]}
+    {title:['对话与话轮','Conversation & turns'], note:['判断话轮结束和多人重叠','Turn completion and overlapping voices'], icon:'M2 4h14v9H8l-4 3v-3H2zM18 9h4v11h-3v2l-5-3h-4v-3', cases:[['N06','话轮结束','End of turn'],['N01','重叠说话','Speech overlap']]},
+    {title:['流式感知','Streaming decisions'], note:['Jev-Tiny 随录音更新判断','Jev-Tiny updates as audio arrives'], icon:'M2 12h3l2-8 3 16 3-14 3 11 2-5h4', cases:[['T01','语音活动','Voice activity'],['T02','滚动信噪比','Rolling SNR']]}
   ];
   const field=section.querySelector('.cap-field');
   const routes=field.querySelector('.cap-routes');

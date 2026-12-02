@@ -4,9 +4,9 @@ const $ = id => document.getElementById(id);
 const cases = window.JEV_CASES;
 const groups = [
   {key:'C',label:'Choice', zh:'识别与选择', en:'Identify a sound', id:'C01', question:['是什么在发出这个声音？','What is making this sound?']},
-  {key:'N',label:'Noul', zh:'验证一个判断', en:'Test a proposition', id:'N08', question:['两段录音里是同一个人在说话吗？','Is it the same speaker in both recordings?']},
+  {key:'N',label:'Noul', zh:'验证一个判断', en:'Test a proposition', id:'N07', question:['两段录音里是同一个人在说话吗？','Is it the same speaker in both recordings?']},
   {key:'S',label:'Score', zh:'衡量声音质量', en:'Rate audio quality', id:'S05', question:['这段语音的整体音质如何？','How good is the speech quality?']},
-  {key:'T',label:'Streaming', zh:'追踪声音变化', en:'Track changes', id:'T02', question:['此刻有人在说话吗？','Is anyone speaking now?']}
+  {key:'T',label:'Streaming', zh:'追踪声音变化', en:'Track changes', id:'T01', question:['此刻有人在说话吗？','Is anyone speaking now?']}
 ];
 const pct = n => (100*n).toFixed(2)+'%';
 const yesNo = v => v ? tr('是','Yes') : tr('否','No');
@@ -104,7 +104,7 @@ function showScene(index, play=false){
 }
 function streamFrame(){
   const ms=listening?heroAudio.currentTime*1000:elapsed;
-  return Math.min(byId('T02').p.length-1,Math.floor(ms/160+1e-7)-1);
+  return Math.min(byId('T01').p.length-1,Math.floor(ms/160+1e-7)-1);
 }
 function renderTrackLabel(){
   const c=byId(groups[scene].id);
@@ -165,8 +165,8 @@ function renderHeroAnswers(c){
   });
   $('hero-answers').innerHTML=`<div class="audition-answers" data-count="${labels.length}">${buttons.join('')}</div>`;
   const frame=scene===3?streamFrame():-1;
-  const heading=scene===0?labels[best]:scene===1?(c.result?'True':'False')+' · '+speakers[best]:scene===2?c.result.toFixed(3):'';
-  const sub=scene===0?pct(probs[best]):scene===1?tr('模型概率 ','Model probability ')+pct(probs[best]):scene===2?tr('模型评分 · 归一化至 0–1','Model rating · normalized to 0–1'):'';
+  const heading=scene===0?labels[best]:scene===1?(c.result?'True':'False')+' · '+speakers[best]:scene===2?c.mos[0].toFixed(3)+' / 5':'';
+  const sub=scene===0?pct(probs[best]):scene===1?tr('模型概率 ','Model probability ')+pct(probs[best]):scene===2?tr('模型评分 · 1–5 分','Model rating · 1–5'):'';
   $('scene-output').innerHTML=`<strong id="hero-value">${esc(heading)}</strong><div class="signal-meta"><span id="hero-detail">${esc(sub)}</span><a href="#library" data-open="${c.id}">${tr('查看样例','View case')} ↗</a></div><span class="your-pick" role="status">${picked===null?'':esc(tr('你的选择','Your choice')+' · '+labels[picked])}</span>`;
   if(scene===3)updateHeroValue(frame);
 }
@@ -190,8 +190,8 @@ function updateHeroValue(idx=streamFrame()){
   if(scene!==3)return;
   const value=$('hero-value'),detail=$('hero-detail');
   if(!value)return;
-  const probability=byId('T02').p[idx];
-  value.textContent=idx<0?tr('等待首帧','Awaiting audio'):probability>=.2?tr('True · 有人说话','True · Speech'):tr('False · 无人说话','False · No speech');
+  const c=byId('T01'),probability=c.p[idx];
+  value.textContent=idx<0?tr('等待首帧','Awaiting audio'):probability>=c.threshold?tr('True · 有人说话','True · Speech'):tr('False · 无人说话','False · No speech');
   detail.textContent=idx<0?'':((idx+1)*.16).toFixed(2)+' s · P(speech) '+pct(probability);
 }
 $('motion').onclick=()=>{running=!running;if(!running){++playbackRequest;heroAudio.pause();}else if(heroAudio.ended)showScene((scene+1)%groups.length,true);else playTrack();renderStage();};
@@ -330,7 +330,7 @@ function bars(rows){
 }
 function streamValue(c,p,i){
   if(c.kind==='choice')return choices(p)[0][0];
-  if(c.kind==='noul')return yesNo(p>=(c.threshold ?? (c.id==='T02'?.2:.05)))+' · '+pct(p);
+  if(c.kind==='noul')return yesNo(p>=c.threshold)+' · '+pct(p);
   if(!c.levels)return 'E = '+sumLevel(p).toFixed(2);
   return tr('档位 ','Level ')+c.levels[i]+' · E = '+sumLevel(p).toFixed(2);
 }
@@ -351,7 +351,7 @@ function updateStream(c, audio){
   const {options,caption}=window.JevListening;
   const p=c.p[i];
   if(c.kind==='choice')frame.innerHTML=options(Object.keys(c.criteria ?? p).map(k=>[k,caption(k),p[k]]),choices(p)[0][0]);
-  else if(c.kind==='noul')frame.innerHTML=options([[true,yesNo(true),p],[false,yesNo(false),1-p]],p>=(c.threshold ?? (c.id==='T02'?.2:.05)));
+  else if(c.kind==='noul')frame.innerHTML=options([[true,yesNo(true),p],[false,yesNo(false),1-p]],p>=c.threshold);
   else frame.innerHTML=options(p.map((v,n)=>[n,tr('档位 ','Level ')+n,v]));
 }
 const displayQuestions = {
@@ -364,23 +364,21 @@ const displayQuestions = {
   C07:['说话人的语气流露出什么情绪？','What emotion can you hear in the speaker’s voice?'],
   C08:['说话人想办理哪项银行业务？','Which banking service does the speaker need?'],
   C09:['录音里的说话声来自谁？','Who or what is speaking in the recording?'],
-  C10:['有多少个词包含至少一个重读音素？','How many words contain at least one stressed phoneme?'],
-  C11:['说话人最可能是哪种口音？','Which accent best matches the speaker’s voice?'],
-  C12:['你听到了人体发出的哪种非语言声音？','Which non-speech human sound can you hear?'],
-  C13:['录音中的乐器属于哪一类？','Which instrument family is playing?'],
-  C14:['说话人属于哪个年龄段？','Which age group does the speaker belong to?'],
-  C15:['录音中说了哪个指令词？','Which command word was spoken?'],
-  C16:['这是城市里的哪种声音？','Which urban sound can you hear?'],
-  C17:['说话人使用的是哪一类方言？','Which Chinese dialect family is being spoken?'],
+  C10:['说话人最可能是哪种口音？','Which accent best matches the speaker’s voice?'],
+  C11:['你听到了人体发出的哪种非语言声音？','Which non-speech human sound can you hear?'],
+  C12:['录音中的乐器属于哪一类？','Which instrument family is playing?'],
+  C13:['说话人属于哪个年龄段？','Which age group does the speaker belong to?'],
+  C14:['录音中说了哪个指令词？','Which command word was spoken?'],
+  C15:['这是城市里的哪种声音？','Which urban sound can you hear?'],
+  C16:['说话人使用的是哪一类方言？','Which Chinese dialect family is being spoken?'],
   N01:['录音中有至少 0.2 秒的多人同时说话吗？','Do two or more people speak at once for at least 0.2 seconds?'],
   N02:['录音中有至少 0.2 秒的人声说话吗？','Does the clip contain at least 0.2 seconds of spoken words?'],
   N03:['录音里的人正在听音乐吗？','Are the people in the recording listening to music?'],
   N04:['这段语音经过人工合成或处理吗？','Has this speech been synthesized or manipulated?'],
-  N05:['录音和这段文字的用词、顺序完全一致吗？','Does the recording match these words in this order?'],
-  N06:['说话人的语气带有讽刺意味吗？','Is the speaker being sarcastic?'],
-  N07:['录音结束时，说话人说完这一轮了吗？','Has the speaker finished their turn by the end of the clip?'],
-  N08:['两段录音来自同一位说话人吗？','Do both recordings feature the same speaker?'],
-  N09:['说话人使用的是方言吗？','Is the speaker using a Chinese dialect?'],
+  N05:['说话人的语气带有讽刺意味吗？','Is the speaker being sarcastic?'],
+  N06:['录音结束时，说话人说完这一轮了吗？','Has the speaker finished their turn by the end of the clip?'],
+  N07:['两段录音来自同一位说话人吗？','Do both recordings feature the same speaker?'],
+  N08:['说话人使用的是方言吗？','Is the speaker using a Chinese dialect?'],
   S01:['音色失真对这段语音的听感影响有多大？','How does coloration affect the quality of this speech?'],
   S02:['语音中的断续有多影响听感？','How much do interruptions affect speech quality?'],
   S03:['这段语音的响度听起来合适吗？','How appropriate is the loudness of this recording?'],
@@ -391,8 +389,8 @@ const displayQuestions = {
   S08:['这句英语的重音、节奏和语调有多自然？','How natural are the stress, rhythm and intonation?'],
   S09:['这段普通话里，十个字能听清几个？','How many of the ten Mandarin characters are intelligible?'],
   S10:['你会给这段语音的整体音质打几分？','How would you rate the overall quality of this recording?'],
-  T01:['此刻能听到哪些城市声音事件？','Which urban sound events are active now?'],
-  T02:['此刻有人在说话吗？','Is anyone speaking right now?'],
+  T01:['此刻有人在说话吗？','Is speech active at this decision time?'],
+  T02:['刚过去的 1.28 秒内，信噪比处于哪个等级？','Estimate the SNR level over the preceding 1.28-second window.'],
   T03:['过去 1.28 秒的语音信噪比属于哪一档？','Which SNR level fits the past 1.28 seconds of speech?'],
   T04:['此刻能听到哪些家庭环境声音？','Which domestic sound events are active now?'],
   T05:['对方已经说完，现在可以接话了吗？','Has the speaker finished, so the system can reply now?'],
@@ -412,7 +410,7 @@ function renderReader(){
   let result;
   if(stream){
     const d=c.p.map((p,i)=>`${i?'L':'M'}${((i+1)/c.p.length*1000).toFixed(2)} ${(60-56*traceValue(c,p)).toFixed(2)}`).join(' ');
-    const scale=c.kind==='choice'?tr('最高候选概率','Top candidate probability'):c.kind==='score'?tr('期望档位 · 0–9','Expected level · 0–9'):'P(true) · '+tr('阈值 ','threshold ')+(c.threshold ?? (c.id==='T02'?.2:.05)).toFixed(2);
+    const scale=c.kind==='choice'?tr('最高候选概率','Top candidate probability'):c.kind==='score'?tr('期望档位 · 0–9','Expected level · 0–9'):'P(true) · '+tr('展示阈值 ','display threshold ')+c.threshold.toFixed(2);
     result=`<header><h4>${tr('每 160 ms 的决策','Decisions every 160 ms')}</h4><strong id="now"></strong></header><div class="trace"><svg viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/><line id="cursor" y1="0" y2="64"/></svg></div><small>${scale}</small><p class="ref">${ref} · <b id="gold"></b></p><details><summary>${tr('当前帧概率','Current frame probabilities')}</summary><div id="frame-data"></div></details>`;
   }else{
     const {caption,letter,options}=window.JevListening;
@@ -434,7 +432,8 @@ function renderReader(){
     result=`<header><h4>${label}</h4><strong>${esc(answer)}</strong></header>${cards}<div class="ref">${ref}${c.mos?' (1–5)':c.kind==='score'?tr('（归一化）',' (normalized)'):''} · <b>${esc(reference)}</b></div>`;
   }
   $('reader').querySelectorAll('audio').forEach(a=>a.pause());
-  $('reader').innerHTML=`${questionHeading(c)}${tracks}<section class="results">${result}</section>`;
+  const modelLabel=stream?'Qwen-Audio-3.1-Jev-Tiny':'Qwen-Audio-3.1-Jev';
+  $('reader').innerHTML=`${questionHeading(c)}<p class="case-model">${modelLabel}</p>${tracks}<section class="results">${result}</section>`;
   $('reader').querySelectorAll('.sample-player').forEach(window.JevSamplePlayer.bind);
   if(stream){
     lastTick=-2;const audio=$('clip0');const update=()=>updateStream(c,audio);
