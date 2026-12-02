@@ -1,54 +1,32 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Qwen-Audio-Jev</title>
-  <link rel="icon" href="assets/logo.svg">
-  <link rel="stylesheet" href="styles.css?v=request-files1">
-  <script defer src="demo-data.js?v=jev31"></script>
-  <script defer src="stream-data.js?v=jev31"></script>
-  <script defer src="language.js?v=jev-guide1"></script>
-  <script defer src="assets/tour-waveforms.js"></script>
-  <script defer src="tour.js?v=jev31"></script>
-  <script defer src="sample-language.js"></script>
-  <script defer src="app.js?v=request-sdk1"></script>
-</head>
-<body id="top">
-  <a class="skip" href="#demos"><span data-en="Skip to demos">跳至演示</span></a>
-  <header><div class="shell topbar">
-    <a href="#top" class="brand"><img src="assets/logo.svg" alt="">Qwen-Audio-Jev</a>
-    <nav aria-label="主导航" data-aria-en="Main navigation"><a href="#overview"><span data-en="Overview">项目概览</span></a><a href="#models"><span data-en="Models">模型家族</span></a><a href="#demos"><span data-en="Demos">效果演示</span></a></nav>
-    <a class="report-link" href="https://arxiv.org/abs/2610.21614" target="_blank" rel="noreferrer"><span aria-hidden="true">▤</span> <span data-en="Report">技术报告</span></a>
-    <div class="languages" role="group" aria-label="页面语言" data-aria-en="Page language"><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="zh" lang="zh-CN">中文</button></div>
-  </div></header>
-  <main>
-    <section class="hero" id="overview">
-      <div class="shell hero-grid">
-        <div class="intro">
-          <h1>Qwen-Audio<span>-Jev</span></h1>
-          <h2><span data-en="A unified interface for audio decisions">统一的音频决策接口</span></h2>
-          <p><span data-en="Qwen-Audio-Jev is a unified audio decision model that supports selection, binary judgment and scoring through three interfaces: Choice, Noul and Score. Given audio, a natural-language question and answer specifications, its dedicated decision head directly outputs a probability distribution or numerical score, without autoregressive answer generation.">Qwen-Audio-Jev 是面向音频理解的统一决策模型，通过 Choice、Noul 和 Score 三种接口支持选择、二元判断与评分。模型以音频、自然语言问题和答案规范为输入，通过专用决策头直接输出概率分布或数值评分，无需自回归生成答案。</span></p>
-          <div class="actions"><a class="button primary" href="#demos"><i class="play-icon"></i> <span data-en="Explore demos">探索效果演示</span></a><a class="button outline" href="#models"><span data-en="Meet the models">了解模型</span></a></div>
-        </div>
-        <section id="tour" class="tour" aria-label="能力概览动画" data-aria-en="Animated capability overview">
-          <div class="tour-head"><span class="tour-index" id="tour-index">01 / 04</span><span id="tour-type"></span></div>
-          <div id="scene-content"></div>
-          <div class="tour-controls"><div class="tour-scenes" id="tour-scenes"></div><button id="tour-toggle" type="button"></button><button id="tour-replay" type="button" aria-label="重播本幕" data-aria-en="Replay scene">↻</button></div>
-          <div class="tour-progress" aria-hidden="true"><i id="tour-progress"></i></div>
-        </section>
-      </div>
-      <div class="shell primitive-strip" aria-label="选择演示类型" data-aria-en="Choose a demo type">
-        <a href="#demos" data-jump="choice"><span class="primitive-mark choice-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span><strong><span data-en="Choice">选择</span></strong><small><span data-en="Probability across candidates">候选项概率分布</span></small></span></a>
-        <a href="#demos" data-jump="noul"><span class="primitive-mark noul-mark" aria-hidden="true"><i></i><i></i></span><span><strong><span data-en="Noul">判断</span></strong><small><span data-en="Probability of a proposition">命题成立概率</span></small></span></a>
-        <a href="#demos" data-jump="score"><span class="primitive-mark score-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span><strong><span data-en="Score">评分</span></strong><small><span data-en="Rating distribution and expectation">等级分布与期望值</span></small></span></a>
-      </div>
-    </section>
-    <section id="models" class="shell section">
-      <div class="section-title">
-        <h2><span data-en="Model family">模型家族</span></h2>
-        <a class="button outline" href="https://github.com/QwenAudio/Qwen-Audio-Jev/blob/main/docs/vllm.md"><span data-en="Run with vLLM">使用 vLLM 推理</span></a>
-      </div>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#141222"><title>Qwen-Audio-Jev</title><link rel="icon" href="assets/qwen-mark.png"><link rel="stylesheet" href="studio.css"><script defer src="cases.js"></script><script defer src="language.js"></script><script defer src="sample-player.js"></script><script defer src="case-scenes.js"></script><script defer src="listening.js"></script><script defer src="studio.js"></script><link rel="stylesheet" href="research.css"><script defer src="research.js"></script><script defer src="stability.js"></script><script type="module" src="hero-mark.js"></script><script defer src="figure-walkthrough.js"></script></head>
+<body id="top"><a class="skip" href="#library" data-en="Skip to examples">跳至样例</a>
+<header><div class="shell top"><a class="brand" href="#top" aria-label="Qwen Audio"><img src="assets/qwen-mark.png" alt=""><span>Qwen Audio</span></a><nav><a href="#overview" data-en="Overview">项目概览</a><a href="#architecture" data-en="Architecture">模型架构</a><a href="#library" data-en="Listen">试听实验室</a><a href="#models" data-en="Models">模型家族</a><a href="#benchmarks" data-en="Evaluation">评测结果</a><a href="#roadmap" data-en="Roadmap">路线图</a></nav><div class="tools"><div class="languages"><button data-lang="en">EN</button><button data-lang="zh">中文</button></div><a class="paper" href="assets/Qwen-Audio-Jev-English.pdf" target="_blank" data-en="Read paper">技术报告</a></div></div></header>
+<main><section id="overview" class="hero"><div class="shell"><div class="herogrid"><div class="intro">
+<div class="hero-mark" aria-hidden="true"><img src="assets/qwen-mark.png" alt=""></div><h1 aria-label="Qwen-Audio-Jev">Qwen-Audio<span>Jev<span class="period">.</span></span></h1>
+<h2 data-en="How does sound become a decision?">声音如何成为判断？</h2>
+<p data-en="Give Jev a recording, a question and an answer format. Its decision head returns a choice, a probability or a score. Jev-Tiny can also update its answer as it listens.">给 Jev 一段录音、一个问题和答案格式，决策头就能给出选项、概率或评分。Jev-Tiny 还能边听边更新判断。</p>
+<div class="actions"><a class="primary" href="#library"><b aria-hidden="true">▷</b><span data-en="Listen to the examples">进入试听实验室</span></a><a class="quiet" href="#architecture" data-en="Explore the architecture">了解模型架构</a></div></div>
+<div class="stage"><div class="stagehead"><span class="sig"><i></i> SIGNAL VIEW</span><button id="motion"></button></div><div class="hero-evidence"><canvas id="sculpt" aria-hidden="true"></canvas></div><div class="signal-readout"><div><h3 id="scene-question"></h3></div><div id="scene-output"></div></div><div id="hero-answers"></div><div class="hero-player"><div class="track-tools"><div id="track-label"></div><button type="button" id="enable-sound" data-en="Enable sound" hidden>开启声音</button></div><div class="wave-player">
+  <button type="button" id="wave-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="play-symbol" d="m8 5 11 7-11 7z"/><path class="pause-symbol" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
+  <div class="wave-seek"><svg viewBox="0 0 360 28" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wave-ink"><stop stop-color="#bba2ff"/><stop offset="1" stop-color="#9ae8d5"/></linearGradient><clipPath id="wave-mask"><rect id="wave-fill" width="0" height="28"/></clipPath></defs><path id="wave-shape"/><use href="#wave-shape" clip-path="url(#wave-mask)"/></svg><input id="wave-position" type="range" min="0" max="1" step="0.01" value="0"></div>
+  <span id="wave-clock"></span>
+  <button type="button" id="wave-mute"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 8q4 4 0 8m3-11q6 7 0 14"/></svg></button>
+</div><audio id="hero-audio" hidden preload="auto" playsinline></audio></div></div></div><div class="rail" id="rail"></div></div></section>
+<section class="shell section engineering" id="architecture">
+<div class="eyebrow"><i></i> MODEL ARCHITECTURE</div><div class="sectionlead"><h2><span data-en="A decision inside the audio model.">在声音里读出答案。</span></h2><p><span data-en="The question defines the task and the answer specification defines valid outputs. An encoder and adaptor feed the recording to the decoder. Its hidden state at a decision token drives the requested readout.">问题定义要判断什么，答案规范定义如何回答。音频经过编码器和适配器后进入解码器，决策头从指定标记的隐藏状态直接读出结果。</span></p></div>
+<figure class="report-figure architecture-wide"><a class="figure-link" href="assets/architecture.svg"><img loading="lazy" src="assets/architecture.svg" alt="Jev 的共享架构与三类决策输出" data-alt-en="Shared architecture and three decision readouts"></a><figcaption><span>FIG. 01　</span><span data-en="Shared architecture and three decision readouts">Jev 的共享架构与三类决策输出</span><a class="expand-fig" href="assets/architecture.svg"><span data-en="Enlarge figure">放大原图</span></a></figcaption></figure>
+<div class="method-grid"><article class="timing"><h3><span data-en="When is a decision made?">什么时候做决定？</span></h3>
+<div class="mode-tabs" role="group" aria-label="Input mode"><button type="button" data-timing="clip" aria-pressed="true"><span data-en="Full clip">整段音频</span></button><button type="button" data-timing="stream" aria-pressed="false"><span data-en="Streaming">流式音频</span></button></div>
+<div id="token-diagram"></div><p id="timing-note"></p></article>
+<article class="readouts"><h3><span data-en="Three ways to read a decision state">同一段隐藏状态，三种读法</span></h3>
+<dl><dt>Choice</dt><dd><span data-en="Normalize over 2–64 supplied candidates and select the most probable option.">对 2–64 个候选项归一化，选取概率最高的一项。</span></dd><dt>Noul</dt><dd><span data-en="Apply a sigmoid to get the probability that a proposition is true. The application chooses a threshold.">用 sigmoid 得到命题成立概率，应用可按任务设置判断阈值。</span></dd><dt>Score</dt><dd><span data-en="Predict probabilities over 2–10 ordered levels and use their weighted mean as a continuous rating.">对 2–10 个有序等级预测概率，以加权平均得到连续评分。</span></dd></dl></article></div>
+<details id="training" class="training" open><summary><span data-en="How are the three readouts trained?">模型如何学会这三种判断？</span></summary><p><span data-en="Each question activates one objective. Choice learns candidate distributions with cross-entropy, Noul uses binary cross-entropy, and Score combines probability matching, level distance and mean-score error. Gradients flow through the head, backbone, adaptor and audio encoder.">每个问题只激活相应的训练目标。Choice 用交叉熵学习候选分布，Noul 用二元交叉熵学习真假，Score 同时学习等级概率、等级距离和均值误差。梯度经决策头回传至主干、适配器和音频编码器。</span></p><figure class="report-figure"><a class="figure-link" href="assets/training.svg"><img loading="lazy" src="assets/training.svg" alt="问题对应监督目标，梯度沿模型回传" data-alt-en="Question-specific objectives and direct backpropagation"></a><figcaption><span>FIG. 02　</span><span data-en="Question-specific objectives and direct backpropagation">问题对应监督目标，梯度沿模型回传</span><a class="expand-fig" href="assets/training.svg"><span data-en="Enlarge figure">放大原图</span></a></figcaption></figure></details>
+</section>
+<section class="shell lab section" id="library"><div class="eyebrow"><i></i>LISTENING LAB</div><div class="sectionlead"><h2 data-en="Listen to the evidence.">听一听，再看判断。</h2><p data-en="Explore 55 recorded examples. Compare the prompt, the output and the reference. In streaming examples, seek to hear what the model had heard at each decision.">从 55 组试听样例中选择任务，对照问题、模型输出与参考标签。流式样例支持拖动回听，查看每次判断时模型已经听到了什么。</p></div>
+<div id="filters" class="filters" role="group" aria-label="Task"></div><p id="guide"></p><div class="labgrid"><aside><label for="case-select" data-en="Choose a recording">选择录音</label><select id="case-select"></select><div id="case-list"></div></aside><article id="reader"></article></div>
+</section>    <section id="models" class="shell section">
+      <div class="section-title"><h2><span data-en="Model family">模型家族</span></h2></div>
       <div class="model-grid">
         <article>
           <span class="model-label"><span data-en="Non-streaming decisions only">仅支持非流式决策</span></span>
@@ -69,18 +47,18 @@
           </dl>
         </article>
       </div>
-      <div class="benchmarks" id="benchmarks">
-        <h3><span data-en="Benchmark results">基准评测</span></h3>
+      </section><section class="shell section benchmarks" id="benchmarks"><div class="eyebrow"><i></i> EVALUATION</div>
+        <div class="sectionlead"><h2><span data-en="Where do the models agree with the evidence?">哪些判断更可靠？</span></h2><p><span data-en="Select a task and metric to compare Jev and Jev-Tiny on the same benchmark. Streaming evaluates Tiny’s frame-level decisions on replayed recordings.">按任务切换指标，对照 Jev 与 Jev-Tiny 在同一评测集上的表现。流式专项评估 Tiny 在音频回放中的逐帧判断。</span></p></div>
         <div class="switches bench-switches" role="group" aria-label="评测任务" data-aria-en="Benchmark task">
           <button type="button" data-benchmark="choice" aria-controls="bench-choice" aria-pressed="true"><span data-en="Choice">选择</span></button>
+          <button type="button" data-benchmark="position" aria-controls="bench-position" aria-pressed="false"><span data-en="Position stability">选项位置稳定性</span></button>
           <button type="button" data-benchmark="noul" aria-controls="bench-noul" aria-pressed="false"><span data-en="Noul">判断</span></button>
           <button type="button" data-benchmark="score" aria-controls="bench-score" aria-pressed="false"><span data-en="Score">评分</span></button>
           <button type="button" data-benchmark="stream" aria-controls="bench-stream" aria-pressed="false"><span data-en="Streaming decisions">流式决策</span></button>
         </div>
         <article class="bench-panel" id="bench-choice">
           <div class="bench-heading"><h4 id="bench-choice-title"><span data-en="Acoustic classification and audio QA">声学分类与音频问答</span></h4></div>
-          <div class="bench-scroll" tabindex="0" role="region" aria-labelledby="bench-choice-title">
-            <table aria-labelledby="bench-choice-title">
+<div class="chart-space" data-chart="choice"></div><div hidden><table aria-labelledby="bench-choice-title">
             <thead><tr><th rowspan="2" scope="col"><span data-en="Benchmark">基准</span></th><th colspan="2" scope="colgroup"><span data-en="Accuracy">准确率</span> % ↑</th><th colspan="2" scope="colgroup"><span data-en="Macro-F1">宏平均 F1</span> % ↑</th></tr>
               <tr><th scope="col">Qwen-Audio-3.1-Jev</th><th scope="col">Qwen-Audio-3.1-Jev-Tiny</th><th scope="col">Qwen-Audio-3.1-Jev</th><th scope="col">Qwen-Audio-3.1-Jev-Tiny</th></tr></thead>
             <tbody>
@@ -89,6 +67,7 @@
               <tr><th scope="row">NonSpeech7k</th><td>92.69</td><td>92.41</td><td>92.35</td><td>92.55</td></tr>
               <tr><th scope="row">DiDiSpeech</th><td>100.00</td><td>100.00</td><td>100.00</td><td>100.00</td></tr>
               <tr><th scope="row">MELD</th><td>56.85</td><td>53.93</td><td>38.84</td><td>33.24</td></tr>
+              <tr><th scope="row">MMAU-mini</th><td>78.90</td><td>71.70</td><td>–</td><td>–</td></tr>
               <tr><th scope="row">MMAU</th><td>79.23</td><td>71.79</td><td>–</td><td>–</td></tr>
               <tr><th scope="row">MMSU</th><td>82.38</td><td>66.58</td><td>–</td><td>–</td></tr>
               <tr><th scope="row">MMAR</th><td>67.70</td><td>52.90</td><td>–</td><td>–</td></tr>
@@ -99,13 +78,10 @@
               <tr><th scope="row">FLEURS-20</th><td>99.10</td><td>40.10</td><td>99.10</td><td>36.34</td></tr>
               <tr><th scope="row">Samrómur-Age</th><td>67.50</td><td>55.50</td><td>68.17</td><td>52.91</td></tr>
             </tbody>
-            </table>
-          </div>
-        </article>
+            </table></div></article>
         <article class="bench-panel" id="bench-noul" hidden>
           <div class="bench-heading"><h4 id="bench-noul-title"><span data-en="Speaker verification and audio judgments">说话人验证与音频判断</span></h4></div>
-          <div class="bench-scroll" tabindex="0" role="region" aria-labelledby="bench-noul-title">
-            <table aria-labelledby="bench-noul-title">
+<div class="chart-space" data-chart="noul"></div><div hidden><table aria-labelledby="bench-noul-title">
             <thead><tr><th rowspan="2" scope="col"><span data-en="Benchmark">基准</span></th><th colspan="2" scope="colgroup"><span data-en="Accuracy">准确率</span> % ↑</th><th colspan="2" scope="colgroup"><span data-en="ROC AUC">ROC AUC</span> % ↑</th><th colspan="2" scope="colgroup"><span data-en="EER">等错误率</span> % ↓</th><th colspan="2" scope="colgroup"><span data-en="Brier">Brier 分数</span> ↓</th></tr>
               <tr><th scope="col">Qwen-Audio-3.1-Jev</th><th scope="col">Qwen-Audio-3.1-Jev-Tiny</th><th scope="col">Qwen-Audio-3.1-Jev</th><th scope="col">Qwen-Audio-3.1-Jev-Tiny</th><th scope="col">Qwen-Audio-3.1-Jev</th><th scope="col">Qwen-Audio-3.1-Jev-Tiny</th><th scope="col">Qwen-Audio-3.1-Jev</th><th scope="col">Qwen-Audio-3.1-Jev-Tiny</th></tr></thead>
             <tbody>
@@ -117,14 +93,10 @@
               <tr><th scope="row"><span data-en="AMI speech overlap">AMI 重叠语音</span></th><td>89.80</td><td>86.90</td><td>94.68</td><td>94.83</td><td>10.00</td><td>11.40</td><td>0.0910</td><td>0.1163</td></tr>
               <tr><th scope="row">Smart Turn v3.2</th><td>96.39</td><td>95.49</td><td>99.20</td><td>99.00</td><td>3.65</td><td>4.57</td><td>0.0314</td><td>0.0379</td></tr>
             </tbody>
-            </table>
-          </div>
-          <p class="bench-note"><span data-en="Brier scores use the 0–1 scale.">Brier 分数范围为 0–1。</span></p>
-        </article>
+            </table></div><p class="bench-note"><span data-en="Brier scores use the 0–1 scale.">Brier 分数范围为 0–1。</span></p></article>
         <article class="bench-panel" id="bench-score" hidden>
           <div class="bench-heading"><h4 id="bench-score-title"><span data-en="Agreement with human ratings">模型评分与人工评分的一致性</span></h4></div>
-          <div class="bench-scroll" tabindex="0" role="region" aria-labelledby="bench-score-title">
-            <table aria-labelledby="bench-score-title">
+<div class="chart-space" data-chart="score"></div><div hidden><table aria-labelledby="bench-score-title">
             <thead><tr><th rowspan="2" scope="col"><span data-en="Benchmark">基准</span></th><th colspan="2" scope="colgroup"><span data-en="MAE">MAE</span> ↓</th><th colspan="2" scope="colgroup"><span data-en="RMSE">RMSE</span> ↓</th><th colspan="2" scope="colgroup"><span data-en="Pearson">Pearson</span> ↑</th><th colspan="2" scope="colgroup"><span data-en="Spearman">Spearman</span> ↑</th></tr>
               <tr><th scope="col">Qwen-Audio-3.1-Jev</th><th scope="col">Qwen-Audio-3.1-Jev-Tiny</th><th scope="col">Qwen-Audio-3.1-Jev</th><th scope="col">Qwen-Audio-3.1-Jev-Tiny</th><th scope="col">Qwen-Audio-3.1-Jev</th><th scope="col">Qwen-Audio-3.1-Jev-Tiny</th><th scope="col">Qwen-Audio-3.1-Jev</th><th scope="col">Qwen-Audio-3.1-Jev-Tiny</th></tr></thead>
             <tbody>
@@ -139,14 +111,10 @@
               <tr><th scope="row"><span data-en="SpeechOcean762 prosody">SpeechOcean762 韵律</span></th><td>0.1885</td><td>0.1212</td><td>0.2143</td><td>0.1445</td><td>0.3249</td><td>0.4025</td><td>0.3110</td><td>0.4196</td></tr>
               <tr><th scope="row"><span data-en="TMHINT-QI intelligibility">TMHINT-QI 可懂度</span></th><td>0.1959</td><td>0.2340</td><td>0.2315</td><td>0.2813</td><td>0.6085</td><td>0.6415</td><td>0.6288</td><td>0.6767</td></tr>
             </tbody>
-            </table>
-          </div>
-          <p class="bench-note"><span data-en="MAE and RMSE use ratings normalized to 0–1.">MAE 和 RMSE 按 0–1 归一化评分计算。</span></p>
-        </article>
+            </table></div><p class="bench-note"><span data-en="MAE and RMSE use ratings normalized to 0–1.">MAE 和 RMSE 按 0–1 归一化评分计算。</span></p></article>
         <article class="bench-panel" id="bench-stream" hidden>
           <div class="bench-heading"><h4 id="bench-stream-title"><span data-en="Speech activity and rolling SNR">语音活动检测与滚动信噪比</span></h4></div>
-          <div class="bench-scroll" tabindex="0" role="region" aria-labelledby="bench-stream-title">
-            <table aria-labelledby="bench-stream-title">
+<div class="chart-space" data-chart="stream"></div><div hidden><table aria-labelledby="bench-stream-title">
             <thead><tr><th scope="col"><span data-en="Benchmark">基准</span></th><th scope="col"><span data-en="Metric">指标</span></th><th scope="col">Qwen-Audio-3.1-Jev-Tiny</th></tr></thead>
             <tbody>
               <tr><th scope="rowgroup" rowspan="5">AISHELL-4 VAD</th><th scope="row"><span data-en="Accuracy">准确率</span> ↑</th><td>92.03%</td></tr>
@@ -160,35 +128,6 @@
               <tr><th scope="row"><span data-en="Exact-level accuracy">等级完全匹配率</span> ↑</th><td>53.13%</td></tr>
               <tr><th scope="row"><span data-en="Within one level">相差一级以内的比例</span> ↑</th><td>88.79%</td></tr>
             </tbody>
-            </table>
-          </div>
-        </article>
-      </div>
-    </section>
-    <section id="demos" class="shell section">
-      <div class="section-title"><h2><span data-en="Demos">效果演示</span></h2></div>
-      <section class="demo-subsection" id="full-clip-demos" aria-labelledby="full-clip-title">
-        <div class="section-title">
-          <div>
-            <h3 id="full-clip-title"><span data-en="Listen to the full clip, then decide">听完音频，做出决策</span></h3>
-            <p><span data-en="These clips replay recorded predictions. In the Python tutorial, Jev-Tiny picks one of ten instruments for a music clip on your GPU and writes the result to">这里回放的是已记录的预测。在 Python 教程里，Jev-Tiny 会在你的 GPU 上听一段音乐，从十种乐器中选出一种，把结果写入</span> <code>decision.json</code><span data-en=".">。</span></p>
-          </div>
-          <a class="button outline" href="https://github.com/modelscope/FunASR/blob/main/examples/qwen_audio_jev/README_zh.md" data-href-en="https://github.com/modelscope/FunASR/blob/main/examples/qwen_audio_jev/README.md"><span data-en="FunASR instrument tutorial">FunASR 乐器判断教程</span></a>
-        </div>
-        <div class="switches" aria-label="输出类型" data-aria-en="Output type" id="tasks"></div>
-        <div class="workbench"><aside><h3><span data-en="Samples">样本列表</span></h3><div id="samples"></div></aside><article id="case-view" aria-label="选中的样本" data-aria-en="Selected sample"></article></div>
-      </section>
-      <section class="demo-subsection" id="streaming" aria-labelledby="streaming-title">
-        <div class="section-title"><h3 id="streaming-title"><span data-en="Decide as the audio plays">边听边判断</span></h3></div>
-        <div class="switches" id="stream-tasks" aria-label="流式案例" data-aria-en="Streaming examples"></div>
-        <article id="stream-view"></article>
-      </section>
-    </section>
-  </main>
-  <footer><div class="shell">
-    <a class="brand" href="#top"><img src="assets/logo.svg" alt="">Qwen-Audio-Jev</a>
-    <span class="footer-credit" lang="en">Alibaba · Qwen Audio</span>
-    <a class="footer-top" href="#top"><span data-en="Back to top">回到顶部</span></a>
-  </div></footer>
-</body>
-</html>
+            </table></div></article>
+<article class="bench-panel" id="bench-position" hidden><h3><span data-en="What happens when the correct answer moves?">正确答案换个位置，还会选对吗？</span></h3><p><span data-en="The correct answer cycles through 64 positions. Solid lines show accuracy at each position and dotted lines show the native-rotation means. Across all three benchmarks, Jev’s mean accuracy shifts by less than 0.3 percentage points.">在三组测试中，把正确答案轮换到 64 个位置。实线是各位置准确率，虚线是原生选项轮换的平均准确率。Jev 两种设置的平均准确率相差均不足 0.3 个百分点。</span></p><div id="slot-player"></div><div hidden><table><thead><tr><th><span data-en="Benchmark">评测集</span></th><th><span data-en="Model">模型</span></th><th><span data-en="Native accuracy %">原生准确率 %</span></th><th><span data-en="64-slot accuracy %">64 位准确率 %</span></th><th><span data-en="Native consistency %">原生一致性 %</span></th><th><span data-en="64-slot consistency %">64 位一致性 %</span></th></tr></thead><tbody><tr><td>MMAU-mini</td><td>Jev</td><td>76.49</td><td>76.74</td><td>92.43</td><td>93.24</td></tr><tr><td>MMAU-mini</td><td>Jev-Tiny</td><td>71.01</td><td>64.01</td><td>91.32</td><td>78.06</td></tr><tr><td>MMSU</td><td>Jev</td><td>82.23</td><td>82.07</td><td>95.11</td><td>95.26</td></tr><tr><td>MMSU</td><td>Jev-Tiny</td><td>65.99</td><td>57.47</td><td>88.47</td><td>74.63</td></tr><tr><td>MMAR</td><td>Jev</td><td>68.04</td><td>68.08</td><td>91.68</td><td>91.75</td></tr><tr><td>MMAR</td><td>Jev-Tiny</td><td>53.75</td><td>47.87</td><td>88.81</td><td>73.45</td></tr></tbody></table></div></article></section>
+<section class="section shell" id="roadmap"><div class="sectionlead"><h2><span data-en="Roadmap">开发路线图</span></h2><a href="https://github.com/QwenAudio/Qwen-Audio-Jev#roadmap"><span data-en="Follow on GitHub">在 GitHub 跟进</span> <i aria-hidden="true">↗</i></a></div><div class="road-grid"><article class="milestones released"><h3><span data-en="Released">已发布</span></h3><ul><li><span data-en="Checkpoint loading, command-line inference and a Python API">模型加载、命令行与 Python 推理接口</span></li><li><span data-en="Streaming speech activity and rolling SNR from files or waveform packets">流式语音活动与滚动信噪比检测，支持音频文件和连续波形输入</span></li><li><span data-en="Labelled task demos, benchmark results and audio provenance">带标签的任务示例、基准评测结果及音频来源</span></li></ul></article><article class="milestones upcoming"><h3><span data-en="Planned">计划中</span></h3><ul><li><span data-en="Extend full-clip decisions to longer recordings">让模型在更长的完整录音上完成理解与决策</span></li><li><span data-en="Bring more audio understanding tasks to streaming inference">让更多音频理解任务支持边听边判断</span></li></ul></article></div></section></main><dialog id="fig-dialog"><form method="dialog"><a id="figure-file" target="_blank" rel="noopener"><span data-en="Open vector image">打开矢量原图</span></a><button aria-label="Close" autofocus>×</button></form><div><img id="figure-large" alt=""></div></dialog><footer id="resources" class="resource-footer"><div class="shell"><h2><span data-en="Paper, code and models">论文、代码与模型</span></h2><div class="resource-grid"><article class="resource r0"><small><span data-en="Paper">论文</span></small><h3>arXiv</h3><div><a href="https://arxiv.org/abs/2610.21614"><span data-en="Read abstract">阅读摘要</span> <i aria-hidden="true">↗</i></a></div></article><article class="resource r1"><small><span data-en="Code and examples">代码与示例</span></small><h3>GitHub</h3><div><a href="https://github.com/QwenAudio/Qwen-Audio-Jev"><span data-en="Open repository">打开仓库</span> <i aria-hidden="true">↗</i></a></div></article><article class="resource r2"><small><span data-en="Model weights">模型权重</span></small><h3>Hugging Face</h3><div><a href="https://huggingface.co/FunAudioLLM/Qwen-Audio-3.1-Jev"><span data-en="Jev">Jev</span> <i aria-hidden="true">↗</i></a><a href="https://huggingface.co/FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny"><span data-en="Jev-Tiny">Jev-Tiny</span> <i aria-hidden="true">↗</i></a></div></article><article class="resource r3"><small><span data-en="Model weights">魔搭模型库</span></small><h3>ModelScope</h3><div><a href="https://modelscope.cn/models/FunAudioLLM/Qwen-Audio-3.1-Jev"><span data-en="Jev">Jev</span> <i aria-hidden="true">↗</i></a><a href="https://modelscope.cn/models/FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny"><span data-en="Jev-Tiny">Jev-Tiny</span> <i aria-hidden="true">↗</i></a></div></article></div><a class="return-top" href="#top"><span data-en="Back to top">返回页首</span> ↑</a></div></footer></body></html>
