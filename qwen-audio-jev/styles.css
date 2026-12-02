@@ -17,6 +17,8 @@ body {
     radial-gradient(ellipse at 100% 70%,#d8c5f54d,transparent 40%);
 }
 a {color:inherit;text-decoration:none}
+.request-files {margin-top:1em;color:var(--muted);font-size:.875rem}
+.request-files a {display:inline-block;color:var(--deep);text-decoration:underline;text-underline-offset:.18em}
 button,input {font:inherit}
 button {cursor:pointer;color:inherit}
 button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible {outline:3px solid var(--violet);outline-offset:3px}

@@ -6,6 +6,23 @@
 
 要在自己的 GPU 上对音频进行推理，可按[官方 vLLM 指南](https://github.com/QwenAudio/Qwen-Audio-Jev/blob/main/docs/vllm.md)安装 FunASR 后端，使用 Jev CLI 或 Python SDK 运行两个模型。
 
+## 不下载权重，先验证一条请求
+
+在“听完音频，做出决策”里选择“选择 → 意图识别”。把 **请求 JSON** 和 **WAV** 下载到同一个空文件夹，保留默认文件名。JSON 里是原始问题和 14 个候选意图，不含网页展示的预测。其他整段样本也可以这样导出；说话人验证要保存两段 WAV，顺序分别是参考录音和待比较录音。录音的来源和使用条件见[样本记录](demo-provenance.json)。
+
+在 Linux 上准备 Git 和 Python 3.12，从一个新的工作目录开始。允许下载官方 CLI 源码及 Python 依赖后运行：
+
+```bash
+git clone https://github.com/QwenAudio/Qwen-Audio-Jev.git
+git -C Qwen-Audio-Jev switch --detach c07c1023a56ac41dc366a75eb93463938246ce96
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install ./Qwen-Audio-Jev
+qwen-audio-jev --validate-only --input "/absolute/path/to/downloads/intent.json"
+```
+
+最后一行换成下载的 JSON 的绝对路径。退出码为 0，且返回 `status: VALIDATED`、`question_id: e00128702`，表示官方 CLI 接受了意图识别请求及其本地音频路径。验证不需要 GPU 或权重，不上传音频，也不代表模型已经听过录音。缺文件会以非零状态退出：把原名 WAV 放回 JSON 旁边，再试一次。要得到新的判断，请在合适的 GPU 环境按[官方推理指南](https://github.com/QwenAudio/Qwen-Audio-Jev/blob/c07c1023a56ac41dc366a75eb93463938246ce96/README.zh-CN.md)加载获准使用的权重；不保证复现网页上的历史预测数值。
+
 ## 手机预览
 
 1. 让电脑和手机连接同一 Wi-Fi，在解压后的 `qwen-audio-jev-demo` 文件夹中打开终端。

@@ -21,6 +21,35 @@ how Jev-Tiny's predictions change as more audio arrives.
 To make a decision on your own GPU, [classify an instrument with FunASR and Jev-Tiny](https://github.com/modelscope/FunASR/blob/main/examples/qwen_audio_jev/README.md)
 and write the answer to `decision.json`.
 
+**Try a request from the page before downloading weights.** In the
+[full-clip demos](https://qwenaudio.github.io/qwen-audio-jev/#full-clip-demos),
+select **Choice → Intent recognition**. Download **Request JSON** and **WAV**
+to the same empty folder; keep the suggested filenames. The JSON contains
+the original question and 14 options, not the recorded answer. Other full-clip
+cases work the same way; for speaker verification keep both WAV files.
+See the [sample sources and terms](qwen-audio-jev/demo-provenance.json).
+
+On Linux with Git and Python 3.12, start in a new directory. With permission
+to download the official CLI and its Python dependencies:
+
+```bash
+git clone https://github.com/QwenAudio/Qwen-Audio-Jev.git
+git -C Qwen-Audio-Jev switch --detach c07c1023a56ac41dc366a75eb93463938246ce96
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install ./Qwen-Audio-Jev
+qwen-audio-jev --validate-only --input "/absolute/path/to/downloads/intent.json"
+```
+
+Replace the last path with your JSON file. Exit 0 and `status: VALIDATED`
+with `question_id: e00128702` confirm that the intent request and its local
+audio path were accepted. No weights, GPU, audio upload or inference are
+involved. A missing file exits nonzero: put the original WAV beside the JSON
+and keep its name before retrying. To obtain a new decision, use the
+[official inference setup](https://github.com/QwenAudio/Qwen-Audio-Jev/blob/c07c1023a56ac41dc366a75eb93463938246ce96/README.md#quick-start)
+in a suitable GPU environment with an authorized checkpoint. The recorded
+prediction on the page is not a guarantee of identical output.
+
 The Realtime page also presents a separate
 persistent voice-agent runtime extension, not native model memory. Project
 pages include recorded demonstrations; refer to each project for model
