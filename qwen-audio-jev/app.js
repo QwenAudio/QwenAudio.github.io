@@ -48,7 +48,10 @@
       return `<a href="${html(a.path)}" download="${html(names[i])}">${label}</a>`;
     });
     files.unshift(`<a href="${html(uri)}" download="${html(demo.id)}.json">${words('请求 JSON','Request JSON')}</a>`);
-    return `<div class="request-files">${words('保存到同一文件夹：','Save together:')} ${files.join(' · ')}</div>`;
+    const repo = 'https://github.com/QwenAudio/QwenAudio.github.io/blob/main/';
+    const zh = repo + 'qwen-audio-jev/README.md#run-funasr', en = repo + 'README.md#run-funasr';
+    const guide = `<a href="${window.JevUI.text(zh,en)}" data-href-zh="${zh}" data-href-en="${en}">${words('用 FunASR 运行','Run with FunASR')}</a>`;
+    return `<div class="request-files">${words('保存到同一文件夹：','Save together:')} ${files.join(' · ')} · ${guide}</div>`;
   }
   function stopInside(element) {
     element.querySelectorAll('audio').forEach(audio => audio.pause());

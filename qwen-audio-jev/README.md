@@ -23,6 +23,23 @@ qwen-audio-jev --validate-only --input "/absolute/path/to/downloads/intent.json"
 
 最后一行换成下载的 JSON 的绝对路径。退出码为 0，且返回 `status: VALIDATED`、`question_id: e00128702`，表示官方 CLI 接受了意图识别请求及其本地音频路径。验证不需要 GPU 或权重，不上传音频，也不代表模型已经听过录音。缺文件会以非零状态退出：把原名 WAV 放回 JSON 旁边，再试一次。要得到新的判断，请在合适的 GPU 环境按[官方推理指南](https://github.com/QwenAudio/Qwen-Audio-Jev/blob/c07c1023a56ac41dc366a75eb93463938246ce96/README.zh-CN.md)加载获准使用的权重；不保证复现网页上的历史预测数值。
 
+<a id="run-funasr"></a>
+
+### 用 FunASR 判断刚下载的录音
+
+切换到[安装了 FunASR 和 Jev 源码的 GPU 环境](https://github.com/modelscope/FunASR/blob/694a931c2080a94f5f65b795f979899f64d8ded1/examples/qwen_audio_jev/README_zh.md)，不要沿用上一步只装校验工具的环境。需要 Linux、Python 3.12、FFmpeg、CUDA 版 PyTorch 和一张获分配的支持 BF16 的显卡。把[调用脚本](run_funasr.py)、`intent.json` 和 `intent-0.wav` 放在同一目录，在该目录运行：
+
+```bash
+export JEV_CHECKPOINT=/absolute/path/to/your/complete/local/jev-tiny
+export CUDA_VISIBLE_DEVICES=0  # 将 0 换成分配给你的显卡编号
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+python run_funasr.py --input intent.json --checkpoint "$JEV_CHECKPOINT"
+```
+
+退出码为 0 才读取标准输出最后一行的 JSON；前面可能有 SDK 日志。意图标签在 `decision.answers.e00128702.choice`，不在转写字段 `text`。在一张 L20Z 上分开运行，Tiny 和完整 Jev 对这段录音都选了 `address`；这不是准确率评测。切换完整模型需要它自己的本地权重和足够显存。退出码非零时先核对文件名、权重和设备，不要自动重试。录音不上传；仅在需要保留私有输入及日志来排错时指定 `--work-dir`。
+
+换成其他整段样本时，传入对应的 JSON，按它自己的 `question_id` 取结果；评分和二元判断没有 `choice` 字段。
+
 ## 手机预览
 
 1. 让电脑和手机连接同一 Wi-Fi，在解压后的 `qwen-audio-jev-demo` 文件夹中打开终端。

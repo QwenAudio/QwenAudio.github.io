@@ -50,6 +50,33 @@ and keep its name before retrying. To obtain a new decision, use the
 in a suitable GPU environment with an authorized checkpoint. The recorded
 prediction on the page is not a guarantee of identical output.
 
+<a id="run-funasr"></a>
+
+**Run that same recording through FunASR.** Switch from the small CLI-check
+environment to the [FunASR Jev SDK environment](https://github.com/modelscope/FunASR/blob/694a931c2080a94f5f65b795f979899f64d8ded1/examples/qwen_audio_jev/README.md#prepare-the-environment-and-checkpoint)
+(Linux, Python 3.12, FFmpeg, CUDA PyTorch and one allocated BF16 GPU).
+Use the source adapter rather than assuming the public PyPI package includes
+it. Place [run_funasr.py](qwen-audio-jev/run_funasr.py) in the **same folder**
+as the downloaded `intent.json` and `intent-0.wav`. From that folder:
+
+```bash
+export JEV_CHECKPOINT=/absolute/path/to/your/complete/local/jev-tiny
+export CUDA_VISIBLE_DEVICES=0  # replace 0 with your allocated GPU
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+python run_funasr.py --input intent.json --checkpoint "$JEV_CHECKPOINT"
+```
+
+On exit 0, the last stdout line is JSON. Read
+`decision.answers.e00128702.choice`, not an ASR `text` field. Other stdout
+lines can be SDK diagnostics. Both Tiny and full Jev chose `address` in
+separate offline L20Z runs on this clip; this single example is not an
+accuracy measurement. For full Jev use its own checkpoint and sufficient
+GPU memory. Treat a nonzero exit as failure: check the input filenames,
+checkpoint and device before retrying. No recording is uploaded. Omit
+`--work-dir` unless you need to retain private worker inputs and logs.
+For another full-clip case, pass its JSON instead and read the answer keyed
+by its own `question_id`; Score and Noul answers have no `choice` field.
+
 The Realtime page also presents a separate
 persistent voice-agent runtime extension, not native model memory. Project
 pages include recorded demonstrations; refer to each project for model
