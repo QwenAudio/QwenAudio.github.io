@@ -38,7 +38,7 @@ python run_funasr.py --input intent.json --checkpoint "$JEV_CHECKPOINT"
 
 退出码为 0 才读取标准输出最后一行的 JSON；前面可能有 SDK 日志。意图标签在 `decision.answers.e00128702.choice`，不在转写字段 `text`。在一张 L20Z 上分开运行，Tiny 和完整 Jev 对这段录音都选了 `address`；这不是准确率评测。切换完整模型需要它自己的本地权重和足够显存。退出码非零时先核对文件名、权重和设备，不要自动重试。录音不上传；仅在需要保留私有输入及日志来排错时指定 `--work-dir`。
 
-换成其他整段样本时，传入对应的 JSON，按它自己的 `question_id` 取结果；评分和二元判断没有 `choice` 字段。
+其他整段样本见[如何读 Jev 的判断结果](decision-fields.md#chinese)：二元判断的概率不能直接当布尔值，评分的等级索引也不是五分制分数。
 
 ## 手机预览
 
