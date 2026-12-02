@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#141222"><title>Qwen-Audio-Jev</title><link rel="icon" href="assets/qwen-mark.png"><link rel="stylesheet" href="studio.css"><script defer src="cases.js"></script><script defer src="language.js"></script><script defer src="sample-player.js"></script><script defer src="case-scenes.js"></script><script defer src="listening.js"></script><script defer src="studio.js"></script><link rel="stylesheet" href="research.css"><script defer src="research.js"></script><script defer src="stability.js"></script><script type="module" src="hero-mark.js"></script><script defer src="figure-walkthrough.js"></script></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#141222"><title>Qwen-Audio-Jev</title><link rel="icon" href="assets/qwen-mark.png"><link rel="stylesheet" href="studio.css"><script defer src="cases.js"></script><script defer src="language.js"></script><script defer src="sample-player.js"></script><script defer src="case-scenes.js"></script><script defer src="listening.js"></script><script defer src="studio.js"></script><link rel="stylesheet" href="research.css"><script defer src="research.js"></script><script defer src="stability.js"></script><script type="module" src="hero-mark.js"></script><script defer src="figure-walkthrough.js"></script><link rel="stylesheet" href="capabilities.css"><script defer src="capabilities.js"></script></head>
 <body id="top"><a class="skip" href="#library" data-en="Skip to examples">跳至样例</a>
-<header><div class="shell top"><a class="brand" href="#top" aria-label="Qwen Audio"><img src="assets/qwen-mark.png" alt=""><span>Qwen Audio</span></a><nav><a href="#overview" data-en="Overview">项目概览</a><a href="#architecture" data-en="Architecture">模型架构</a><a href="#library" data-en="Listen">试听实验室</a><a href="#models" data-en="Models">模型家族</a><a href="#benchmarks" data-en="Evaluation">评测结果</a><a href="#roadmap" data-en="Roadmap">路线图</a></nav><div class="tools"><div class="languages"><button data-lang="en">EN</button><button data-lang="zh">中文</button></div><a class="paper" href="assets/Qwen-Audio-Jev-English.pdf" target="_blank" data-en="Read paper">技术报告</a></div></div></header>
+<header><div class="shell top"><a class="brand" href="#top" aria-label="Qwen Audio"><img src="assets/qwen-mark.png" alt=""><span>Qwen Audio</span></a><nav><a href="#overview" data-en="Overview">项目概览</a><a href="#capabilities" data-en="Capabilities">能力图谱</a><a href="#architecture" data-en="Architecture">模型架构</a><a href="#library" data-en="Listen">试听实验室</a><a href="#models" data-en="Models">模型家族</a><a href="#benchmarks" data-en="Evaluation">评测结果</a><a href="#roadmap" data-en="Roadmap">路线图</a></nav><div class="tools"><div class="languages"><button data-lang="en">EN</button><button data-lang="zh">中文</button></div><a class="paper" href="assets/Qwen-Audio-Jev-English.pdf" target="_blank" data-en="Read paper">技术报告</a></div></div></header>
 <main><section id="overview" class="hero"><div class="shell"><div class="herogrid"><div class="intro">
 <div class="hero-mark" aria-hidden="true"><img src="assets/qwen-mark.png" alt=""></div><h1 aria-label="Qwen-Audio-Jev">Qwen-Audio<span>Jev<span class="period">.</span></span></h1>
 <h2 data-en="How does sound become a decision?">声音如何成为判断？</h2>
@@ -13,6 +13,20 @@
   <span id="wave-clock"></span>
   <button type="button" id="wave-mute"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 8q4 4 0 8m3-11q6 7 0 14"/></svg></button>
 </div><audio id="hero-audio" hidden preload="auto" playsinline></audio></div></div></div><div class="rail" id="rail"></div></div></section>
+<section id="capabilities" class="capabilities" aria-labelledby="cap-title">
+  <div class="shell">
+    <div class="cap-heading"><h2 id="cap-title" data-en="What can Jev hear?">Jev 能从声音中听出什么？</h2><button class="cap-motion" type="button"></button></div>
+    <div class="cap-field">
+      <svg class="cap-routes" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="cap-core" aria-hidden="true">
+        <svg viewBox="-156 -156 312 312" class="cap-orbits"></svg>
+        <div class="cap-core-name"><img src="assets/qwen-mark.png" alt=""><b>Qwen Audio</b><strong>Jev</strong></div>
+      </div>
+      <div class="cap-bank" id="cap-left"></div><div class="cap-bank" id="cap-right"></div>
+    </div>
+    <div class="cap-detail"><div><small id="cap-direction"></small><h3 id="cap-question"></h3></div><div class="cap-examples" id="cap-examples"></div></div>
+  </div>
+</section>
 <section class="shell section engineering" id="architecture">
 <div class="eyebrow"><i></i> MODEL ARCHITECTURE</div><div class="sectionlead"><h2><span data-en="A decision inside the audio model.">在声音里读出答案。</span></h2><p><span data-en="The question defines the task and the answer specification defines valid outputs. An encoder and adaptor feed the recording to the decoder. Its hidden state at a decision token drives the requested readout.">问题定义要判断什么，答案规范定义如何回答。音频经过编码器和适配器后进入解码器，决策头从指定标记的隐藏状态直接读出结果。</span></p></div>
 <figure class="report-figure architecture-wide"><a class="figure-link" href="assets/architecture.svg"><img loading="lazy" src="assets/architecture.svg" alt="Jev 的共享架构与三类决策输出" data-alt-en="Shared architecture and three decision readouts"></a><figcaption><span>FIG. 01　</span><span data-en="Shared architecture and three decision readouts">Jev 的共享架构与三类决策输出</span><a class="expand-fig" href="assets/architecture.svg"><span data-en="Enlarge figure">放大原图</span></a></figcaption></figure>
