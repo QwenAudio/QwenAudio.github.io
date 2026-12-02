@@ -305,12 +305,6 @@ function animate(now){
 }
 reduced.addEventListener('change',()=>{running=!reduced.matches;renderStage();});
 
-function checkpoint(c){
-  if(c.displayQuestion)return c.checkpoint;
-  if(c.checkpoint.startsWith('Historical dialect'))return tr('历史方言专项 · SFT 6k','Historical dialect SFT · 6k');
-  if(c.checkpoint.startsWith('Historical Tiny'))return tr('历史 Tiny 混训 · 34k','Historical Tiny mixed · 34k');
-  return 'Qwen-Audio-3.1-Jev-Tiny · 202k';
-}
 function selectCase(id){
   if(!byId(id))return;
   active=id;renderList();renderReader();
@@ -410,7 +404,7 @@ function questionHeading(c){
   const refText=reference?`<blockquote lang="en">${esc(reference[1])}</blockquote>`:'';
   const source=c.title.match(/（(.+)）$/)?.[1];
   const context=document.documentElement.lang==='en'&&source&&!/[\u3400-\u9fff]/.test(source)?c.en+' · '+source:nameOf(c);
-  return `<div class="question-heading"><div><div class="question-context"><span>${c.id}</span>${esc(context)}</div><h3>${esc(tr(...(c.displayQuestion ?? displayQuestions[c.id])))}</h3>${refText}<small>${esc(checkpoint(c))}</small></div>${window.JevListening.scene(c)}</div>`;
+  return `<div class="question-heading"><div><div class="question-context"><span>${c.id}</span>${esc(context)}</div><h3>${esc(tr(...(c.displayQuestion ?? displayQuestions[c.id])))}</h3>${refText}</div>${window.JevListening.scene(c)}</div>`;
 }
 function renderReader(){
   const c=byId(active),stream=c.id[0]==='T',out=tr('模型输出','Model output'),ref=tr('参考标签','Reference label');
