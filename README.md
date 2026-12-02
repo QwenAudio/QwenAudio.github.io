@@ -74,8 +74,8 @@ accuracy measurement. For full Jev use its own checkpoint and sufficient
 GPU memory. Treat a nonzero exit as failure: check the input filenames,
 checkpoint and device before retrying. No recording is uploaded. Omit
 `--work-dir` unless you need to retain private worker inputs and logs.
-For another full-clip case, pass its JSON instead and read the answer keyed
-by its own `question_id`; Score and Noul answers have no `choice` field.
+For other full-clip cases, see [how to read a Jev decision](qwen-audio-jev/decision-fields.md#english):
+a yes/no probability is not a Boolean, and a level index is not a rating out of five.
 
 The Realtime page also presents a separate
 persistent voice-agent runtime extension, not native model memory. Project
