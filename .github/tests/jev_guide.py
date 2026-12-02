@@ -54,9 +54,13 @@ document.addEventListener('DOMContentLoaded', () => {
           if (links.length < 2) throw Error('Missing local request files: '+sample.dataset.id);
           const [json, ...audio] = links;
           const box = json.getBoundingClientRect();
+          const guide = area.querySelector('#case-view .request-files a:not([download])');
+          const guideBox = guide?.getBoundingClientRect();
           report.exports[lang][sample.dataset.id] = {
             request: JSON.parse(decodeURIComponent(json.href.split(',').slice(1).join(','))),
             filename: json.download, label: json.textContent.trim(),
+            guide: guide?.href, guideLabel: guide?.textContent.trim(),
+            guideFits: guideBox?.width > 0 && guideBox.left >= 0 && guideBox.right <= document.documentElement.clientWidth + 1,
             visible: box.width > 0 && box.left >= 0 && box.right <= document.documentElement.clientWidth + 1,
             audio: audio.map(a => [a.getAttribute('href'), a.download]),
           };
@@ -128,6 +132,10 @@ def main():
                         expected["score_values"] = demo["scoreValues"]
                     assert item["visible"] and item["label"] == label, item
                     assert item["filename"] == demo["id"] + ".json"
+                    guide = "qwen-audio-jev/README.md" if lang == "zh" else "README.md"
+                    assert item.get("guide") == "https://github.com/QwenAudio/QwenAudio.github.io/blob/main/" + guide + "#run-funasr"
+                    assert item["guideFits"] and item["guideLabel"] == ("用 FunASR 运行" if lang == "zh" else "Run with FunASR")
+                    assert '<a id="run-funasr"></a>' in (root / guide).read_text(encoding="utf-8")
                     assert item["audio"] == list(map(list, zip(audio, names)))
                     assert all((site / p).is_file() for p in audio)
                     assert item["request"] == expected
