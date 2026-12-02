@@ -33,6 +33,23 @@
   function player(audio, label) {
     return `<audio controls preload="metadata" ${aria(...label)} src="${html(audio.path)}"></audio>`;
   }
+  function requestFiles(demo) {
+    const names = demo.audio.map(a => a.path.split('/').pop());
+    const request = {
+      task: demo.task, question_id: demo.questionId, question: demo.question,
+      criteria: demo.criteria, audio: names,
+      audio_roles: demo.audio.map(a => a.role === 'audio_0' ? 'input' : a.role),
+    };
+    if (demo.scoreValues) request.score_values = demo.scoreValues;
+    const uri = 'data:application/json;charset=utf-8,' +
+      encodeURIComponent(JSON.stringify(request, null, 2) + '\n');
+    const files = demo.audio.map((a, i) => {
+      const label = demo.audio.length === 1 ? 'WAV' : `WAV ${i + 1}`;
+      return `<a href="${html(a.path)}" download="${html(names[i])}">${label}</a>`;
+    });
+    files.unshift(`<a href="${html(uri)}" download="${html(demo.id)}.json">${words('请求 JSON','Request JSON')}</a>`);
+    return `<div class="request-files">${words('保存到同一文件夹：','Save together:')} ${files.join(' · ')}</div>`;
+  }
   function stopInside(element) {
     element.querySelectorAll('audio').forEach(audio => audio.pause());
   }
@@ -67,7 +84,8 @@
     view.innerHTML = `<div class="case-head"><p class="model-name">Qwen-Audio-3.1-Jev</p><h3>${words(demo.title,titles[demo.id])}</h3></div>
       <div class="case-body"><div class="case-input"><p class="field-label">${words('音频输入','Audio input')}</p>
       <div class="audio-group">${audio || '<p class="audio-unavailable">' + words('此样本暂未附音频。','Audio unavailable for this sample.') + '</p>'}</div>
-      <p class="field-label">${words('问题','Question')}</p><p class="question">${question(demo)}</p></div>
+      <p class="field-label">${words('问题','Question')}</p><p class="question">${question(demo)}</p>
+      ${requestFiles(demo)}</div>
       <div class="case-output"><p class="field-label">${words(names[task][0] + '结果',names[task][1] + ' output')}</p>
       <p class="prediction">${prediction}</p><p class="field-label">${note}</p>
       <div class="distribution">${bars(values, criteria)}</div></div></div>`;

@@ -42,6 +42,27 @@ document.addEventListener('DOMContentLoaded', () => {
       };
     }
     report.replay = !!area.querySelector('.workbench audio');
+    report.exports = {};
+    for (const lang of ['zh', 'en']) {
+      document.querySelector('button[data-lang="'+lang+'"]').click();
+      report.exports[lang] = {};
+      for (const task of area.querySelectorAll('#tasks [data-task]')) {
+        task.click();
+        for (const sample of area.querySelectorAll('#samples [data-id]')) {
+          sample.click();
+          const links = [...area.querySelectorAll('#case-view a[download]')];
+          if (links.length < 2) throw Error('Missing local request files: '+sample.dataset.id);
+          const [json, ...audio] = links;
+          const box = json.getBoundingClientRect();
+          report.exports[lang][sample.dataset.id] = {
+            request: JSON.parse(decodeURIComponent(json.href.split(',').slice(1).join(','))),
+            filename: json.download, label: json.textContent.trim(),
+            visible: box.width > 0 && box.left >= 0 && box.right <= document.documentElement.clientWidth + 1,
+            audio: audio.map(a => [a.getAttribute('href'), a.download]),
+          };
+        }
+      }
+    }
   } catch (e) { report.error = String(e); }
   const output = document.createElement('output');
   output.id = 'guide-smoke';
@@ -56,6 +77,8 @@ def main():
     root = Path(__file__).resolve().parents[2]
     site = root / "qwen-audio-jev"
     page = (site / "index.html").read_text(encoding="utf-8")
+    data = (site / "demo-data.js").read_text(encoding="utf-8").split("window.JEV_DEMOS = ", 1)[1]
+    demos = json.loads(data.strip().removesuffix(";"))
     chrome = os.environ.get("CHROME_BIN") or shutil.which("google-chrome") or shutil.which("chromium")
     if not chrome:
         raise SystemExit("Chrome is required (set CHROME_BIN)")
@@ -91,6 +114,25 @@ def main():
                 assert row["visible"] and row["fits"] and row["separate"], (width, row)
                 assert row["artifact"] == "decision.json", row
             assert report["replay"], "The full-clip player no longer renders"
+            for lang, label in [("zh", "请求 JSON"), ("en", "Request JSON")]:
+                exports = report["exports"][lang]
+                assert set(exports) == {d["id"] for d in demos}
+                for demo in demos:
+                    item = exports[demo["id"]]
+                    audio = [a["path"] for a in demo["audio"]]
+                    names = [Path(p).name for p in audio]
+                    expected = dict(task=demo["task"], question_id=demo["questionId"],
+                                    question=demo["question"], criteria=demo["criteria"], audio=names,
+                                    audio_roles=["input"] if len(audio) == 1 else ["reference", "comparison"])
+                    if demo["task"] == "score":
+                        expected["score_values"] = demo["scoreValues"]
+                    assert item["visible"] and item["label"] == label, item
+                    assert item["filename"] == demo["id"] + ".json"
+                    assert item["audio"] == list(map(list, zip(audio, names)))
+                    assert all((site / p).is_file() for p in audio)
+                    assert item["request"] == expected
+                    assert list(item["request"]["criteria"]) == list(demo["criteria"])
+            print(f"{width}px: {len(demos)} local request exports match in both languages")
             print(f"{width}px: Chinese -> English -> Chinese, guide target, layout and player OK")
 
 
