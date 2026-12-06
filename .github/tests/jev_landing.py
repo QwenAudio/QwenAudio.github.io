@@ -53,7 +53,7 @@ PROBE = """<!doctype html><meta charset="utf-8">
     const links = [...hero.querySelectorAll('a')];
     const live = links.find(a => a.href === 'https://huggingface.co/spaces/FunAudioLLM/qwen-audio-jev');
     assert(live && links.some(a => a.getAttribute('href') === '#library'), 'Missing hero destination');
-    for (const [language, label] of [['zh', '用自己的音频体验 Base'], ['en', 'Try Base with your audio'], ['zh', '用自己的音频体验 Base']]) {
+    for (const [language, label] of [['zh', '用自己的音频体验 Jev 或 Tiny'], ['en', 'Try Jev or Tiny with your audio'], ['zh', '用自己的音频体验 Jev 或 Tiny']]) {
       doc().querySelector('button[data-lang="' + language + '"]').click();
       assert(live.innerText.trim() === label, 'Unexpected live demo label for ' + language);
       const boxes = links.map(a => a.getBoundingClientRect());
