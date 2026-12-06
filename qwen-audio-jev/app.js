@@ -197,7 +197,7 @@
   selectStream(streams[0]);
 
   const benchmarkSwitches = document.querySelector('.bench-switches');
-  benchmarkSwitches.addEventListener('click', event => {
+  benchmarkSwitches?.addEventListener('click', event => {
     const selected = event.target.closest('button[data-benchmark]');
     if (!selected) return;
     for (const button of benchmarkSwitches.querySelectorAll('button')) {

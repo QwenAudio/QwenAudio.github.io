@@ -14,15 +14,15 @@ series and connects each project to its demonstrations and research materials.
 | Qwen-Audio-3.0-ASR | Multilingual and dialect recognition, streaming, contextual recognition and hotwords | [Explore ASR](https://qwenaudio.github.io/qwen-audio-3.0-asr/) |
 | Qwen-Audio-3.0-TTS | Controllable speech synthesis, cross-lingual voice cloning and long-form generation | [Explore TTS](https://qwenaudio.github.io/qwen-audio-3.0-tts/) |
 
-Jev's [full-clip demos](https://qwenaudio.github.io/qwen-audio-jev/#full-clip-demos)
+Jev's [full-clip demos](https://qwenaudio.github.io/qwen-audio-jev/request-examples.html#full-clip-demos)
 pair each recording with a question and a recorded decision. The
-[streaming demos](https://qwenaudio.github.io/qwen-audio-jev/#streaming) replay
+[streaming demos](https://qwenaudio.github.io/qwen-audio-jev/request-examples.html#streaming) replay
 how Jev-Tiny's predictions change as more audio arrives.
 To make a decision on your own GPU, [classify an instrument with FunASR and Jev-Tiny](https://github.com/modelscope/FunASR/blob/main/examples/qwen_audio_jev/README.md)
 and write the answer to `decision.json`.
 
 **Try a request from the page before downloading weights.** In the
-[full-clip demos](https://qwenaudio.github.io/qwen-audio-jev/#full-clip-demos),
+[full-clip demos](https://qwenaudio.github.io/qwen-audio-jev/request-examples.html#full-clip-demos),
 select **Choice → Intent recognition**. Download **Request JSON** and **WAV**
 to the same empty folder; keep the suggested filenames. The JSON contains
 the original question and 14 options, not the recorded answer. Other full-clip

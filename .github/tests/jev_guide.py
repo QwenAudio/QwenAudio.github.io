@@ -80,7 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
 def main():
     root = Path(__file__).resolve().parents[2]
     site = root / "qwen-audio-jev"
-    page = (site / "index.html").read_text(encoding="utf-8")
+    page = (site / "request-examples.html").read_text(encoding="utf-8")
     data = (site / "demo-data.js").read_text(encoding="utf-8").split("window.JEV_DEMOS = ", 1)[1]
     demos = json.loads(data.strip().removesuffix(";"))
     chrome = os.environ.get("CHROME_BIN") or shutil.which("google-chrome") or shutil.which("chromium")

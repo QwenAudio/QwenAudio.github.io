@@ -1,0 +1,140 @@
+"""Exercise Jev's live demo, listening lab and saved demo links in Chrome."""
+
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import os
+from pathlib import Path
+from queue import Empty, Queue
+import shutil
+import subprocess
+import tempfile
+from threading import Thread
+
+
+PROBE = """<!doctype html><meta charset="utf-8">
+<body><iframe style="border:0;height:900px"></iframe>
+<script>
+(async () => {
+  const frame = document.querySelector('iframe');
+  const width = Number(new URLSearchParams(location.search).get('width'));
+  frame.style.width = width + 'px';
+  const home = '/qwen-audio-jev/index.html';
+  const workbench = '/qwen-audio-jev/request-examples.html';
+  const assert = (ok, message) => { if (!ok) throw Error(message); };
+  const doc = () => frame.contentDocument;
+  const wait = async (condition, message) => {
+    for (let i = 0; i < 120; i++) {
+      if (condition()) return;
+      await new Promise(resolve => setTimeout(resolve, 50));
+    }
+    throw Error(message + ' at ' + frame.contentWindow.location.href);
+  };
+  const ready = (path, hash) => doc().readyState !== 'loading' &&
+    doc().location.pathname === path && doc().location.hash === hash;
+  const target = element => element.getBoundingClientRect().top;
+  const workbenchReady = hash => ready(workbench, hash) && doc().querySelector(hash);
+  let previousTop;
+  try {
+    for (const hash of ['#demos', '#library']) {
+      frame.src = home + '?entry=' + hash.slice(1) + hash;
+      await wait(() => ready(home, hash) && doc().querySelector('#library #reader audio[src]'),
+                 'Listening player did not render for ' + hash);
+      await wait(() => {
+        const top = target(doc().querySelector('#library'));
+        return top >= -5 && top < 200;
+      }, 'Fragment did not scroll to listening lab ' + hash);
+      const top = target(doc().querySelector('#library'));
+      if (previousTop !== undefined)
+        assert(Math.abs(top - previousTop) < 5, 'Saved anchors land at different locations');
+      previousTop = top;
+    }
+    assert(frame.contentWindow.innerWidth === width, 'Incorrect viewport width');
+    const hero = doc().querySelector('.hero .actions');
+    const links = [...hero.querySelectorAll('a')];
+    const live = links.find(a => a.href === 'https://huggingface.co/spaces/FunAudioLLM/qwen-audio-jev');
+    assert(live && links.some(a => a.getAttribute('href') === '#library'), 'Missing hero destination');
+    for (const [language, label] of [['zh', '用自己的音频体验 Base'], ['en', 'Try Base with your audio'], ['zh', '用自己的音频体验 Base']]) {
+      doc().querySelector('button[data-lang="' + language + '"]').click();
+      assert(live.innerText.trim() === label, 'Unexpected live demo label for ' + language);
+      const boxes = links.map(a => a.getBoundingClientRect());
+      for (const [index, box] of boxes.entries()) {
+        assert(box.width && box.height && box.left >= 0 && box.right <= doc().documentElement.clientWidth + 1,
+               'Clipped hero link in ' + language);
+        for (const other of boxes.slice(index + 1))
+          assert(box.right <= other.left + 1 || other.right <= box.left + 1 ||
+                 box.bottom <= other.top + 1 || other.bottom <= box.top + 1, 'Overlapping hero links');
+      }
+    }
+    const labLink = doc().querySelector('#library a[href="request-examples.html#full-clip-demos"]');
+    assert(labLink, 'No workbench link in listening lab');
+    labLink.click();
+    await wait(() => workbenchReady('#full-clip-demos') &&
+      doc().querySelector('#full-clip-demos .workbench audio'), 'Workbench did not open from the lab');
+    for (const hash of ['#full-clip-demos', '#streaming']) {
+      const previousDocument = doc();
+      frame.src = home + '?saved=' + hash.slice(1) + hash;
+      await wait(() => doc() !== previousDocument && workbenchReady(hash), 'Saved link did not open the workbench ' + hash);
+    }
+    await fetch('/result', {method:'POST', body:'passed'});
+  } catch (error) { await fetch('/result', {method:'POST', body:error.message}); }
+})();
+</script>"""
+
+
+class ProbeHandler(SimpleHTTPRequestHandler):
+    def do_GET(self):
+        if self.path.split("?", 1)[0] != "/probe":
+            return super().do_GET()
+        page = PROBE.encode()
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(page)))
+        self.end_headers()
+        self.wfile.write(page)
+
+    def do_POST(self):
+        if self.path != "/result":
+            return self.send_error(404)
+        self.server.results.put(self.rfile.read(int(self.headers["Content-Length"])).decode())
+        self.send_response(204)
+        self.end_headers()
+
+    def log_message(self, *_args):
+        pass
+
+
+def main():
+    chrome = os.environ.get("CHROME_BIN") or shutil.which("google-chrome") or shutil.which("chromium")
+    if not chrome:
+        raise SystemExit("Chrome is required (set CHROME_BIN)")
+    root = Path(__file__).resolve().parents[2]
+    handler = partial(ProbeHandler, directory=str(root))
+    with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+        server.results = Queue()
+        Thread(target=server.serve_forever, daemon=True).start()
+        try:
+            for width in (390, 1280):
+                url = f"http://127.0.0.1:{server.server_port}/probe?width={width}"
+                # Chrome helpers can finish writing their disposable profile after the browser exits.
+                with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temp:
+                    args = [chrome, "--headless", "--disable-gpu", "--disable-dev-shm-usage",
+                            "--disable-background-networking", "--no-first-run", "--window-size=1400,1000",
+                            "--force-prefers-reduced-motion", "--user-data-dir=" + temp,
+                            "--remote-debugging-port=0", url]
+                    if os.geteuid() == 0:
+                        args.insert(1, "--no-sandbox")
+                    with subprocess.Popen(args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) as proc:
+                        try:
+                            report = server.results.get(timeout=45)
+                        except Empty:
+                            raise AssertionError(f"{width}px: Chrome did not return a result") from None
+                        finally:
+                            proc.terminate()
+                assert report == "passed", f"{width}px: {report}"
+                print(f"{width}px: bilingual live demo, listening lab, workbench and saved links passed")
+        finally:
+            server.shutdown()
+
+
+if __name__ == "__main__":
+    main()
