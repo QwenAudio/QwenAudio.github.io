@@ -56,9 +56,10 @@ environment to the [FunASR native runner setup](https://github.com/modelscope/Fu
 (x86-64 Linux, Python 3.12, FFmpeg and the linked FunASR and Jev source versions).
 **No GPU? Use Jev-Tiny**, the CPU setup and its complete local checkpoint.
 For full Jev, or Tiny on CUDA, follow the single BF16 GPU setup instead.
-Obtain permission before downloading dependencies or weights. Save the raw
-[run_funasr.py](qwen-audio-jev/run_funasr.py) beside `intent.json` and
-`intent-0.wav`. From that folder, in the prepared environment:
+Obtain permission before downloading dependencies or weights. Save the
+[Python script](https://qwenaudio.github.io/qwen-audio-jev/run_funasr.py) as
+`run_funasr.py` in the folder with `intent.json` and `intent-0.wav`. If the browser
+shows the source instead of downloading it, use **Save link as**. From that folder:
 
 ```bash
 export JEV_CHECKPOINT=/absolute/path/to/your/complete/local/jev-tiny

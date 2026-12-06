@@ -27,7 +27,9 @@ qwen-audio-jev --validate-only --input "/absolute/path/to/downloads/intent.json"
 
 ### 用 FunASR 判断刚下载的录音
 
-不要沿用上一步只装校验工具的环境。按 [FunASR 原生推理环境指南](https://github.com/modelscope/FunASR/blob/cce00ca509806335cd312ce0e81c49c28a95277a/examples/qwen_audio_jev/README_zh.md)准备 x86-64 Linux、Python 3.12、FFmpeg，以及指南所用的 FunASR 和 Jev 源码。**没有显卡就选 Tiny**，使用 CPU 环境和完整的本地 Tiny 权重。若要运行完整版，或希望 Tiny 使用 CUDA，请按单张 BF16 GPU 的步骤配置。下载软件和权重前先取得许可。把[调用脚本](run_funasr.py)的原始 Python 文件与 `intent.json`、`intent-0.wav` 放在同一目录，再进入该目录运行：
+不要沿用上一步只装校验工具的环境。按 [FunASR 原生推理环境指南](https://github.com/modelscope/FunASR/blob/cce00ca509806335cd312ce0e81c49c28a95277a/examples/qwen_audio_jev/README_zh.md)准备 x86-64 Linux、Python 3.12、FFmpeg，以及指南所用的 FunASR 和 Jev 源码。**没有显卡就选 Tiny**，使用 CPU 环境和完整的本地 Tiny 权重。若要运行完整版，或希望 Tiny 使用 CUDA，请按单张 BF16 GPU 的步骤配置。下载软件和权重前先取得许可。
+
+将[调用脚本](https://qwenaudio.github.io/qwen-audio-jev/run_funasr.py)保存为 `run_funasr.py`，与 `intent.json`、`intent-0.wav` 放在同一目录。若点击后只看到源代码，可右键选择“链接另存为”。在准备好的环境中进入该目录运行：
 
 ```bash
 export JEV_CHECKPOINT=/absolute/path/to/your/complete/local/jev-tiny
