@@ -2,6 +2,7 @@
 from hashlib import sha256
 from html.parser import HTMLParser
 import json
+import struct
 from pathlib import Path
 import wave
 
@@ -12,7 +13,10 @@ class ListeningPage(HTMLParser):
         self.examples = ""
         self.rows = {}
         self.options = []
+        self.in_samples = False
         self.links = []
+        self.metadata = {}
+        self.tracks = {}
         self.reference = None
         self.cell = False
         self.script = False
@@ -26,12 +30,20 @@ class ListeningPage(HTMLParser):
             self.rows[self.reference] = []
         if tag == "td" and self.reference:
             self.cell = True
-        if tag == "option":
+        if tag == "select":
+            self.in_samples = attrs.get("id") == "sample"
+        if tag == "option" and self.in_samples:
             self.options.append(attrs["value"])
+        if tag == "meta":
+            self.metadata[attrs.get("property", attrs.get("name"))] = attrs.get("content")
+        if tag == "track" and attrs.get("kind") == "subtitles":
+            self.tracks[attrs["srclang"]] = attrs["src"]
         if tag == "a":
             self.links.append(attrs.get("href"))
 
     def handle_endtag(self, tag):
+        if tag == "select":
+            self.in_samples = False
         if tag == "script":
             self.script = False
         if tag == "tr":
@@ -92,3 +104,17 @@ assert any(link and link.startswith("https://huggingface.co/datasets/") for link
 assert any(link and link.endswith("#evaluate-the-official-test-set") for link in parsed.links)
 assert "https://creativecommons.org/licenses/by/4.0/" in parsed.links
 print(f"Verified all 12 recordings, their probabilities and {total:,} scored clips.")
+
+share = "https://qwenaudio.github.io/qwen-audio-jev/speech-commands/command-comparison.png"
+assert parsed.metadata["og:image"] == parsed.metadata["twitter:image"] == share
+assert parsed.metadata["og:image:alt"] == parsed.metadata["twitter:image:alt"]
+image = (page / "command-comparison.png").read_bytes()
+assert image[:8] == b"\x89PNG\r\n\x1a\n"
+width, height = struct.unpack(">II", image[16:24])
+assert (width, height) == (1200, 630)
+assert (str(width), str(height)) == (parsed.metadata["og:image:width"], parsed.metadata["og:image:height"])
+assert set(parsed.tracks) == {"en", "zh-CN"}
+for track in parsed.tracks.values():
+    assert (page / track).read_text().startswith("WEBVTT\n")
+for split in ("corrected", "regressed"):
+    assert any(url and url.endswith("/viewer/decision_changes/" + split) for url in parsed.links)

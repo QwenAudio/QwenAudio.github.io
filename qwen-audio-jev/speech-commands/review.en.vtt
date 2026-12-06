@@ -1,0 +1,13 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.999
+[Speaker says “backward”] Reference: unknown. Original: up, 39.2%. Fine-tuned: unknown, 43.1%.
+
+2
+00:00:06.000 --> 00:00:11.999
+[Speaker says “down”] Reference: down. Original: down, 25.2%. Fine-tuned: silence, 43.2%.
+
+3
+00:00:12.000 --> 00:00:15.999
+Across 4,890 clips: 390 corrected and 25 new errors. Speech Commands recordings, CC BY 4.0.

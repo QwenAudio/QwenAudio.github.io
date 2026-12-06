@@ -65,5 +65,18 @@
       'This browser could not play the recording. Open the WAV file below.'
     );
   });
+  const review = document.getElementById('review-film');
+  const film = review.querySelector('video');
+  const subtitles = document.getElementById('film-subtitles');
+  const tracks = Array.from(film.textTracks).filter(track => track.kind === 'subtitles');
+  subtitles.addEventListener('change', () => {
+    tracks.forEach(track => { track.mode = track.language === subtitles.value ? 'showing' : 'disabled'; });
+  });
+  film.textTracks.addEventListener('change', () => {
+    subtitles.value = tracks.find(track => track.mode === 'showing')?.language || '';
+  });
+  review.addEventListener('toggle', () => { if (!review.open) film.pause(); });
+  film.addEventListener('play', () => player.pause());
+  player.addEventListener('play', () => film.pause());
   show(false);
 })();
