@@ -7,11 +7,19 @@
   <meta name="description" content="Listen to 12 Speech Commands recordings, compare original and fine-tuned Jev-Tiny predictions on all 4,890 test clips, and try your own audio.">
   <link rel="canonical" href="https://qwenaudio.github.io/qwen-audio-jev/speech-commands/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Recognizing short spoken commands · Qwen Audio">
-  <meta property="og:description" content="Compare original and fine-tuned Jev-Tiny on ten commands, other words and background noise. Listen to the same recordings and test your own audio.">
+  <meta property="og:title" content="Jev-Tiny before and after speech command fine-tuning">
+  <meta property="og:description" content="Hear 12 recordings and compare both models on 4,890 official test clips. Explore the 390 corrections and 25 regressions.">
   <meta property="og:url" content="https://qwenaudio.github.io/qwen-audio-jev/speech-commands/">
-  <meta property="og:image" content="https://qwenaudio.github.io/qwen-audio-jev/assets/jev-share.jpg">
+  <meta property="og:image" content="https://qwenaudio.github.io/qwen-audio-jev/speech-commands/command-comparison.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="On 4,890 Speech Commands test recordings, accuracy rose from 82.74% to 90.20%. The waveform is “backward”: the original Jev-Tiny chose up and the fine-tuned model chose unknown.">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Jev-Tiny before and after speech command fine-tuning">
+  <meta name="twitter:description" content="Hear 12 recordings and compare both models on 4,890 official test clips. Explore the 390 corrections and 25 regressions.">
+  <meta name="twitter:image" content="https://qwenaudio.github.io/qwen-audio-jev/speech-commands/command-comparison.png">
+  <meta name="twitter:image:alt" content="On 4,890 Speech Commands test recordings, accuracy rose from 82.74% to 90.20%. The waveform is “backward”: the original Jev-Tiny chose up and the fine-tuned model chose unknown.">
   <link rel="icon" href="../assets/qwen-mark.png">
   <link rel="stylesheet" href="../studio.css">
   <link rel="stylesheet" href="commands.css">
@@ -63,11 +71,26 @@
       <p class="description" data-en="Each example is the first filename in its reference folder, sorted before inference.">每段示例都是对应类别目录内按文件名排序的第一条，在推理前选定。</p>
       <a id="compare-live" class="compare-live" href="https://funaudiollm-qwen-audio-jev.hf.space/?demo=command-yes" data-en="Try both models with your audio">用自己的录音试两个模型</a>
       <p class="live-format" data-en="Record or upload 0.1–2 seconds of audio. The live demo uses CPU float32. This page shows the GPU BF16 results.">可录音或上传 0.1–2 秒的片段。在线演示使用 CPU float32，本页展示 GPU BF16 结果。</p>
+      <details id="review-film">
+        <summary data-en="Watch a correction and a regression (16 seconds)">看一次纠正和一次退步（16 秒）</summary>
+        <video controls playsinline preload="none" crossorigin="anonymous" aria-label="两段录音的微调前后对照" data-aria-en="Two recordings before and after fine-tuning">
+          <source src="https://huggingface.co/FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny-Speech-Commands/resolve/8e9b464a04e014ff0c108167cdeb9d1dc426fb56/media/speech-command-review.mp4" type="video/mp4">
+          <track kind="subtitles" srclang="en" label="English" src="review.en.vtt">
+          <track kind="subtitles" srclang="zh-CN" label="简体中文" src="review.zh.vtt">
+        </video>
+        <label class="film-subtitles" for="film-subtitles"><span data-en="Subtitles">字幕</span>
+          <select id="film-subtitles">
+            <option value="" data-en="Off">关闭</option>
+            <option value="en" lang="en">English</option>
+            <option value="zh-CN" lang="zh-CN">简体中文</option>
+          </select>
+        </label>
+      </details>
     </section>
     <section class="test-results" aria-labelledby="results-title">
       <h2 id="results-title" data-en="Full test results">完整测试结果</h2>
       <div class="totals paired-totals"><div data-model="original"><span class="model-name" data-en="Original accuracy">原版准确率</span><strong class="stat">82.74%</strong><span class="raw-count">4,046 / 4,890</span><small>Macro-F1 78.50%</small></div><div data-model="adapted"><span class="model-name" data-en="Fine-tuned accuracy">微调后准确率</span><strong class="stat">90.20%</strong><span class="raw-count">4,411 / 4,890</span><small>Macro-F1 89.21%</small></div></div>
-      <p id="paired-changes" data-en="After fine-tuning, 390 previously incorrect predictions became correct and 25 previously correct predictions became incorrect.">微调后，原先判错的 390 段得到纠正，原先判对的 25 段转为错误。</p>
+      <p id="paired-changes"><a href="https://huggingface.co/datasets/FunAudioLLM/Jev-Tiny-Speech-Commands-v2-Test/viewer/decision_changes/corrected" data-en="Hear the 390 corrections">试听 390 条纠正样本</a> · <a href="https://huggingface.co/datasets/FunAudioLLM/Jev-Tiny-Speech-Commands-v2-Test/viewer/decision_changes/regressed" data-en="Hear the 25 regressions">试听 25 条退步样本</a></p>
       <table>
         <caption data-en="Correct / total by reference class">各参考类别答对数 / 总数</caption>
         <thead><tr><th scope="col" data-en="Class">类别</th><th scope="col" data-en="Original">原版</th><th scope="col" data-en="Fine-tuned">微调版</th></tr></thead>

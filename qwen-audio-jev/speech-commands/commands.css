@@ -36,6 +36,10 @@ audio { display:block; width:100%; margin:1rem 0; }
 .paired-totals .raw-count,.paired-totals small { font-size:.86rem; color:#594f65; font-variant-numeric:tabular-nums; }
 .paired-totals [data-model=adapted] .stat { color:#5135ab; }
 #paired-changes { color:#53495f; font-size:.94rem; margin:.6rem 0 1.1rem; }
+#paired-changes a { text-decoration: underline; text-underline-offset: .16em; }
+#review-film .film-subtitles { display:flex; align-items:center; gap:.6rem; margin-top:.5rem; }
+#review-film select { width:auto; }
+#review-film video { display:block; width:100%; aspect-ratio:16/9; background:#211e32; border-radius:.5rem; }
 .test-results td small { display:block; font-size:.82rem; color:#594f65; }
 .test-results td span { white-space:nowrap; }
 .stat { font-size:clamp(1.8rem,4vw,2.8rem); letter-spacing:-.04em; line-height:1; }
