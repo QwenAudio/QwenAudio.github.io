@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>普通话还是粤语？ · Qwen-Audio Jev</title>
+  <meta name="description" content="试听 FLEURS 的 50 对普通话和粤语朗读，逐段核对 Jev-Tiny 的双选判断。Compare 50 paired FLEURS readings with Jev-Tiny.">
+  <meta property="og:title" content="普通话还是粤语？ · Mandarin or Cantonese?">
+  <meta property="og:description" content="Listen to two readings of the same source sentence, then reveal Jev-Tiny’s probabilities across 50 FLEURS pairs.">
+  <link rel="icon" href="../assets/qwen-mark.png">
+  <link rel="stylesheet" href="pairs.css">
+</head>
+<body>
+<header><div class="bar">
+  <a href="../" data-href-en="../?lang=en" aria-label="Qwen Audio"><img src="../assets/logo.svg" alt="Qwen Audio"></a>
+  <nav aria-label="Navigation"><a href="../#benchmarks" data-href-en="../?lang=en#benchmarks" data-en="Jev benchmarks">Jev 评测</a>
+  <div class="languages"><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="zh" lang="zh-CN">中文</button></div></nav>
+</div></header>
+<main>
+  <h1 data-en="Mandarin or Cantonese?">普通话还是粤语？</h1>
+  <p class="intro" data-en="Listen to two readings of the same source sentence. Which one is Mandarin? Reveal the references and see what the original Jev-Tiny heard.">同一句话有普通话和粤语两种读法。先听一听哪段是普通话，再揭晓参考标签和原版 Jev-Tiny 的判断。</p>
+  <p id="load-status" role="alert" hidden><span data-en="The listening index could not load.">暂时无法加载试听目录。</span> <a href="https://huggingface.co/datasets/FunAudioLLM/Jev-Tiny-FLEURS-Mandarin-Cantonese/viewer/default/test" data-en="Open the recordings">打开录音数据集</a></p>
+  <div class="controls">
+    <label class="choose"><span data-en="FLEURS sentence ID">FLEURS 句子编号</span><select id="pair"></select></label>
+    <button id="next" type="button" data-en="Next pair">下一对</button>
+    <label class="filter"><input type="checkbox" id="only-errors"><span data-en="Only pairs with an error (5)">只看有错分的录音对（5 对）</span></label>
+  </div>
+  <div class="players">
+    <section><h2 id="a-caption" data-en="Recording A">录音 A</h2><audio controls preload="metadata" aria-labelledby="a-caption"></audio><a class="wav-link" data-en="Open WAV">打开原始 WAV</a></section>
+    <section><h2 id="b-caption" data-en="Recording B">录音 B</h2><audio controls preload="metadata" aria-labelledby="b-caption"></audio><a class="wav-link" data-en="Open WAV">打开原始 WAV</a></section>
+  </div>
+  <button type="button" id="reveal" aria-controls="answers" aria-expanded="false">揭晓标签与判断</button>
+  <section id="answers" aria-live="polite" hidden></section>
+  <section class="method">
+    <h2 data-en="How Jev-Tiny did">Jev-Tiny 的表现</h2>
+    <p data-en="The model chose correctly on 95 of 100 recordings. It identified 45 of 50 Mandarin readings and all 50 Cantonese readings. All five errors were Mandarin readings classified as Cantonese.">100 段朗读中，模型判断正确 95 段，其中普通话 45/50，粤语 50/50。五段错分都是普通话被判成粤语。</p>
+    <p data-en="Each pair shares a FLEURS source sentence ID. The wording can differ across translations. The two probabilities are normalized over these choices and are specific to this question and read-speech sample.">每对录音对应同一 FLEURS 源句编号，两种译文的措辞可能不同。两个概率是在这道双选题的候选项上归一化得到的，评测范围是这里的朗读语音。</p>
+    <div class="links"><a href="https://huggingface.co/spaces/FunAudioLLM/qwen-audio-jev" data-en="Try your own audio">尝试自己的音频</a>
+    <a href="https://huggingface.co/datasets/FunAudioLLM/Jev-Tiny-FLEURS-Mandarin-Cantonese" data-en="Dataset and sampling method">数据集与抽样方法</a>
+    <a href="https://github.com/QwenAudio/Qwen-Audio-Jev" data-en="Jev source code">Jev 源码</a></div>
+    <p class="credit"><span data-en="Audio by Google and the FLEURS authors, converted to 16 kHz mono PCM16.">录音由 Google 与 FLEURS 作者提供，已转换为 16 kHz 单声道 PCM16。</span>
+    <a href="https://huggingface.co/datasets/google/fleurs">FLEURS</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+  </section>
+  <noscript><a href="https://huggingface.co/datasets/FunAudioLLM/Jev-Tiny-FLEURS-Mandarin-Cantonese/viewer/default/test">试听数据集 · Open the audio dataset</a></noscript>
+</main>
+<script src="../language.js"></script>
+<script src="pairs.js"></script>
+</body>
+</html>

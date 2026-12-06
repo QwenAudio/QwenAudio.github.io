@@ -7,6 +7,7 @@ on:
       - '.github/tests/jev_landing.py'
       - '.github/tests/jev_confidence.py'
       - '.github/tests/jev_speech_commands.py'
+      - '.github/tests/jev_fleurs.py'
       - '.github/tests/test_jev_request.py'
       - '.github/workflows/jev-guide.yml'
   push:
@@ -17,6 +18,7 @@ on:
       - '.github/tests/jev_landing.py'
       - '.github/tests/jev_confidence.py'
       - '.github/tests/jev_speech_commands.py'
+      - '.github/tests/jev_fleurs.py'
       - '.github/tests/test_jev_request.py'
       - '.github/workflows/jev-guide.yml'
 permissions:
@@ -35,3 +37,4 @@ jobs:
       - run: python3 .github/tests/jev_landing.py
       - run: python3 .github/tests/jev_confidence.py
       - run: python3 .github/tests/jev_speech_commands.py
+      - run: python3 .github/tests/jev_fleurs.py

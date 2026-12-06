@@ -1,0 +1,1055 @@
+{
+  "audioBase": "https://huggingface.co/datasets/FunAudioLLM/Jev-Tiny-FLEURS-Mandarin-Cantonese/resolve/835a4a9ae0085992bbbba6f57795d9b0f54dd9aa/audio/",
+  "pairs": [
+    {
+      "id": 1666,
+      "recordings": [
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 2.905888640825083e-09,
+          "p_yue": 1.0,
+          "transcript": "除了自己查詢，你可能也會想諮詢政府的意見，不過他們的建議是為其公民而設計的。",
+          "file": "yue_hant_hk/5044098603044418971.wav"
+        },
+        {
+          "reference": "cmn",
+          "prediction": "cmn",
+          "p_cmn": 0.858655571937561,
+          "p_yue": 0.14134448766708374,
+          "transcript": "你也可以咨询除贵国以外其他政府的建议，但他们的建议是为他们的公民而制定的。",
+          "file": "cmn_hans_cn/11031078104467854733.wav"
+        }
+      ]
+    },
+    {
+      "id": 1673,
+      "recordings": [
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 2.019540645825657e-10,
+          "p_yue": 1.0,
+          "transcript": "在獨立戰爭期間，這十三個州首先根據《邦聯條例》成立了脆弱的中央政府（而國會是它唯一的機構）。",
+          "file": "yue_hant_hk/1653187867535542932.wav"
+        },
+        {
+          "reference": "cmn",
+          "prediction": "cmn",
+          "p_cmn": 0.9646546840667725,
+          "p_yue": 0.035345371812582016,
+          "transcript": "在独立战争期间，十三个州最初根据《联邦条例》组成了弱小的中央政府（国会是其唯一的组成部分）。",
+          "file": "cmn_hans_cn/6897063611136666657.wav"
+        }
+      ]
+    },
+    {
+      "id": 1692,
+      "recordings": [
+        {
+          "reference": "cmn",
+          "prediction": "cmn",
+          "p_cmn": 0.9964343309402466,
+          "p_yue": 0.003565658815205097,
+          "transcript": "日本原子能机构表示，核电站检测出了放射性物质铯和碘。",
+          "file": "cmn_hans_cn/17639585860488007329.wav"
+        },
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 2.034950208340547e-09,
+          "p_yue": 1.0,
+          "transcript": "日本政府核能機構表示已在核電廠找到放射性銫及碘。",
+          "file": "yue_hant_hk/15637557048769232787.wav"
+        }
+      ]
+    },
+    {
+      "id": 1704,
+      "recordings": [
+        {
+          "reference": "cmn",
+          "prediction": "yue",
+          "p_cmn": 0.4559445083141327,
+          "p_yue": 0.5440554618835449,
+          "transcript": "1990 年，由于沙漠的威胁，它被列入了濒危世界遗产名录。",
+          "file": "cmn_hans_cn/11044189448827036819.wav"
+        },
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 9.289886637731115e-10,
+          "p_yue": 1.0,
+          "transcript": "1990 年，它因為沙漠沙塵的威脅而被列入瀕危世界遺產名單。",
+          "file": "yue_hant_hk/13659576587480382634.wav"
+        }
+      ]
+    },
+    {
+      "id": 1709,
+      "recordings": [
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 6.371976557506542e-11,
+          "p_yue": 1.0,
+          "transcript": "此報告大力抨擊了行政機構現行對伊拉克政策的幾乎所有面向，並強烈主張立即改變方向。",
+          "file": "yue_hant_hk/6802748966158147395.wav"
+        },
+        {
+          "reference": "cmn",
+          "prediction": "cmn",
+          "p_cmn": 0.9928707480430603,
+          "p_yue": 0.007129207253456116,
+          "transcript": "该报告对行政当局目前对伊拉克政策的几乎每一个方面都提出了严厉批评，并敦促立即改变方向。",
+          "file": "cmn_hans_cn/11174681987322193954.wav"
+        }
+      ]
+    },
+    {
+      "id": 1716,
+      "recordings": [
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 1.5746358383861292e-10,
+          "p_yue": 1.0,
+          "transcript": "娛樂新聞網站 TMZ 獲知，該名攝影師在塞普爾韋達大道 (Sepulveda Boulevard) 的對側停下車，試圖在穿過馬路並繼續前進之前對警察攔停點拍照，這促使加州公路巡警的警官兩次執行交通攔停，命令他回到車道對面。",
+          "file": "yue_hant_hk/15793247671447084004.wav"
+        },
+        {
+          "reference": "cmn",
+          "prediction": "cmn",
+          "p_cmn": 0.9775076508522034,
+          "p_yue": 0.022492362186312675,
+          "transcript": "娱乐新闻网站TMZ了解到，该名摄影师在Sepulveda大道的另一侧停车，开始拍摄警察的拦截，并在横穿马路后继续拍照，促使进行交通拦截的加州公路巡警两次停下手中工作，命令他回到对面。",
+          "file": "cmn_hans_cn/4543746568663720408.wav"
+        }
+      ]
+    },
+    {
+      "id": 1722,
+      "recordings": [
+        {
+          "reference": "cmn",
+          "prediction": "cmn",
+          "p_cmn": 0.9946107864379883,
+          "p_yue": 0.005389240570366383,
+          "transcript": "现年 53 岁的库莫（Cuomo）从今年年初开始担任州长，并于上个月签署了一项将同性婚姻合法化的法案。",
+          "file": "cmn_hans_cn/6849188727409406976.wav"
+        },
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 2.267337151362625e-10,
+          "p_yue": 1.0,
+          "transcript": "53 歲的古莫今年稍早上任為州長，上個月簽署了一項將同性婚姻合法化的法案。",
+          "file": "yue_hant_hk/16397295038049884786.wav"
+        }
+      ]
+    },
+    {
+      "id": 1724,
+      "recordings": [
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 1.4984868901279924e-10,
+          "p_yue": 1.0,
+          "transcript": "它作為奢華中心的名聲，約始於西元 400 年，並一路持續到西元 1100 年左右。",
+          "file": "yue_hant_hk/5905299007588419788.wav"
+        },
+        {
+          "reference": "cmn",
+          "prediction": "cmn",
+          "p_cmn": 0.986531674861908,
+          "p_yue": 0.013468344695866108,
+          "transcript": "它作为奢侈品中心的声誉始于公元 400 年左右，一直延续到公元 1100 年左右。",
+          "file": "cmn_hans_cn/18229439828822167039.wav"
+        }
+      ]
+    },
+    {
+      "id": 1725,
+      "recordings": [
+        {
+          "reference": "cmn",
+          "prediction": "cmn",
+          "p_cmn": 0.9984105825424194,
+          "p_yue": 0.0015893862582743168,
+          "transcript": "早先于全球发布的华硕 Eee PC 个人笔记本，因成本节约及功能性因素，成为 2007 年台北 IT 资讯月备受瞩目的话题。",
+          "file": "cmn_hans_cn/10558410879827163654.wav"
+        },
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 2.458642178737591e-10,
+          "p_yue": 1.0,
+          "transcript": "先前在全球推出的華碩 Eee PC 兼顧了精省與功能性等要素，這款電腦已成為 2007 年台北資訊月的熱門話題。",
+          "file": "yue_hant_hk/12231396805749360838.wav"
+        }
+      ]
+    },
+    {
+      "id": 1727,
+      "recordings": [
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 1.7487804260252204e-10,
+          "p_yue": 1.0,
+          "transcript": "流浪兒童被棄養或逃家前可能經歷嚴重受虐或創傷。",
+          "file": "yue_hant_hk/18052120604590637426.wav"
+        },
+        {
+          "reference": "cmn",
+          "prediction": "cmn",
+          "p_cmn": 0.9933010339736938,
+          "p_yue": 0.006699026096612215,
+          "transcript": "野孩子在被抛弃或离家出走之前，可能经历过严重的儿童虐待或创伤。",
+          "file": "cmn_hans_cn/12527496037175473680.wav"
+        }
+      ]
+    },
+    {
+      "id": 1728,
+      "recordings": [
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 1.6952356185484518e-09,
+          "p_yue": 1.0,
+          "transcript": "甘藍汁會根據化學物質的酸鹼度變色。",
+          "file": "yue_hant_hk/16789908185085608513.wav"
+        },
+        {
+          "reference": "cmn",
+          "prediction": "yue",
+          "p_cmn": 0.06445322185754776,
+          "p_yue": 0.9355467557907104,
+          "transcript": "卷心菜汁的颜色将根据化学物质的酸碱性发生变化。",
+          "file": "cmn_hans_cn/11027229860710500775.wav"
+        }
+      ]
+    },
+    {
+      "id": 1730,
+      "recordings": [
+        {
+          "reference": "cmn",
+          "prediction": "cmn",
+          "p_cmn": 0.9915786981582642,
+          "p_yue": 0.008421326987445354,
+          "transcript": "全天都有公交车从城区间公交站（跨河）发车，但大部分车次，特别是开往东部和贾卡尔/布姆唐的公交车都在 06:30 至 07:30 之间发车。",
+          "file": "cmn_hans_cn/16122645321793286284.wav"
+        },
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 3.7590416890331824e-10,
+          "p_yue": 1.0,
+          "transcript": "巴士全天從區間巴士站（河的對岸）出發，但大多數的巴士會在 06:30 和 07:30 之間離站，尤其是那些前往東方和賈卡爾 / 布姆唐的巴士。",
+          "file": "yue_hant_hk/16984656837306559063.wav"
+        }
+      ]
+    },
+    {
+      "id": 1742,
+      "recordings": [
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 3.6073277698278616e-10,
+          "p_yue": 1.0,
+          "transcript": "香港島是香港特別行政區之名的由來，也是許多旅客的觀光重點。",
+          "file": "yue_hant_hk/1385854306080893253.wav"
+        },
+        {
+          "reference": "cmn",
+          "prediction": "cmn",
+          "p_cmn": 0.9984886646270752,
+          "p_yue": 0.0015112636610865593,
+          "transcript": "香港岛是香港地区的代名词，也是众多游客心目中的焦点所在。",
+          "file": "cmn_hans_cn/11354026069894527896.wav"
+        }
+      ]
+    },
+    {
+      "id": 1744,
+      "recordings": [
+        {
+          "reference": "cmn",
+          "prediction": "yue",
+          "p_cmn": 0.2595440149307251,
+          "p_yue": 0.7404559850692749,
+          "transcript": "罗斯贝数越小，恒星在磁场倒转方面就越不活跃。",
+          "file": "cmn_hans_cn/16549419822262830660.wav"
+        },
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 4.1877751266738983e-10,
+          "p_yue": 1.0,
+          "transcript": "羅士比數越小，星體在磁場逆轉方面就越不活躍。",
+          "file": "yue_hant_hk/11998089724070011499.wav"
+        }
+      ]
+    },
+    {
+      "id": 1747,
+      "recordings": [
+        {
+          "reference": "cmn",
+          "prediction": "cmn",
+          "p_cmn": 0.9685165882110596,
+          "p_yue": 0.03148340433835983,
+          "transcript": "其他摔跤选手也纷纷悼念露娜 (Luna) 。",
+          "file": "cmn_hans_cn/17053620110827926096.wav"
+        },
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 7.620299946609066e-10,
+          "p_yue": 1.0,
+          "transcript": "摔角選手們也向露娜致敬。",
+          "file": "yue_hant_hk/7858040943772816708.wav"
+        }
+      ]
+    },
+    {
+      "id": 1753,
+      "recordings": [
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 7.932050155590176e-11,
+          "p_yue": 1.0,
+          "transcript": "雖然在巴黎生活就要表現出最好的一面，這種說法往往只是不正確的刻板印象，不過言行舉止表現出 「bien élevé」（有教養）的樣子，還是比較容易讓你左右逢源。",
+          "file": "yue_hant_hk/1083728592944409538.wav"
+        },
+        {
+          "reference": "cmn",
+          "prediction": "cmn",
+          "p_cmn": 0.7787373065948486,
+          "p_yue": 0.22126267850399017,
+          "transcript": "虽然这通常只是一种不准确的刻板印象，但在巴黎生活的最佳方式仍然是尽量举止得当，表现得像一个有 “bien élevé”（教养良好）的人。这会让参加社会活动变得容易得多。",
+          "file": "cmn_hans_cn/11289263923279091543.wav"
+        }
+      ]
+    },
+    {
+      "id": 1769,
+      "recordings": [
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 4.809804776684246e-10,
+          "p_yue": 1.0,
+          "transcript": "大金字塔在公元前三世紀由埃及人建造而成，它是建來紀念已故法老的眾多大型金字塔建築物之一。",
+          "file": "yue_hant_hk/18321794673050458944.wav"
+        },
+        {
+          "reference": "cmn",
+          "prediction": "cmn",
+          "p_cmn": 0.9851304888725281,
+          "p_yue": 0.014869528822600842,
+          "transcript": "大金字塔是埃及人在公元前三世纪的杰作，它是众多向已故法老表示敬意的大型金字塔的其中之一。",
+          "file": "cmn_hans_cn/1647373097021300770.wav"
+        }
+      ]
+    },
+    {
+      "id": 1781,
+      "recordings": [
+        {
+          "reference": "cmn",
+          "prediction": "cmn",
+          "p_cmn": 0.9787470698356628,
+          "p_yue": 0.02125297673046589,
+          "transcript": "马达加斯加是目前为止最大的岛屿，对野生动物来说还是一片独立的大陆。",
+          "file": "cmn_hans_cn/1247322206916984999.wav"
+        },
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 9.023786717854421e-10,
+          "p_yue": 1.0,
+          "transcript": "馬達加斯加是其中最大的一座島，野生動植物豐富，使該島本身自成一塊大陸。",
+          "file": "yue_hant_hk/3854752038802788532.wav"
+        }
+      ]
+    },
+    {
+      "id": 1783,
+      "recordings": [
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 6.197904689475564e-11,
+          "p_yue": 1.0,
+          "transcript": "地域性與季節性的極端氣候現象包含了雪暴、暴風雪、冰風暴和沙塵暴。",
+          "file": "yue_hant_hk/14203397710597438601.wav"
+        },
+        {
+          "reference": "cmn",
+          "prediction": "cmn",
+          "p_cmn": 0.9946838021278381,
+          "p_yue": 0.0053161801770329475,
+          "transcript": "区域性和季节性的恶劣天气现象包括暴风雪、雪暴、冰暴和沙尘暴等。",
+          "file": "cmn_hans_cn/1589338390833103167.wav"
+        }
+      ]
+    },
+    {
+      "id": 1785,
+      "recordings": [
+        {
+          "reference": "cmn",
+          "prediction": "cmn",
+          "p_cmn": 0.9954327344894409,
+          "p_yue": 0.004567328374832869,
+          "transcript": "支架式教学不是一种学习方法，而是一种辅助刚学习使用新电脑程序或启动新项目的人的手段。",
+          "file": "cmn_hans_cn/10952847248994110499.wav"
+        },
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 1.7126711160386776e-10,
+          "p_yue": 1.0,
+          "transcript": "鷹架式教學並非學習方法，而是一種輔助，可為正在經歷新學習體驗（如使用新電腦程式或開始新專案等）的人提供支援。",
+          "file": "yue_hant_hk/10311047307549015770.wav"
+        }
+      ]
+    },
+    {
+      "id": 1787,
+      "recordings": [
+        {
+          "reference": "cmn",
+          "prediction": "cmn",
+          "p_cmn": 0.9950159192085266,
+          "p_yue": 0.004984116647392511,
+          "transcript": "写博客是一种能够激发合作的工具，还能鼓励学生把学习延伸到传统的学校授课之外。",
+          "file": "cmn_hans_cn/15084084705355118496.wav"
+        },
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 3.9905551085794855e-11,
+          "p_yue": 1.0,
+          "transcript": "寫部落格是一種啟發合作的工具，可以鼓勵學生將學習遠遠延伸到傳統的學校生活之外。",
+          "file": "yue_hant_hk/12694263537758465620.wav"
+        }
+      ]
+    },
+    {
+      "id": 1790,
+      "recordings": [
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 2.2439970714938084e-10,
+          "p_yue": 1.0,
+          "transcript": "他的作品擁有如此高辨識度的品質和細節，這使他成為集郵家之間極少數「家喻戶曉」的人物之一。有些集郵家甚至只蒐集他的作品。",
+          "file": "yue_hant_hk/16920337417426500075.wav"
+        },
+        {
+          "reference": "cmn",
+          "prediction": "cmn",
+          "p_cmn": 0.9887065887451172,
+          "p_yue": 0.011293375864624977,
+          "transcript": "他的作品极具辨识度，拥有高质量和丰富的细节，这也使得他成为了极少数在集邮人士中“家喻户晓”的人物之一。有些人专门收集他的作品。",
+          "file": "cmn_hans_cn/4682076507572177734.wav"
+        }
+      ]
+    },
+    {
+      "id": 1804,
+      "recordings": [
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 6.241397398909498e-10,
+          "p_yue": 1.0,
+          "transcript": "海地正義與民主組織參考了幾份獨立研究，這些研究認為尼泊爾聯合國維和部隊在不知情的情況下將該疾病帶入海地。",
+          "file": "yue_hant_hk/1586071953069805204.wav"
+        },
+        {
+          "reference": "cmn",
+          "prediction": "yue",
+          "p_cmn": 0.2668149471282959,
+          "p_yue": 0.7331850528717041,
+          "transcript": "海地正义与民主研究所 (Haitian Institute for Justice and Democracy) 引用的独立研究表明，是尼泊尔的联合国维和部队在不知情的情况下将这种疾病带到了海地。",
+          "file": "cmn_hans_cn/10604423531103587528.wav"
+        }
+      ]
+    },
+    {
+      "id": 1806,
+      "recordings": [
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 1.3571264112499648e-09,
+          "p_yue": 1.0,
+          "transcript": "由於光害在前現代天文台的全盛時期沒有如今嚴重，它們通常坐落在城市或校園中，比現代建造的那些天文台更容易到達。",
+          "file": "yue_hant_hk/17424340165838899092.wav"
+        },
+        {
+          "reference": "cmn",
+          "prediction": "cmn",
+          "p_cmn": 0.9929853081703186,
+          "p_yue": 0.007014670874923468,
+          "transcript": "由于在其全盛时期的光污染还不像现在这么严重，所以天文台通常建立在城区或校园内，比现代修建的天文台更容易到达。",
+          "file": "cmn_hans_cn/4135933177284898962.wav"
+        }
+      ]
+    },
+    {
+      "id": 1810,
+      "recordings": [
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 4.0086194780242224e-11,
+          "p_yue": 1.0,
+          "transcript": "加州州長阿諾‧史瓦辛格簽署一項法案，禁止販賣暴力電動遊戲給未成年。",
+          "file": "yue_hant_hk/12504821395582307931.wav"
+        },
+        {
+          "reference": "cmn",
+          "prediction": "cmn",
+          "p_cmn": 0.9942721128463745,
+          "p_yue": 0.00572786433622241,
+          "transcript": "加利福尼亚州长阿诺德·施瓦辛格签署了一项法案，禁止向未成年人出售或出租暴力电子游戏。",
+          "file": "cmn_hans_cn/5912419037743359023.wav"
+        }
+      ]
+    },
+    {
+      "id": 1815,
+      "recordings": [
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 2.981933588941388e-10,
+          "p_yue": 1.0,
+          "transcript": "核分裂炸彈的運作原理，是基於將眾多質子和中子融合成一個原子核需要大量能量。",
+          "file": "yue_hant_hk/13939156110113903464.wav"
+        },
+        {
+          "reference": "cmn",
+          "prediction": "cmn",
+          "p_cmn": 0.9647089242935181,
+          "p_yue": 0.035291120409965515,
+          "transcript": "裂变原子弹的工作原理如下：把一个原子核和许多质子及中子聚在一起需要能量。",
+          "file": "cmn_hans_cn/1713387322441230443.wav"
+        }
+      ]
+    },
+    {
+      "id": 1828,
+      "recordings": [
+        {
+          "reference": "cmn",
+          "prediction": "cmn",
+          "p_cmn": 0.7495883107185364,
+          "p_yue": 0.2504116892814636,
+          "transcript": "在互联网上搜索“应对敌对环境课程”，也许能找到提供培训的当地公司的地址。",
+          "file": "cmn_hans_cn/1612344798246289279.wav"
+        },
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 8.196388567860424e-10,
+          "p_yue": 1.0,
+          "transcript": "在網際網路上搜尋「敵意環境課程」大概就能找到本地公司的地址。",
+          "file": "yue_hant_hk/4064130581274066375.wav"
+        }
+      ]
+    },
+    {
+      "id": 1836,
+      "recordings": [
+        {
+          "reference": "cmn",
+          "prediction": "cmn",
+          "p_cmn": 0.826346218585968,
+          "p_yue": 0.17365381121635437,
+          "transcript": "人们自古以来就知道金、银、铜等基本化学元素，因为这些元素都能以自然形态在自然界中发现，而且比较容易使用原始工具进行开采。",
+          "file": "cmn_hans_cn/12447374250902265590.wav"
+        },
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 1.2237176549856343e-10,
+          "p_yue": 1.0,
+          "transcript": "人們自古就認識金、銀、銅等基本化學元素，因為這些元素皆以原貌存在於自然界，且使用原始工具開採相當簡單。",
+          "file": "yue_hant_hk/4095513915183434835.wav"
+        }
+      ]
+    },
+    {
+      "id": 1837,
+      "recordings": [
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 5.787617607388995e-10,
+          "p_yue": 1.0,
+          "transcript": "自由派對推動重建的批評，主要在於重建合約犒賞了一般認為的華府圈內人。",
+          "file": "yue_hant_hk/10613335159166952983.wav"
+        },
+        {
+          "reference": "cmn",
+          "prediction": "cmn",
+          "p_cmn": 0.9965012073516846,
+          "p_yue": 0.0034987370017915964,
+          "transcript": "自由派人士对重建工作的批判主要集中在把重建合同授予了视为华盛顿内部人士的这一做法。",
+          "file": "cmn_hans_cn/10234433636571543908.wav"
+        }
+      ]
+    },
+    {
+      "id": 1838,
+      "recordings": [
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 8.784740712641792e-10,
+          "p_yue": 1.0,
+          "transcript": "吉薩大金字塔是現今唯一仍矗立的世界七大奇蹟。",
+          "file": "yue_hant_hk/5391365845422079970.wav"
+        },
+        {
+          "reference": "cmn",
+          "prediction": "cmn",
+          "p_cmn": 0.978354811668396,
+          "p_yue": 0.02164522372186184,
+          "transcript": "吉萨大金字塔是七大奇迹中唯一至今仍屹立不倒的建筑。",
+          "file": "cmn_hans_cn/1554567208905920344.wav"
+        }
+      ]
+    },
+    {
+      "id": 1841,
+      "recordings": [
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 4.216482371588448e-11,
+          "p_yue": 1.0,
+          "transcript": "除了上方晴朗美麗的天空和周圍群山，其他什麼都看不到；洞穴內部只能看到或聽到一小部分的世界。",
+          "file": "yue_hant_hk/12621976257207618814.wav"
+        },
+        {
+          "reference": "cmn",
+          "prediction": "cmn",
+          "p_cmn": 0.9981462955474854,
+          "p_yue": 0.0018536680145189166,
+          "transcript": "除了清澈美丽的天空和周围的群山，什么也看不见。在洞穴中，几乎看不到也听不到外界的景象和声音。",
+          "file": "cmn_hans_cn/17372474525289077221.wav"
+        }
+      ]
+    },
+    {
+      "id": 1853,
+      "recordings": [
+        {
+          "reference": "cmn",
+          "prediction": "cmn",
+          "p_cmn": 0.9896434545516968,
+          "p_yue": 0.010356513783335686,
+          "transcript": "詹卡洛·费斯切拉因失去了对赛车的把控，在比赛开始后不久就退出了。",
+          "file": "cmn_hans_cn/11297400535212590430.wav"
+        },
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 1.3361753925522635e-09,
+          "p_yue": 1.0,
+          "transcript": "尚卡羅‧費希切拉無法控制車輛，使得比賽開始後不久就結束了。",
+          "file": "yue_hant_hk/10769929183926218436.wav"
+        }
+      ]
+    },
+    {
+      "id": 1865,
+      "recordings": [
+        {
+          "reference": "cmn",
+          "prediction": "cmn",
+          "p_cmn": 0.9952239394187927,
+          "p_yue": 0.0047761425375938416,
+          "transcript": "圣彼得堡游轮包括城内观光活动。游轮乘客可获豁免签证（详情请参阅服务条款）。",
+          "file": "cmn_hans_cn/16491868234508470928.wav"
+        },
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 1.6944071146163253e-10,
+          "p_yue": 1.0,
+          "transcript": "聖彼得堡郵輪行程包括城內觀光。船上乘客無須持有簽證 (檢查相關規定)。",
+          "file": "yue_hant_hk/10204212130682298746.wav"
+        }
+      ]
+    },
+    {
+      "id": 1867,
+      "recordings": [
+        {
+          "reference": "cmn",
+          "prediction": "yue",
+          "p_cmn": 0.06455828994512558,
+          "p_yue": 0.9354416728019714,
+          "transcript": "植物能制造人类吸入的氧气，吸收人类呼出的二氧化碳。",
+          "file": "cmn_hans_cn/17251775862374398296.wav"
+        },
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 1.2720792474940623e-10,
+          "p_yue": 1.0,
+          "transcript": "植物製造人類吸入的氧氣，並吸收人類呼出的二氧化碳。",
+          "file": "yue_hant_hk/1130348756569720099.wav"
+        }
+      ]
+    },
+    {
+      "id": 1879,
+      "recordings": [
+        {
+          "reference": "cmn",
+          "prediction": "cmn",
+          "p_cmn": 0.9940937161445618,
+          "p_yue": 0.005906268022954464,
+          "transcript": "人们只能猜测，当更新的产品出现时，键盘的结局会是怎样。",
+          "file": "cmn_hans_cn/16828055845902718528.wav"
+        },
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 9.422992941487962e-11,
+          "p_yue": 1.0,
+          "transcript": "我們只能好奇，等到又有新發明出現，鍵盤又將何去何從。",
+          "file": "yue_hant_hk/10165854033091765666.wav"
+        }
+      ]
+    },
+    {
+      "id": 1888,
+      "recordings": [
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 1.208522448781224e-10,
+          "p_yue": 1.0,
+          "transcript": "逆向文化衝擊的出現速度比文化衝擊快（較無蜜月期），持續時間較長，也比較嚴重。",
+          "file": "yue_hant_hk/13849372421802748323.wav"
+        },
+        {
+          "reference": "cmn",
+          "prediction": "cmn",
+          "p_cmn": 0.997664213180542,
+          "p_yue": 0.002335761208087206,
+          "transcript": "重返家园的冲击比文化冲击来得更快（蜜月期更短），持续时间更长，也可能更严重。",
+          "file": "cmn_hans_cn/12625997379895833919.wav"
+        }
+      ]
+    },
+    {
+      "id": 1905,
+      "recordings": [
+        {
+          "reference": "cmn",
+          "prediction": "cmn",
+          "p_cmn": 0.869422197341919,
+          "p_yue": 0.13057781755924225,
+          "transcript": "摩尔多瓦的首都是基希讷乌。当地语言是罗马尼亚语，但俄语也被广泛使用。",
+          "file": "cmn_hans_cn/10279011772105822622.wav"
+        },
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 2.415391497923025e-10,
+          "p_yue": 1.0,
+          "transcript": "摩爾多瓦共和國的首都是基希涅夫。當地的官方語言是羅馬尼亞語，但也廣泛使用俄語。",
+          "file": "yue_hant_hk/5907942904964415406.wav"
+        }
+      ]
+    },
+    {
+      "id": 1913,
+      "recordings": [
+        {
+          "reference": "cmn",
+          "prediction": "cmn",
+          "p_cmn": 0.995542585849762,
+          "p_yue": 0.004457405768334866,
+          "transcript": "老虎的咆哮不像狮子的咆哮那样深沉，而更像一句生气嘶吼的话语。",
+          "file": "cmn_hans_cn/1591685339240118661.wav"
+        },
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 6.371627669921054e-10,
+          "p_yue": 1.0,
+          "transcript": "老虎的吼嘯不像獅子全然是嗓音的吼嘯，而比較像是一句混亂、喊叫的話語。",
+          "file": "yue_hant_hk/5395535754368707641.wav"
+        }
+      ]
+    },
+    {
+      "id": 1914,
+      "recordings": [
+        {
+          "reference": "cmn",
+          "prediction": "cmn",
+          "p_cmn": 0.9932253956794739,
+          "p_yue": 0.006774619687348604,
+          "transcript": "二十世纪的研究表明，基因变异有两种库：显性和隐性。",
+          "file": "cmn_hans_cn/10702444759150940582.wav"
+        },
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 1.2258096759865111e-08,
+          "p_yue": 1.0,
+          "transcript": "二十世紀的研究顯示有兩種基因變異：隱性和顯性。",
+          "file": "yue_hant_hk/16468048908036126373.wav"
+        }
+      ]
+    },
+    {
+      "id": 1939,
+      "recordings": [
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 4.102141681894267e-10,
+          "p_yue": 1.0,
+          "transcript": "且在革命之後，各種職缺都開放給所有主動求職的男性，讓最有意願和成就者得以接掌。",
+          "file": "yue_hant_hk/12388428782821536422.wav"
+        },
+        {
+          "reference": "cmn",
+          "prediction": "cmn",
+          "p_cmn": 0.99620121717453,
+          "p_yue": 0.0037988293915987015,
+          "transcript": "此外，在革命之后，官职面向全体男性开放申请，这使得最有抱负、最成功之人有机会飞黄腾达。",
+          "file": "cmn_hans_cn/12040319549933401783.wav"
+        }
+      ]
+    },
+    {
+      "id": 1948,
+      "recordings": [
+        {
+          "reference": "cmn",
+          "prediction": "cmn",
+          "p_cmn": 0.9989113807678223,
+          "p_yue": 0.0010885705705732107,
+          "transcript": "三国是中国古代历史上最血腥的时代之一。成千上万的人为了争夺西安豪华宫殿最高的权力而死去。",
+          "file": "cmn_hans_cn/18141634762377399210.wav"
+        },
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 1.413881650647042e-10,
+          "p_yue": 1.0,
+          "transcript": "三國是中國古代歷史上最血腥的時代之一，成千上萬的人為爭奪坐上西安宏偉皇宮中的王位，而失去生命。",
+          "file": "yue_hant_hk/6195767093662694227.wav"
+        }
+      ]
+    },
+    {
+      "id": 1964,
+      "recordings": [
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 1.4447686103036261e-10,
+          "p_yue": 1.0,
+          "transcript": "人們所知的那 25 份仍存在的當列普單面印刷版是這份文件中留存下來最古老的版本，原始手稿並未留存下來。",
+          "file": "yue_hant_hk/11013783609238221674.wav"
+        },
+        {
+          "reference": "cmn",
+          "prediction": "cmn",
+          "p_cmn": 0.9931663870811462,
+          "p_yue": 0.006833631079643965,
+          "transcript": "尚存的 25 份当列普单面印刷版（ Dunlap broadsides）是该文件现存最早的版本。手写原稿未能保留下来。",
+          "file": "cmn_hans_cn/12412862873460570290.wav"
+        }
+      ]
+    },
+    {
+      "id": 1967,
+      "recordings": [
+        {
+          "reference": "cmn",
+          "prediction": "cmn",
+          "p_cmn": 0.9983921647071838,
+          "p_yue": 0.0016077696345746517,
+          "transcript": "“莱顿 (Layton) 在与首相会面期间要求修改保守党的环境法案，他要求‘彻底重写’保守党的环境法案。”",
+          "file": "cmn_hans_cn/14573386047812143137.wav"
+        },
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 5.498542940407525e-11,
+          "p_yue": 1.0,
+          "transcript": "雷頓在與總理的會面中，請求修改保守黨的環境法案，要求「全面徹底改寫」保守黨所提的環境法案。",
+          "file": "yue_hant_hk/136109589417085004.wav"
+        }
+      ]
+    },
+    {
+      "id": 1978,
+      "recordings": [
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 4.2222811913461555e-09,
+          "p_yue": 1.0,
+          "transcript": "對 Springboks 隊來說，這也終結了五連敗。",
+          "file": "yue_hant_hk/15798427843044240865.wav"
+        },
+        {
+          "reference": "cmn",
+          "prediction": "cmn",
+          "p_cmn": 0.9981744289398193,
+          "p_yue": 0.0018256031908094883,
+          "transcript": "跳羚队以五连败收官。",
+          "file": "cmn_hans_cn/12468616230813982354.wav"
+        }
+      ]
+    },
+    {
+      "id": 1988,
+      "recordings": [
+        {
+          "reference": "cmn",
+          "prediction": "cmn",
+          "p_cmn": 0.9955816864967346,
+          "p_yue": 0.0044183493591845036,
+          "transcript": "在 20 世纪 20 年代，大多市民的主流态度是和平主义的、分离主义的。",
+          "file": "cmn_hans_cn/12702637831364597982.wav"
+        },
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 9.51023981787813e-11,
+          "p_yue": 1.0,
+          "transcript": "1920 年代，多數公民與國家的普遍態度是和平主義與孤立主義。",
+          "file": "yue_hant_hk/17657287561286533203.wav"
+        }
+      ]
+    },
+    {
+      "id": 1991,
+      "recordings": [
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 2.515804786717979e-10,
+          "p_yue": 1.0,
+          "transcript": "在歐洲歷史的這段時期，已變得富有且強大的天主教教會受到了嚴格的審視。",
+          "file": "yue_hant_hk/11075757739626873057.wav"
+        },
+        {
+          "reference": "cmn",
+          "prediction": "cmn",
+          "p_cmn": 0.9916324019432068,
+          "p_yue": 0.008367667905986309,
+          "transcript": "在欧洲历史上的这段时期，已然富有而强大起来的天主教会受到了密切监督。",
+          "file": "cmn_hans_cn/14288669610334440124.wav"
+        }
+      ]
+    },
+    {
+      "id": 1995,
+      "recordings": [
+        {
+          "reference": "cmn",
+          "prediction": "cmn",
+          "p_cmn": 0.9926833510398865,
+          "p_yue": 0.00731669832020998,
+          "transcript": "虚拟支持内化在软件中，用来质疑、提示和解释那些可能对学生来说难以独自处理的程序。",
+          "file": "cmn_hans_cn/13737992583400421680.wav"
+        },
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 1.2972360963203755e-09,
+          "p_yue": 1.0,
+          "transcript": "虛擬鷹架已內建在軟體中，功能是提問、提示和說明學生可能難以獨自處理的程序。",
+          "file": "yue_hant_hk/6888280761580157520.wav"
+        }
+      ]
+    },
+    {
+      "id": 1998,
+      "recordings": [
+        {
+          "reference": "cmn",
+          "prediction": "cmn",
+          "p_cmn": 0.769446849822998,
+          "p_yue": 0.23055310547351837,
+          "transcript": "它们脚上有鳞片和爪子，会产卵，还像霸王龙一样用两条后腿走路。",
+          "file": "cmn_hans_cn/1208858543369565748.wav"
+        },
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 2.648128827331675e-09,
+          "p_yue": 1.0,
+          "transcript": "牠們的腳上有鱗片和爪子、會下蛋，而且會像暴龍一樣用兩隻後腳行走。",
+          "file": "yue_hant_hk/13787020223063415402.wav"
+        }
+      ]
+    },
+    {
+      "id": 2002,
+      "recordings": [
+        {
+          "reference": "cmn",
+          "prediction": "cmn",
+          "p_cmn": 0.9267739057540894,
+          "p_yue": 0.07322612404823303,
+          "transcript": "它让玩家可以通过在空中移动设备来控制电子游戏中的运动和操作。",
+          "file": "cmn_hans_cn/10571681330551714048.wav"
+        },
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 8.123747508026469e-11,
+          "p_yue": 1.0,
+          "transcript": "這將讓玩家透過在空中揮動裝置以控制電子遊戲中的動作和移動。",
+          "file": "yue_hant_hk/16339321545180319594.wav"
+        }
+      ]
+    },
+    {
+      "id": 2004,
+      "recordings": [
+        {
+          "reference": "yue",
+          "prediction": "yue",
+          "p_cmn": 3.072014864713424e-11,
+          "p_yue": 1.0,
+          "transcript": "同一個月，在馬什哈德有另一架民航客機滑行衝出跑道、撞上一面牆、並造成十七人死亡。",
+          "file": "yue_hant_hk/11713567599881744425.wav"
+        },
+        {
+          "reference": "cmn",
+          "prediction": "cmn",
+          "p_cmn": 0.9930747747421265,
+          "p_yue": 0.006925196386873722,
+          "transcript": "同一个月，又有一架客机冲出马什哈德的跑道，撞上一堵墙，造成 17 人死亡。",
+          "file": "cmn_hans_cn/3267220554427715405.wav"
+        }
+      ]
+    }
+  ]
+}
