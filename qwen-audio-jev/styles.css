@@ -317,3 +317,13 @@ footer .brand {justify-self:start}
   .topbar .report-link {font-size:12px;padding:3px 5px}
   .topbar .languages {margin-left:4px}.languages button {padding:3px 4px}
 }
+
+.speech-replay {display:grid;grid-template-columns:minmax(0, 34rem) minmax(0, 34rem);gap:clamp(1.5rem,4vw,4rem);align-items:start}
+.speech-replay video {display:block;width:100%;height:auto;border-radius:12px;background:var(--ink)}
+.speech-replay p,.speech-replay details {margin:0 0 1rem}
+.speech-replay .button {display:inline-flex}
+.speech-replay summary {cursor:pointer;font-weight:600}
+.speech-replay details p {margin:.65rem 0}
+.speech-replay .speech-links a,.speech-replay .speech-credit a {color:var(--deep);text-decoration:underline;text-underline-offset:.15em}
+.speech-replay .speech-credit {font-size:.875rem;color:var(--muted)}
+@media (max-width:720px) {.speech-replay {grid-template-columns:minmax(0,1fr)}}

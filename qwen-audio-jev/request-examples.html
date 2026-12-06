@@ -35,6 +35,29 @@
         <div class="switches" id="stream-tasks" aria-label="流式案例" data-aria-en="Streaming examples"></div>
         <article id="stream-view"></article>
       </section>
+      <section id="tiny-speech-replay" class="demo-subsection" aria-labelledby="tiny-speech-title">
+        <div class="section-title">
+          <h2 id="tiny-speech-title" data-en="When is someone speaking?">录音里什么时候有人说话？</h2>
+        </div>
+        <div class="speech-replay">
+          <video controls playsinline preload="none" width="800" height="800" poster="assets/speech-replay/poster.jpg"
+                 aria-labelledby="tiny-speech-title" aria-describedby="tiny-speech-summary">
+            <source src="assets/speech-replay/tiny-speech-replay.mp4" type="video/mp4">
+            <a href="assets/speech-replay/tiny-speech-replay.mp4">MP4</a>
+          </video>
+          <div>
+            <p id="tiny-speech-summary" data-en="Play a six-second recording alongside Jev-Tiny’s speech probabilities. Each bar covers 160 ms of the recording, except the final 145 ms. The replay uses scores from a single model run on the uploaded file.">播放一段六秒的录音，对照 Jev-Tiny 判断有人说话的概率。每个柱条对应录音中的 160 毫秒，最后一个柱条为 145 毫秒。回放使用模型对上传的完整文件运行一次得到的结果。</p>
+            <p><a class="button outline" href="https://huggingface.co/spaces/FunAudioLLM/qwen-audio-jev?demo=speech-activity" data-en="Try speech activity on your recording">用自己的录音试试语音活动检测</a></p>
+            <details>
+              <summary data-en="Transcript and model output">录音文字与模型输出</summary>
+              <p data-en="After 1.28 s of silence, Nolan Fout reads “Concord returned to its place amidst the tents.” Another 1.28 s of silence follows.">开头静音 1.28 秒，随后 Nolan Fout 朗读英文原句 “Concord returned to its place amidst the tents.” 末尾又有 1.28 秒静音。</p>
+              <p data-en="The probability rises from below 0.01% at 1.12–1.28 s to 99.8% at 1.76–1.92 s. In the final window (5.92–6.065 s), it is 0.5%.">语音概率在 1.12–1.28 秒低于 0.01%，在 1.76–1.92 秒为 99.8%，最后一窗（5.92–6.065 秒）为 0.5%。</p>
+            </details>
+            <p class="speech-links"><a href="assets/speech-replay/tiny-speech-replay.mp4" data-en="Open the MP4">打开 MP4</a> · <a href="assets/speech-replay/probabilities.json" data-en="38 probabilities (JSON)">38 个窗口的概率（JSON）</a></p>
+            <p class="speech-credit"><span data-en="Recording read by Nolan Fout, LibriSpeech test-clean 6930-75918-0000. We added 1.28 s of silence at each end.">录音取自 LibriSpeech test-clean 6930-75918-0000，由 Nolan Fout 朗读，两端各增加了 1.28 秒静音。</span> <a href="https://www.openslr.org/12/">LibriSpeech</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://huggingface.co/spaces/FunAudioLLM/qwen-audio-jev/blob/abfa541df87d673598334d8b406ca5e99dc409e2/examples/AUDIO_ATTRIBUTION.md" data-en="Recording credits">录音署名</a></p>
+          </div>
+        </div>
+      </section>
   </main>
 </body>
 </html>

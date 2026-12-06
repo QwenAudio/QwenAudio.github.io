@@ -1,0 +1,205 @@
+{
+  "model": "FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny",
+  "space": "https://huggingface.co/spaces/FunAudioLLM/qwen-audio-jev",
+  "space_revision": "abfa541df87d673598334d8b406ca5e99dc409e2",
+  "api_name": "/speech_activity",
+  "recording": "https://huggingface.co/spaces/FunAudioLLM/qwen-audio-jev/resolve/abfa541df87d673598334d8b406ca5e99dc409e2/examples/vad/speech-with-pauses.wav",
+  "recording_sha256": "ba507e5d8f6d86eca15132566068e93257a98dabcfd25fa082d428d30ee7f266",
+  "duration_seconds": 6.065,
+  "step_seconds": 0.16,
+  "sample_rate": 16000,
+  "chunk_samples": 2560,
+  "padded_samples": 240,
+  "windows": [
+    {
+      "start_seconds": 0.0,
+      "end_seconds": 0.16,
+      "probability": 0.03404475376009941
+    },
+    {
+      "start_seconds": 0.16,
+      "end_seconds": 0.32,
+      "probability": 0.03798949345946312
+    },
+    {
+      "start_seconds": 0.32,
+      "end_seconds": 0.48,
+      "probability": 0.00011098603863501921
+    },
+    {
+      "start_seconds": 0.48,
+      "end_seconds": 0.64,
+      "probability": 0.0010294964304193854
+    },
+    {
+      "start_seconds": 0.64,
+      "end_seconds": 0.8,
+      "probability": 4.093867391929962e-05
+    },
+    {
+      "start_seconds": 0.8,
+      "end_seconds": 0.96,
+      "probability": 1.6612782928859815e-05
+    },
+    {
+      "start_seconds": 0.96,
+      "end_seconds": 1.12,
+      "probability": 1.286119641008554e-05
+    },
+    {
+      "start_seconds": 1.12,
+      "end_seconds": 1.28,
+      "probability": 1.4780082892684732e-05
+    },
+    {
+      "start_seconds": 1.28,
+      "end_seconds": 1.44,
+      "probability": 0.7053071856498718
+    },
+    {
+      "start_seconds": 1.44,
+      "end_seconds": 1.6,
+      "probability": 0.07203579694032669
+    },
+    {
+      "start_seconds": 1.6,
+      "end_seconds": 1.76,
+      "probability": 0.034868791699409485
+    },
+    {
+      "start_seconds": 1.76,
+      "end_seconds": 1.92,
+      "probability": 0.9979525804519653
+    },
+    {
+      "start_seconds": 1.92,
+      "end_seconds": 2.08,
+      "probability": 0.9999995231628418
+    },
+    {
+      "start_seconds": 2.08,
+      "end_seconds": 2.24,
+      "probability": 0.9999970197677612
+    },
+    {
+      "start_seconds": 2.24,
+      "end_seconds": 2.4,
+      "probability": 0.9996782541275024
+    },
+    {
+      "start_seconds": 2.4,
+      "end_seconds": 2.56,
+      "probability": 0.9992921352386475
+    },
+    {
+      "start_seconds": 2.56,
+      "end_seconds": 2.72,
+      "probability": 0.9992614388465881
+    },
+    {
+      "start_seconds": 2.72,
+      "end_seconds": 2.88,
+      "probability": 0.9999860525131226
+    },
+    {
+      "start_seconds": 2.88,
+      "end_seconds": 3.04,
+      "probability": 0.9996359348297119
+    },
+    {
+      "start_seconds": 3.04,
+      "end_seconds": 3.2,
+      "probability": 0.9895727038383484
+    },
+    {
+      "start_seconds": 3.2,
+      "end_seconds": 3.36,
+      "probability": 0.9864783883094788
+    },
+    {
+      "start_seconds": 3.36,
+      "end_seconds": 3.52,
+      "probability": 0.985706090927124
+    },
+    {
+      "start_seconds": 3.52,
+      "end_seconds": 3.68,
+      "probability": 0.9993675351142883
+    },
+    {
+      "start_seconds": 3.68,
+      "end_seconds": 3.84,
+      "probability": 0.9994425177574158
+    },
+    {
+      "start_seconds": 3.84,
+      "end_seconds": 4.0,
+      "probability": 0.9970073103904724
+    },
+    {
+      "start_seconds": 4.0,
+      "end_seconds": 4.16,
+      "probability": 0.9958783388137817
+    },
+    {
+      "start_seconds": 4.16,
+      "end_seconds": 4.32,
+      "probability": 0.9999223947525024
+    },
+    {
+      "start_seconds": 4.32,
+      "end_seconds": 4.48,
+      "probability": 0.9996587038040161
+    },
+    {
+      "start_seconds": 4.48,
+      "end_seconds": 4.64,
+      "probability": 0.9378445744514465
+    },
+    {
+      "start_seconds": 4.64,
+      "end_seconds": 4.8,
+      "probability": 0.6664745211601257
+    },
+    {
+      "start_seconds": 4.8,
+      "end_seconds": 4.96,
+      "probability": 0.13104867935180664
+    },
+    {
+      "start_seconds": 4.96,
+      "end_seconds": 5.12,
+      "probability": 0.07615572214126587
+    },
+    {
+      "start_seconds": 5.12,
+      "end_seconds": 5.28,
+      "probability": 0.025465982034802437
+    },
+    {
+      "start_seconds": 5.28,
+      "end_seconds": 5.44,
+      "probability": 0.0026197433471679688
+    },
+    {
+      "start_seconds": 5.44,
+      "end_seconds": 5.6,
+      "probability": 0.0032916429918259382
+    },
+    {
+      "start_seconds": 5.6,
+      "end_seconds": 5.76,
+      "probability": 0.00671377731487155
+    },
+    {
+      "start_seconds": 5.76,
+      "end_seconds": 5.92,
+      "probability": 0.004717563278973103
+    },
+    {
+      "start_seconds": 5.92,
+      "end_seconds": 6.065,
+      "probability": 0.00465352600440383
+    }
+  ]
+}
