@@ -17,7 +17,12 @@
     document.getElementById('reference').textContent = label(reference);
     document.getElementById('prediction').textContent = label(sample.prediction);
     document.getElementById('probability').textContent = percent(sample.probabilities[sample.prediction]);
+    const adapted = sample.adapted;
+    document.getElementById('adapted-prediction').textContent = label(adapted.prediction);
+    document.getElementById('adapted-probability').textContent = percent(adapted.probabilities[adapted.prediction]);
     document.getElementById('filename').textContent = sample.id;
+    const demo = ['unknown', 'silence'].includes(reference) ? reference : 'yes';
+    document.getElementById('compare-live').href = 'https://funaudiollm-qwen-audio-jev.hf.space/?demo=command-' + demo;
     const url = 'audio/' + reference + '.wav';
     if (player.getAttribute('src') !== url) {
       player.pause();
@@ -29,12 +34,15 @@
     const list = document.getElementById('distribution');
     list.replaceChildren();
     Object.entries(sample.probabilities).sort((a, b) => b[1] - a[1]).forEach(([name, value]) => {
-      const item = document.createElement('li');
-      const word = document.createElement('span');
-      const score = document.createElement('strong');
+      const item = document.createElement('tr');
+      const word = document.createElement('th');
+      word.scope = 'row';
+      const score = document.createElement('td');
       word.textContent = label(name);
       score.textContent = percent(value);
-      item.append(word, score);
+      const tunedScore = document.createElement('td');
+      tunedScore.textContent = percent(adapted.probabilities[name]);
+      item.append(word, score, tunedScore);
       list.append(item);
     });
     document.title = text('短语音命令识别', 'Recognizing short spoken commands') + ' · Qwen Audio';

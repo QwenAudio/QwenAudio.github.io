@@ -60,22 +60,32 @@ totals = []
 for reference, sample in examples.items():
     source_class, filename = sample["id"].split("/")
     assert source_class.strip("_") == reference and filename.endswith(".wav")
-    scores = sample["probabilities"]
-    assert scores.keys() == classes and abs(sum(scores.values()) - 1) < 1e-5
-    assert all(0 <= value <= 1 for value in scores.values())
-    assert scores[sample["prediction"]] == max(scores.values())
+    assert "adapted" in sample, "Missing paired prediction for " + reference
+    for result in (sample, sample["adapted"]):
+        scores = result["probabilities"]
+        assert scores.keys() == classes and abs(sum(scores.values()) - 1) < 1e-5
+        assert all(0 <= value <= 1 for value in scores.values())
+        assert scores[result["prediction"]] == max(scores.values())
     path = page / "audio" / (reference + ".wav")
     assert sha256(path.read_bytes()).hexdigest() == sample["sha256"]
     with wave.open(str(path)) as audio:
         assert audio.getframerate() == 16000 and audio.getnchannels() == 1
         assert audio.getsampwidth() == 2 and 0 < audio.getnframes() <= 16000
-    count, percentage = parsed.rows[reference]
+    count, percentage, after_count, after_percentage = parsed.rows[reference]
     correct, total = map(int, count.split(" / "))
     assert 0 <= correct <= total and percentage == f"{correct / total:.2%}"
-    totals.append((correct, total))
+    after, after_total = map(int, after_count.split(" / "))
+    assert after_total == total and 0 <= after <= total and after_percentage == f"{after / total:.2%}"
+    totals.append((correct, after, total))
 correct = sum(pair[0] for pair in totals)
-total = sum(pair[1] for pair in totals)
-assert total == 4890 and f"{correct:,} of 4,890 clips correct" in content
+after = sum(pair[1] for pair in totals)
+total = sum(pair[2] for pair in totals)
+assert total == 4890 and correct == 4046
+for value in (correct, after):
+    assert f"{value:,} / 4,890" in content
+    assert f'<strong class="stat">{value / total:.2%}</strong>' in content
+assert "https://funaudiollm-qwen-audio-jev.hf.space/?demo=command-yes" in parsed.links
+assert any("/Qwen-Audio-3.1-Jev-Tiny-Speech-Commands/tree/" in link for link in parsed.links if link)
 assert f'<strong class="stat">{correct / total:.2%}</strong>' in content
 assert 'href="speech-commands/"' in (root / "index.html").read_text()
 assert any(link and link.startswith("https://huggingface.co/datasets/") for link in parsed.links)
