@@ -2,7 +2,7 @@
 
 先完整解压 ZIP。电脑上用浏览器打开 `index.html`，即可离线试听。右上角“技术报告”链接指向 arXiv，访问报告页面需要联网；包内仍附正式英文报告 PDF。页面展示已记录的预测，运行演示无需安装模型或前端依赖。
 
-想自己做一次判断？[FunASR 乐器判断教程](https://github.com/modelscope/FunASR/blob/main/examples/qwen_audio_jev/README_zh.md)用 Python 和 Jev-Tiny 对一段音乐做十选一，生成 `decision.json`。教程列出了源码、模型权重和 GPU 环境要求；试听本页不需要这些条件。
+想自己做一次判断？[FunASR 乐器判断教程](https://github.com/modelscope/FunASR/blob/main/examples/qwen_audio_jev/README_zh.md)用 Python 和 Jev-Tiny 对一段音乐做十选一，生成 `decision.json`。Tiny 可用 CPU，也可用单张 CUDA GPU；试听本页不需要安装模型。
 
 要在自己的 GPU 上对音频进行推理，可按[官方 vLLM 指南](https://github.com/QwenAudio/Qwen-Audio-Jev/blob/main/docs/vllm.md)安装 FunASR 后端，使用 Jev CLI 或 Python SDK 运行两个模型。
 
@@ -21,22 +21,24 @@ python -m pip install ./Qwen-Audio-Jev
 qwen-audio-jev --validate-only --input "/absolute/path/to/downloads/intent.json"
 ```
 
-最后一行换成下载的 JSON 的绝对路径。退出码为 0，且返回 `status: VALIDATED`、`question_id: e00128702`，表示官方 CLI 接受了意图识别请求及其本地音频路径。验证不需要 GPU 或权重，不上传音频，也不代表模型已经听过录音。缺文件会以非零状态退出：把原名 WAV 放回 JSON 旁边，再试一次。要得到新的判断，请在合适的 GPU 环境按[官方推理指南](https://github.com/QwenAudio/Qwen-Audio-Jev/blob/c07c1023a56ac41dc366a75eb93463938246ce96/README.zh-CN.md)加载获准使用的权重；不保证复现网页上的历史预测数值。
+最后一行换成下载的 JSON 的绝对路径。退出码为 0，且返回 `status: VALIDATED`、`question_id: e00128702`，表示官方 CLI 接受了意图识别请求及其本地音频路径。验证不需要 GPU 或权重，不上传音频，也不代表模型已经听过录音。缺文件会以非零状态退出：把原名 WAV 放回 JSON 旁边，再试一次。要得到新的判断，请接着配置下方的原生推理环境；结果不保证与网页上的历史预测完全一致。
 
 <a id="run-funasr"></a>
 
 ### 用 FunASR 判断刚下载的录音
 
-切换到[安装了 FunASR 和 Jev 源码的 GPU 环境](https://github.com/modelscope/FunASR/blob/694a931c2080a94f5f65b795f979899f64d8ded1/examples/qwen_audio_jev/README_zh.md)，不要沿用上一步只装校验工具的环境。需要 Linux、Python 3.12、FFmpeg、CUDA 版 PyTorch 和一张获分配的支持 BF16 的显卡。把[调用脚本](run_funasr.py)、`intent.json` 和 `intent-0.wav` 放在同一目录，在该目录运行：
+不要沿用上一步只装校验工具的环境。按 [FunASR 原生推理环境指南](https://github.com/modelscope/FunASR/blob/cce00ca509806335cd312ce0e81c49c28a95277a/examples/qwen_audio_jev/README_zh.md)准备 x86-64 Linux、Python 3.12、FFmpeg，以及指南所用的 FunASR 和 Jev 源码。**没有显卡就选 Tiny**，使用 CPU 环境和完整的本地 Tiny 权重。若要运行完整版，或希望 Tiny 使用 CUDA，请按单张 BF16 GPU 的步骤配置。下载软件和权重前先取得许可。把[调用脚本](run_funasr.py)的原始 Python 文件与 `intent.json`、`intent-0.wav` 放在同一目录，再进入该目录运行：
 
 ```bash
 export JEV_CHECKPOINT=/absolute/path/to/your/complete/local/jev-tiny
-export CUDA_VISIBLE_DEVICES=0  # 将 0 换成分配给你的显卡编号
+export JEV_DEVICE=cpu  # Tiny；已按 GPU 步骤配置时改为 cuda:0
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
-python run_funasr.py --input intent.json --checkpoint "$JEV_CHECKPOINT"
+python run_funasr.py --device "$JEV_DEVICE" --input intent.json --checkpoint "$JEV_CHECKPOINT"
 ```
 
-退出码为 0 才读取标准输出最后一行的 JSON；前面可能有 SDK 日志。意图标签在 `decision.answers.e00128702.choice`，不在转写字段 `text`。在一张 L20Z 上分开运行，Tiny 和完整 Jev 对这段录音都选了 `address`；这不是准确率评测。切换完整模型需要它自己的本地权重和足够显存。退出码非零时先核对文件名、权重和设备，不要自动重试。录音不上传；仅在需要保留私有输入及日志来排错时指定 `--work-dir`。
+退出码为 0 才读取标准输出最后一行的 JSON；前面可能有 SDK 日志。意图标签在 `decision.answers.e00128702.choice`，不在转写字段 `text`。对这段下载的录音，原版 Tiny 权重 `63057b78` 在没有可见 GPU 的 CPU 环境中离线从 14 项里选出 `address`（Python 3.12.3、PyTorch 2.10.0、Transformers 5.3.0）。此前的单卡测试中，Tiny 和完整版也都选了 `address`。这是一条样本，不是准确率评测，也不是全新安装 CPU 版 PyTorch 的测试。
+
+省略 `--device` 时仍默认使用 CUDA。完整版需要自己的本地权重和足够显存。退出码非零时先核对文件名、权重和设备，不要自动重试。录音不上传；仅在需要保留私有输入及日志来排错时指定 `--work-dir`。
 
 其他整段样本见[如何读 Jev 的判断结果](decision-fields.md#chinese)：二元判断的概率不能直接当布尔值，评分的等级索引也不是五分制分数。
 
