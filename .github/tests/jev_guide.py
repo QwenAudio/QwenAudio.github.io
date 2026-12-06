@@ -42,6 +42,17 @@ document.addEventListener('DOMContentLoaded', () => {
       };
     }
     report.replay = !!area.querySelector('.workbench audio');
+    const speech = document.querySelector('#tiny-speech-replay');
+    const movie = speech.querySelector('video');
+    const bounds = movie.getBoundingClientRect();
+    report.speech = {
+      src: movie.querySelector('source')?.getAttribute('src'), poster: movie.getAttribute('poster'),
+      visible: bounds.width > 0 && bounds.right <= document.documentElement.clientWidth + 1,
+      controls: movie.controls && movie.playsInline && !movie.autoplay,
+      demo: speech.querySelector('.button')?.href,
+      output: speech.querySelector('a[href$=".json"]')?.getAttribute('href'),
+      hasTranscript: speech.querySelector('details')?.textContent.includes('Concord returned'),
+    };
     report.exports = {};
     for (const lang of ['zh', 'en']) {
       document.querySelector('button[data-lang="'+lang+'"]').click();
@@ -118,6 +129,15 @@ def main():
                 assert row["visible"] and row["fits"] and row["separate"], (width, row)
                 assert row["artifact"] == "decision.json", row
             assert report["replay"], "The full-clip player no longer renders"
+            speech = report["speech"]
+            assert speech["controls"] and speech["visible"] and speech["hasTranscript"], speech
+            assert speech["demo"] == "https://huggingface.co/spaces/FunAudioLLM/qwen-audio-jev?demo=speech-activity"
+            assert (site / speech["src"]).is_file() and (site / speech["poster"]).is_file(), speech
+            output = json.loads((site / speech["output"]).read_text())
+            windows = output["windows"]
+            assert len(windows) == 38 and windows[0]["start_seconds"] == 0
+            assert windows[-1]["end_seconds"] == output["duration_seconds"] == 6.065
+            assert all(a["end_seconds"] == b["start_seconds"] for a, b in zip(windows, windows[1:]))
             for lang, label in [("zh", "请求 JSON"), ("en", "Request JSON")]:
                 exports = report["exports"][lang]
                 assert set(exports) == {d["id"] for d in demos}
