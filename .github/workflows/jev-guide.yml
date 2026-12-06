@@ -4,6 +4,7 @@ on:
     paths:
       - 'qwen-audio-jev/**'
       - '.github/tests/jev_guide.py'
+      - '.github/tests/jev_landing.py'
       - '.github/tests/test_jev_request.py'
       - '.github/workflows/jev-guide.yml'
   push:
@@ -11,6 +12,7 @@ on:
     paths:
       - 'qwen-audio-jev/**'
       - '.github/tests/jev_guide.py'
+      - '.github/tests/jev_landing.py'
       - '.github/tests/test_jev_request.py'
       - '.github/workflows/jev-guide.yml'
 permissions:
@@ -26,3 +28,4 @@ jobs:
           persist-credentials: false
       - run: python3 .github/tests/test_jev_request.py -v
       - run: python3 .github/tests/jev_guide.py
+      - run: python3 .github/tests/jev_landing.py

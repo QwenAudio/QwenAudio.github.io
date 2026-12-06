@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Qwen-Audio-Jev · Request examples</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="demo-data.js"></script>
+  <script defer src="stream-data.js"></script>
+  <script defer src="language.js"></script>
+  <script defer src="sample-language.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header><div class="shell topbar">
+    <a class="brand" href="./#library" data-en="Jev listening lab">Jev 试听实验室</a>
+    <nav><a href="#full-clip-demos" data-en="Full clips">完整录音</a><a href="#streaming" data-en="Streaming">流式示例</a></nav>
+    <div class="languages" role="group" aria-label="页面语言" data-aria-en="Page language"><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="zh" lang="zh-CN">中文</button></div>
+  </div></header>
+  <main class="shell">
+    <h1 data-en="FunASR request examples">FunASR 请求示例</h1>
+      <section class="demo-subsection" id="full-clip-demos" aria-labelledby="full-clip-title">
+        <div class="section-title">
+          <div>
+            <h3 id="full-clip-title"><span data-en="Download a full-clip request">下载完整录音的推理请求</span></h3>
+            <p><span data-en="Choose a sample and save its request JSON and WAV files in one folder. The FunASR tutorial writes the prediction to">选择样本，将请求 JSON 和 WAV 文件保存到同一文件夹。FunASR 教程会将推理结果写入</span> <code>decision.json</code><span data-en=".">。</span></p>
+          </div>
+          <a class="button outline" href="https://github.com/modelscope/FunASR/blob/main/examples/qwen_audio_jev/README_zh.md" data-href-en="https://github.com/modelscope/FunASR/blob/main/examples/qwen_audio_jev/README.md"><span data-en="FunASR instrument tutorial">FunASR 乐器判断教程</span></a>
+        </div>
+        <div class="switches" aria-label="输出类型" data-aria-en="Output type" id="tasks"></div>
+        <div class="workbench"><aside><h3><span data-en="Samples">样本列表</span></h3><div id="samples"></div></aside><article id="case-view" aria-label="选中的样本" data-aria-en="Selected sample"></article></div>
+      </section>
+      <section class="demo-subsection" id="streaming" aria-labelledby="streaming-title">
+        <div class="section-title"><h3 id="streaming-title"><span data-en="Decide as the audio plays">边听边判断</span></h3></div>
+        <div class="switches" id="stream-tasks" aria-label="流式案例" data-aria-en="Streaming examples"></div>
+        <article id="stream-view"></article>
+      </section>
+  </main>
+</body>
+</html>

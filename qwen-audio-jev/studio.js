@@ -1,4 +1,13 @@
 'use strict';
+
+function openRequestExamples() {
+  if (location.hash === '#full-clip-demos' || location.hash === '#streaming') {
+    location.replace('request-examples.html' + location.hash);
+  }
+}
+openRequestExamples();
+window.addEventListener('hashchange', openRequestExamples);
+
 const {text: tr, escape: esc} = window.JevUI;
 const $ = id => document.getElementById(id);
 const cases = window.JEV_CASES;
