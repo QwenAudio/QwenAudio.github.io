@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ESC-10 分类置信度实验 · Qwen Audio</title>
+  <meta name="description" content="Explore confidence, errors and review workload on 400 held-out ESC-10 recordings with Jev-Tiny and its fold-specific FunASR fine-tunes.">
+  <link rel="canonical" href="https://qwenaudio.github.io/qwen-audio-jev/confidence/">
+  <meta property="og:title" content="How many sound predictions need a second listen? · Qwen Audio">
+  <meta property="og:description" content="Compare Jev-Tiny and its fine-tunes across five ESC-10 folds. Change the confidence cutoff and listen to clips that still fooled the model.">
+  <meta property="og:type" content="article"><meta property="og:url" content="https://qwenaudio.github.io/qwen-audio-jev/confidence/">
+  <meta property="og:image" content="https://qwenaudio.github.io/qwen-audio-jev/assets/jev-share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/qwen-mark.png"><link rel="stylesheet" href="../studio.css"><link rel="stylesheet" href="confidence.css">
+  <script defer src="../language.js"></script><script defer src="confidence.js"></script>
+</head>
+<body>
+<a class="skip" href="#comparison" data-en="Skip to comparison">跳至对照结果</a>
+<header><div class="shell top"><a class="brand" href="../" aria-label="Qwen Audio"><img src="../assets/qwen-mark.png" alt="">Qwen Audio</a>
+  <div class="tools"><a class="back" href="../#training" data-en="Jev project">Jev 项目</a>
+    <div class="languages"><button data-lang="en" lang="en">EN</button><button data-lang="zh" lang="zh-CN">中文</button></div>
+  </div>
+</div></header>
+<main class="lab-shell">
+  <div class="intro">
+    <p class="topic">Jev-Tiny / ESC-10</p>
+    <h1 data-en="Which sound predictions need a second listen?">哪些声音判断需要再听一次？</h1>
+    <p data-en="Compare the original and fine-tuned Jev-Tiny on 400 five-second environmental sounds. Change the cutoff to see what passes, what goes wrong and how much is left for review.">用 400 段五秒环境声，对比原版和微调后的 Jev-Tiny。调整置信度门槛，看看保留的判断里还有多少误判，多少录音需要人来复听。</p>
+  </div>
+  <section id="comparison" class="panel" aria-labelledby="compare-title">
+    <h2 id="compare-title" data-en="Compare the two models">对比两个模型</h2>
+    <div class="controls">
+      <label for="fold"><span data-en="Held-out test fold">留出测试折</span><select id="fold">
+        <option value="all" data-en="All five folds">全部五折</option>
+        <option value="1" data-en="Fold 1">第 1 折</option><option value="2" data-en="Fold 2">第 2 折</option>
+        <option value="3" data-en="Fold 3">第 3 折</option><option value="4" data-en="Fold 4">第 4 折</option><option value="5" data-en="Fold 5">第 5 折</option>
+      </select></label>
+      <label for="cutoff"><span data-en="Confidence cutoff">置信度门槛</span><select id="cutoff">
+        <option value="0" data-en="0 · keep every prediction">0 · 保留全部判断</option>
+        <option value="0.9" selected>0.90</option><option value="0.95">0.95</option><option value="0.99">0.99</option>
+      </select></label>
+    </div>
+    <p class="explain" data-en="Each model chooses from the same ten sounds. If its top score is at least the cutoff, keep the prediction. Otherwise, send that clip for review.">两个模型均从相同的十个声音类别中选择。最高分达到门槛就保留这条判断，低于门槛的录音进入复核。</p>
+    <div id="comparison-result" role="status" aria-live="polite" aria-atomic="true"><p data-en="Loading predictions…">正在载入预测……</p></div>
+    <noscript>请启用 JavaScript 查看互动结果。 Enable JavaScript to change the comparison.</noscript>
+  </section>
+  <section class="panel" aria-labelledby="errors-title">
+    <h2 id="errors-title" data-en="Listen to errors that pass the cutoff">试听达到门槛的误判</h2>
+    <p class="explain" data-en="Listen to up to five retained errors, ranked by confidence. This player uses excerpts credited to CC0 or CC BY sources. All 400 clips count toward the comparison.">按置信度从高到低试听最多五个保留误判。播放器选用原始音源标为 CC0 或 CC BY 的片段，上方统计涵盖全部 400 段。</p>
+    <p class="case-note"><span data-en="Across all five folds, the fine-tunes kept 235 of 400 predictions at 0.99. One was wrong. Rain on a car was classified as a helicopter at 99.43%.">合计五折，微调模型在 0.99 门槛下保留了 400 条中的 235 条。其中 1 条误判将车上的雨声识别成了直升机，置信度为 99.43%。</span>
+      <a href="?lang=zh&amp;fold=all&amp;cutoff=0.99&amp;model=tuned&amp;clip=3-140774-A-10.wav#errors-title" data-href-en="?lang=en&amp;fold=all&amp;cutoff=0.99&amp;model=tuned&amp;clip=3-140774-A-10.wav#errors-title" data-en="Inspect the rain clip">查看这段雨声</a></p>
+    <div class="controls">
+      <label for="model"><span data-en="Find errors from">选择模型</span><select id="model">
+        <option value="tuned" data-en="Fine-tuned Tiny">微调 Tiny</option><option value="original" data-en="Original Tiny">原版 Tiny</option>
+      </select></label>
+      <label for="recording"><span data-en="Recording">录音</span><select id="recording" disabled></select></label>
+    </div>
+    <div id="clip" aria-live="polite" aria-atomic="true"></div>
+    <audio id="player" controls preload="none" aria-label="录音试听" data-aria-en="Play selected recording" hidden></audio>
+    <p id="media-message" role="status"></p>
+  </section>
+  <section class="method" aria-labelledby="method-title">
+    <h2 id="method-title" data-en="How the comparison was made">实验如何进行</h2>
+    <p data-en="Each ESC-10 clip appears in the test set once. Each test fold has 80 clips, eight per class. All five runs start from the same original Tiny checkpoint. For each test fold, train only the decision heads on three other folds, select the lowest validation loss on the preceding fold (fold 5 precedes fold 1), then evaluate the chosen checkpoint on that test fold. The fine-tuned totals combine five separately trained checkpoints.">每段 ESC-10 录音只在测试集中出现一次。每一测试折有 80 段录音，每类 8 段。五次训练从同一个原版 Tiny 权重开始。每次留出一折测试，用三折训练决策头，用测试折的前一折验证（第 1 折的前一折为第 5 折）。选取验证损失最低的权重评测。微调结果合并了五个分别训练的权重。</p>
+    <p data-en="Confidence is the softmax score for the selected class among ten options. These exploratory cutoffs describe this dataset. A deployment threshold needs separate validation on representative audio. Overlap with pretraining data is unknown.">置信度是十个候选类别中被选类别的 softmax 分数。这里的门槛用于探索这份数据。部署前仍需用实际场景中的独立录音验证。模型预训练数据是否包含这些录音尚不清楚。</p>
+    <p class="sources"><a id="dataset-link" href="https://huggingface.co/datasets/FunAudioLLM/Jev-Tiny-ESC10-CrossValidation/tree/f01da53c53ad9356be08de63a11f75a340a633f3" data-en="Full prediction data">完整预测数据</a>
+      <a href="https://github.com/QwenAudio/Qwen-Audio-Jev/blob/3ec533bc0a8d1cabe54b10673027d6bf610313f2/finetune/esc10.ipynb" data-en="Run the training notebook">运行训练笔记本</a>
+      <a href="https://github.com/karolpiczak/ESC-50/tree/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6" data-en="ESC-50 recordings">ESC-50 录音</a></p>
+    <p class="credits"><span data-en="Karol J. Piczak prepared the five-second ESC-10 excerpts from Freesound recordings. Each player links its source and credits the original uploader.">Karol J. Piczak 从 Freesound 录音整理出 ESC-10 的五秒片段。播放器旁列出原始上传者并链接到音源。</span>
+      <a href="https://creativecommons.org/licenses/by/3.0/" data-en="ESC-10 subset license">ESC-10 子集许可</a> · <a href="https://github.com/karolpiczak/ESC-50/blob/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/LICENSE" data-en="Clip licenses and credits">片段许可与署名</a></p>
+  </section>
+</main>
+</body></html>
