@@ -115,7 +115,8 @@ def main():
         try:
             for width in (390, 1280):
                 url = f"http://127.0.0.1:{server.server_port}/probe?width={width}"
-                with tempfile.TemporaryDirectory() as temp:
+                # Chrome helpers can finish writing their disposable profile after the browser exits.
+                with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temp:
                     args = [chrome, "--headless", "--disable-gpu", "--disable-dev-shm-usage",
                             "--disable-background-networking", "--no-first-run", "--window-size=1400,1000",
                             "--force-prefers-reduced-motion", "--user-data-dir=" + temp,
