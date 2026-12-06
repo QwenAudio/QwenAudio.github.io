@@ -18,7 +18,7 @@ Jev's [full-clip demos](https://qwenaudio.github.io/qwen-audio-jev/request-examp
 pair each recording with a question and a recorded decision. The
 [streaming demos](https://qwenaudio.github.io/qwen-audio-jev/request-examples.html#streaming) replay
 how Jev-Tiny's predictions change as more audio arrives.
-To make a decision on your own GPU, [classify an instrument with FunASR and Jev-Tiny](https://github.com/modelscope/FunASR/blob/main/examples/qwen_audio_jev/README.md)
+To make a decision locally on CPU or GPU, [classify an instrument with FunASR and Jev-Tiny](https://github.com/modelscope/FunASR/blob/main/examples/qwen_audio_jev/README.md)
 and write the answer to `decision.json`.
 
 **Try a request from the page before downloading weights.** In the
@@ -46,31 +46,35 @@ with `question_id: e00128702` confirm that the intent request and its local
 audio path were accepted. No weights, GPU, audio upload or inference are
 involved. A missing file exits nonzero: put the original WAV beside the JSON
 and keep its name before retrying. To obtain a new decision, use the
-[official inference setup](https://github.com/QwenAudio/Qwen-Audio-Jev/blob/c07c1023a56ac41dc366a75eb93463938246ce96/README.md#quick-start)
-in a suitable GPU environment with an authorized checkpoint. The recorded
-prediction on the page is not a guarantee of identical output.
+native inference setup below. A recorded prediction is not a guarantee of
+identical output.
 
 <a id="run-funasr"></a>
 
 **Run that same recording through FunASR.** Switch from the small CLI-check
-environment to the [FunASR Jev SDK environment](https://github.com/modelscope/FunASR/blob/694a931c2080a94f5f65b795f979899f64d8ded1/examples/qwen_audio_jev/README.md#prepare-the-environment-and-checkpoint)
-(Linux, Python 3.12, FFmpeg, CUDA PyTorch and one allocated BF16 GPU).
-Use the source adapter rather than assuming the public PyPI package includes
-it. Place [run_funasr.py](qwen-audio-jev/run_funasr.py) in the **same folder**
-as the downloaded `intent.json` and `intent-0.wav`. From that folder:
+environment to the [FunASR native runner setup](https://github.com/modelscope/FunASR/blob/cce00ca509806335cd312ce0e81c49c28a95277a/examples/qwen_audio_jev/README.md#prepare-the-environment-and-checkpoint)
+(x86-64 Linux, Python 3.12, FFmpeg and the linked FunASR and Jev source versions).
+**No GPU? Use Jev-Tiny**, the CPU setup and its complete local checkpoint.
+For full Jev, or Tiny on CUDA, follow the single BF16 GPU setup instead.
+Obtain permission before downloading dependencies or weights. Save the raw
+[run_funasr.py](qwen-audio-jev/run_funasr.py) beside `intent.json` and
+`intent-0.wav`. From that folder, in the prepared environment:
 
 ```bash
 export JEV_CHECKPOINT=/absolute/path/to/your/complete/local/jev-tiny
-export CUDA_VISIBLE_DEVICES=0  # replace 0 with your allocated GPU
+export JEV_DEVICE=cpu  # Tiny; use cuda:0 if you followed the GPU setup
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
-python run_funasr.py --input intent.json --checkpoint "$JEV_CHECKPOINT"
+python run_funasr.py --device "$JEV_DEVICE" --input intent.json --checkpoint "$JEV_CHECKPOINT"
 ```
 
 On exit 0, the last stdout line is JSON. Read
 `decision.answers.e00128702.choice`, not an ASR `text` field. Other stdout
-lines can be SDK diagnostics. Both Tiny and full Jev chose `address` in
-separate offline L20Z runs on this clip; this single example is not an
-accuracy measurement. For full Jev use its own checkpoint and sufficient
+lines can be SDK diagnostics. On this downloaded clip, Tiny chose `address`
+from 14 options on CPU with no visible GPU (Python 3.12.3, PyTorch 2.10.0,
+Transformers 5.3.0, original Tiny snapshot `63057b78`, offline). Earlier
+single-GPU runs of Tiny and full Jev also chose `address`. This is one
+example, not an accuracy measurement or a clean CPU-wheel install.
+Omitting `--device` still selects CUDA. For full Jev use its own checkpoint and sufficient
 GPU memory. Treat a nonzero exit as failure: check the input filenames,
 checkpoint and device before retrying. No recording is uploaded. Omit
 `--work-dir` unless you need to retain private worker inputs and logs.
