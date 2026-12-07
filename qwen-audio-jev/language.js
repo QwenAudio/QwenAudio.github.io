@@ -1,6 +1,12 @@
 (function(){
-  let language = 'zh';
-  try { if (localStorage.getItem('jev-language') === 'en') language = 'en'; } catch {}
+  const locales = navigator.languages?.length ? navigator.languages : [navigator.language || ''];
+  const preferred = locales.map(tag => tag.toLowerCase().split('-')[0])
+    .find(tag => tag === 'en' || tag === 'zh');
+  let language = preferred || 'zh';
+  try {
+    const saved = localStorage.getItem('jev-language');
+    if (saved === 'en' || saved === 'zh') language = saved;
+  } catch {}
   const requested = new URLSearchParams(location.search).get('lang');
   if (requested === 'en' || requested === 'zh') language = requested;
   const text = (zh, en) => language === 'en' ? en : zh;

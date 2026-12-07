@@ -49,6 +49,8 @@ PROBE = """<!doctype html><meta charset="utf-8">
       previousTop = top;
     }
     assert(frame.contentWindow.innerWidth === width, 'Incorrect viewport width');
+    const initialLanguage = width === 390 ? 'zh-CN' : 'en';
+    assert(doc().documentElement.lang === initialLanguage, 'Fresh visitor language should be ' + initialLanguage);
     const hero = doc().querySelector('.hero .actions');
     const links = [...hero.querySelectorAll('a')];
     const live = links.find(a => a.href === 'https://huggingface.co/spaces/FunAudioLLM/qwen-audio-jev');
@@ -129,11 +131,12 @@ def main():
         try:
             for width in (390, 1280):
                 url = f"http://127.0.0.1:{server.server_port}/probe?width={width}"
+                browser_locale = "zh-CN,zh,en" if width == 390 else "en-US,en"
                 # Chrome helpers can finish writing their disposable profile after the browser exits.
                 with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temp:
                     args = [chrome, "--headless", "--disable-gpu", "--disable-dev-shm-usage",
                             "--disable-background-networking", "--no-first-run", "--window-size=1400,1000",
-                            "--force-prefers-reduced-motion", "--user-data-dir=" + temp,
+                            "--force-prefers-reduced-motion", "--accept-lang=" + browser_locale, "--user-data-dir=" + temp,
                             "--remote-debugging-port=0", url]
                     if os.geteuid() == 0:
                         args.insert(1, "--no-sandbox")
