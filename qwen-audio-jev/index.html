@@ -54,8 +54,26 @@
 </section>
 <div id="demos" aria-hidden="true"></div>
 <section class="shell lab section" id="library"><div class="eyebrow"><i></i>LISTENING LAB</div><div class="sectionlead"><h2 data-en="Listen to the evidence.">听一听，再看判断。</h2><p data-en="Explore 36 recorded examples: 34 full-clip decisions from Jev, plus streaming VAD and rolling SNR from Jev-Tiny. Compare each model output with the reference label. Play or seek through streaming examples to inspect each decision.">试听 36 组样例：34 组非流式任务使用 Jev，流式 VAD 与滚动信噪比使用 Jev-Tiny。对照每组模型输出与参考标签，流式样例支持拖动回听。</p></div>
-<p class="dev-links"><a href="request-examples.html#full-clip-demos" data-en="Download sample requests and audio for FunASR">下载 FunASR 样例请求与音频</a></p>
+<p class="dev-links"><a href="request-examples.html#full-clip-demos" data-en="Download sample requests and audio for FunASR">下载 FunASR 样例请求与音频</a><a href="#voice-order" data-en="Compare two TTS voices">比较两段合成语音</a></p>
 <div id="filters" class="filters" role="group" aria-label="Task"></div><p id="guide"></p><div class="labgrid"><aside><label for="case-select" data-en="Choose a recording">选择录音</label><select id="case-select"></select><div id="case-list"></div></aside><article id="reader"></article></div>
+<section id="voice-order" class="voice-order" aria-labelledby="voice-order-title">
+  <div>
+    <h3 id="voice-order-title"><a href="?lang=zh#voice-order" data-href-en="?lang=en#voice-order" data-en="Comparing two TTS voices in both orders">TTS 双录音 A/B</a></h3>
+    <p data-en="Two Piper voices read eight English sentences, and two others read eight French sentences. For each of the 16 recording pairs, full Jev heard both orders and chose which voice sounded more natural.">英语和法语各用两种 Piper 合成声音朗读 8 个相同句子，共 16 对录音。完整版 Jev 按正序和反序听每一对，判断哪段更自然。</p>
+    <p class="dev-links"><a href="https://huggingface.co/spaces/FunAudioLLM/qwen-audio-jev?demo=voice-order" data-en="Compare with Tiny online">用 Tiny 在线比较</a><a href="https://github.com/QwenAudio/Qwen-Audio-Jev/blob/a19387bac5013ddedd19fc01ce5e768e489fe67a/docs/pairwise-voice-preference.md" data-en="Run your own pairs">用自己的录音复现</a></p>
+  </div>
+  <div>
+    <table>
+      <caption data-en="How often did full Jev prefer the second recording?">完整版 Jev 有多少次更偏好第二段录音？</caption>
+      <thead><tr><th scope="col" data-en="Order of answer options">答案选项顺序</th><th scope="col" data-en="Second recording wins">第二段胜出</th></tr></thead>
+      <tbody>
+        <tr><td data-en="First recording, then second">先列第一段，再列第二段</td><td>15/32</td></tr>
+        <tr><td data-en="Second recording, then first">先列第二段，再列第一段</td><td>32/32</td></tr>
+      </tbody>
+    </table>
+    <p class="voice-note"><span data-en="A win requires strictly higher probability. One first-row trial tied. The experiment measures model choices and includes no listener ratings.">胜出指概率严格更高。第一行有一次平票。实验记录模型选择，未采集听众评分。</span> <a href="https://github.com/QwenAudio/Qwen-Audio-Jev/tree/a19387bac5013ddedd19fc01ce5e768e489fe67a/benchmark/voice_preference/piper_order" data-en="View all 64 decisions">查看全部 64 次判断</a></p>
+  </div>
+</section>
 </section>    <section id="models" class="shell section">
       <div class="section-title"><h2><span data-en="Model family">模型家族</span></h2></div>
       <div class="model-grid">
