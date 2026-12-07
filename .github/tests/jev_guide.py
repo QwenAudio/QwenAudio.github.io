@@ -104,7 +104,7 @@ def main():
             base = '<base href="' + html.escape(site.as_uri() + "/", quote=True) + '">'
             file.write_text(page.replace("<head>", "<head>" + base, 1).replace("</body>", driver + "</body>", 1), encoding="utf-8")
             frame = Path(tmp) / "viewport.html"
-            frame.write_text(f'<body><iframe src="probe.html" width="{width}" height="900" style="border:0"></iframe></body>', encoding="utf-8")
+            frame.write_text(f'<body><iframe src="probe.html?lang=zh" width="{width}" height="900" style="border:0"></iframe></body>', encoding="utf-8")
             args = [chrome, "--headless", "--disable-gpu", "--disable-dev-shm-usage",
                     "--disable-background-networking", "--no-first-run",
                     "--user-data-dir=" + str(Path(tmp) / "profile"),
