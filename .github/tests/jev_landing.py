@@ -75,6 +75,20 @@ PROBE = """<!doctype html><meta charset="utf-8">
       frame.src = home + '?saved=' + hash.slice(1) + hash;
       await wait(() => doc() !== previousDocument && workbenchReady(hash), 'Saved link did not open the workbench ' + hash);
     }
+    localStorage.setItem('jev-language', 'zh');
+    frame.src = home + '?lang=en';
+    await wait(() => ready(home, '') && doc().documentElement.lang === 'en', 'Shared English URL ignored');
+    const votes = doc().querySelector('a[href="listener-votes/?lang=en"]');
+    assert(votes, 'Missing English listening study');
+    votes.click();
+    await wait(() => doc().readyState !== 'loading' && doc().location.pathname.endsWith('/listener-votes/') && doc().querySelector('#clip-a details'),
+               'Listener study did not open');
+    const panel = doc().querySelector('#clip-a details');
+    assert(!panel.open, 'Study should start with the votes hidden');
+    assert(doc().documentElement.lang === 'en', 'Study should honor the language in the link');
+    panel.querySelector('summary').click();
+    assert(panel.open && [...panel.querySelectorAll('meter')].map(m => m.value).join() === '0,0,2,2,2,2',
+           'First recording should reveal the four-way tie');
     await fetch('/result', {method:'POST', body:'passed'});
   } catch (error) { await fetch('/result', {method:'POST', body:error.message}); }
 })();
