@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title data-zh="银行来电，模型听出了什么？ · Qwen Audio" data-en="What did the banking caller need? · Qwen Audio">银行来电，模型听出了什么？ · Qwen Audio</title>
+  <meta name="description" content="The same tuned Jev-Tiny decision head gave different answers on 48 of 1,329 English banking calls when run with native BF16 and ONNX INT8. Hear three of those calls and compare each answer with the source label.">
+  <link rel="canonical" href="https://qwenaudio.github.io/qwen-audio-jev/banking-calls/"><meta property="og:type" content="article"><meta property="og:url" content="https://qwenaudio.github.io/qwen-audio-jev/banking-calls/">
+  <meta property="og:title" content="What did the banking caller need?"><meta property="og:description" content="Listen to three MInDS-14 calls and compare the same tuned Jev-Tiny head on native BF16 and ONNX INT8.">
+  <meta property="og:image" content="https://qwenaudio.github.io/qwen-audio-jev/banking-calls/banking-calls.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Waveform of the Australian app-error call. Native BF16 and ONNX INT8 disagreed on 48 of 1,329 calls."><meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/qwen-mark.png"><link rel="stylesheet" href="../studio.css"><link rel="stylesheet" href="calls.css">
+  <script defer src="../language.js"></script>
+</head>
+<body>
+<a class="skip" href="#recordings" data-en="Skip to recordings">跳至试听</a>
+<header><div class="shell top"><a class="brand" href="../" data-href-en="../?lang=en"><img src="../assets/qwen-mark.png" alt="">Qwen Audio</a>
+  <div class="tools"><a href="../#benchmarks" data-href-en="../?lang=en#benchmarks" data-en="Jev benchmarks">Jev 评测</a>
+  <div class="languages"><button data-lang="en" lang="en">EN</button><button data-lang="zh" lang="zh-CN">中文</button></div></div></div></header>
+<main class="bank-study">
+<section class="intro"><p class="kicker">Qwen-Audio-Jev · MInDS-14</p><h1 data-en="What did the banking caller need?">银行来电，模型听出了什么？</h1><p data-en="The same tuned Jev-Tiny decision head gave different answers on 48 of 1,329 English banking calls when run with native BF16 and ONNX INT8. Hear three of those calls and compare each answer with the source label.">同一个 Jev-Tiny 微调决策头，用原生 BF16 和 ONNX INT8 运行时，对 1,329 段英语银行来电中的 48 段给出了不同的意图。试听其中三段，再看哪个判断与语料标签相符。</p></section>
+<section id="recordings"><h2 data-en="Listen to the calls">试听三段来电</h2><div class="calls"><article class="call" id="app" data-row="24">
+  <p class="locale"><span data-en="Australia">澳大利亚</span> · 8.1 s</p>
+  <h3 data-en="An app that will not load">App 页面加载失败</h3>
+  <audio controls preload="metadata" src="audio/app.wav" aria-label="App 页面加载失败" data-aria-en="An app that will not load"></audio>
+  <details><summary><span data-en="Read the transcript">查看英文转写</span></summary><p lang="en">the App isn&#x27;t loading properly it is not loading my new account balance</p></details>
+  <dl><div><dt><span data-en="Source label">语料标签</span></dt><dd data-label="app_error"><span data-en="App error">应用故障</span> <code>app_error</code></dd></div>
+<div><dt><span data-en="Native BF16">原生 BF16</span></dt><dd data-label="app_error" class="match"><span data-en="App error">应用故障</span> <code>app_error</code></dd></div>
+<div><dt><span data-en="ONNX INT8">ONNX INT8</span></dt><dd data-label="balance"><span data-en="Balance">账户余额</span> <code>balance</code></dd></div>
+</dl>
+  <a href="https://huggingface.co/datasets/FunAudioLLM/Jev-Tiny-MInDS14-Intent-Evaluation/viewer/runtime_disagreements/test?row=24"><span data-en="See all 14 probabilities">在数据集查看 14 项概率</span></a>
+</article><article class="call" id="balance" data-row="9">
+  <p class="locale"><span data-en="United Kingdom">英国</span> · 5.6 s</p>
+  <h3 data-en="A call about the current balance">询问账户余额</h3>
+  <audio controls preload="metadata" src="audio/balance.wav" aria-label="询问账户余额" data-aria-en="A call about the current balance"></audio>
+  <details><summary><span data-en="Read the transcript">查看英文转写</span></summary><p lang="en">hi I&#x27;m calling I&#x27;d like to find out what my bank balance is now</p></details>
+  <dl><div><dt><span data-en="Source label">语料标签</span></dt><dd data-label="balance"><span data-en="Balance">账户余额</span> <code>balance</code></dd></div>
+<div><dt><span data-en="Native BF16">原生 BF16</span></dt><dd data-label="cash_deposit"><span data-en="Cash deposit">存入现金</span> <code>cash_deposit</code></dd></div>
+<div><dt><span data-en="ONNX INT8">ONNX INT8</span></dt><dd data-label="balance" class="match"><span data-en="Balance">账户余额</span> <code>balance</code></dd></div>
+</dl>
+  <a href="https://huggingface.co/datasets/FunAudioLLM/Jev-Tiny-MInDS14-Intent-Evaluation/viewer/runtime_disagreements/test?row=9"><span data-en="See all 14 probabilities">在数据集查看 14 项概率</span></a>
+</article><article class="call" id="withdraw" data-row="4">
+  <p class="locale"><span data-en="United Kingdom">英国</span> · 4.5 s</p>
+  <h3 data-en="A question about a cash withdrawal">询问可取现金金额</h3>
+  <audio controls preload="metadata" src="audio/withdraw.wav" aria-label="询问可取现金金额" data-aria-en="A question about a cash withdrawal"></audio>
+  <details><summary><span data-en="Read the transcript">查看英文转写</span></summary><p lang="en">how much money can I withdraw please</p></details>
+  <dl><div><dt><span data-en="Source label">语料标签</span></dt><dd data-label="atm_limit"><span data-en="ATM withdrawal limit">取款限额</span> <code>atm_limit</code></dd></div>
+<div><dt><span data-en="Native BF16">原生 BF16</span></dt><dd data-label="balance"><span data-en="Balance">账户余额</span> <code>balance</code></dd></div>
+<div><dt><span data-en="ONNX INT8">ONNX INT8</span></dt><dd data-label="direct_debit"><span data-en="Direct debit">直接扣款</span> <code>direct_debit</code></dd></div>
+</dl>
+  <a href="https://huggingface.co/datasets/FunAudioLLM/Jev-Tiny-MInDS14-Intent-Evaluation/viewer/runtime_disagreements/test?row=4"><span data-en="See all 14 probabilities">在数据集查看 14 项概率</span></a>
+</article></div></section>
+<section class="context"><h2 data-en="Which answer matched the label on the 48 disagreements?">48 段分歧中，哪种结果与标签一致？</h2>
+<dl class="counts"><div><dt><span data-en="ONNX INT8 only">仅 ONNX INT8</span></dt><dd>18</dd></div><div><dt><span data-en="Native BF16 only">仅原生 BF16</span></dt><dd>11</dd></div><div><dt><span data-en="Neither">两者都错</span></dt><dd>19</dd></div></dl>
+<p data-en="Both runs used the same 1,329 held-out calls, question, 14 candidates and decision head trained on 397 US English recordings. Native BF16 ran on an NVIDIA L20Z and ONNX INT8 on a four-thread Apple M4 CPU. The comparison spans inference software, hardware and precision.">同一批 1,329 段留出录音均使用同一问题、14 个候选及由 397 段美式英语训练的决策头。原生 BF16 运行于 NVIDIA L20Z，ONNX INT8 运行于四线程 Apple M4 CPU；结果同时反映了运行时、硬件和数值精度的区别。</p>
+<p class="links"><a href="https://huggingface.co/datasets/FunAudioLLM/Jev-Tiny-MInDS14-Intent-Evaluation/viewer/runtime_disagreements/test"><span data-en="Listen to all 48 disagreements">试听全部 48 段分歧</span></a> <a href="https://huggingface.co/FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny-MInDS14-en-US/blob/c7e15e7bb9b453a44edf87582eaa536a5b1c1d45/evaluation/onnx/README.md"><span data-en="Reproduce the comparison">复算两个运行结果</span></a></p></section>
+<footer><p><span data-en="Audio, transcripts and intent labels are from MInDS-14 by Daniela Gerz and colleagues (PolyAI). The source recordings were decoded to 8 kHz PCM WAV for browser playback and paired with both model predictions.">录音、转写及意图标签来自 Daniela Gerz 等人（PolyAI）的 MInDS-14。此处将原文件解码为 8 kHz PCM WAV，以便浏览器播放，另附两组模型预测。</span> <a href="https://huggingface.co/datasets/PolyAI/minds14/tree/40ce77cb32a384e4d50a568e1ec39ac804019d33">MInDS-14</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p></footer>
+</main></body></html>
