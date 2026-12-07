@@ -1,6 +1,8 @@
 (function(){
   let language = 'zh';
   try { if (localStorage.getItem('jev-language') === 'en') language = 'en'; } catch {}
+  const requested = new URLSearchParams(location.search).get('lang');
+  if (requested === 'en' || requested === 'zh') language = requested;
   const text = (zh, en) => language === 'en' ? en : zh;
   const escape = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
   function words(zh, en) {

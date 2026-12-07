@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>你听出了什么情绪？ · What emotion do you hear? · Qwen-Audio Jev</title>
+  <meta name="description" content="Listen before revealing how CREMA-D listeners voted and how Jev-Tiny estimated their votes. 先听三段表演录音，再看听众投票和模型预测。">
+  <meta property="og:title" content="What emotion do you hear? · 你听出了什么情绪？">
+  <meta property="og:description" content="Listen to three recordings, then reveal the six-way listener votes and two Jev-Tiny predictions.">
+  <link rel="canonical" href="https://qwenaudio.github.io/qwen-audio-jev/listener-votes/">
+  <link rel="icon" href="../assets/qwen-mark.png"><link rel="stylesheet" href="../fleurs/pairs.css"><link rel="stylesheet" href="votes.css">
+</head><body>
+<header><div class="bar"><a href="../" data-href-en="../?lang=en"><img src="../assets/logo.svg" alt="Qwen Audio"></a>
+  <nav aria-label="Navigation"><a href="https://github.com/QwenAudio/Qwen-Audio-Jev" data-en="GitHub repository">GitHub 仓库</a><div class="languages"><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="zh" lang="zh-CN">中文</button></div></nav></div></header>
+<main>
+  <h1><span data-en="What emotion do you hear?">你听出了什么情绪？</span></h1>
+  <p class="intro"><span data-en="Listen to the delivery. Would you call it angry, disgusted, fearful, happy, neutral or sad? Choose a word for yourself, then reveal the original listeners’ votes. Each clip is an acted English sentence.">先听录音，从生气、厌恶、害怕、喜悦、中性和悲伤中选一个词形容语气，再揭晓原研究的投票。每段都是英语表演台词。</span></p>
+  <div class="clips"><article id="clip-a" data-row="16">
+      <h2 id="title-A"><span data-en="Recording A">录音 A</span></h2>
+      <audio controls preload="none" aria-labelledby="title-A" src="https://media.githubusercontent.com/media/CheyneyComputerScience/CREMA-D/1658cd342dff90010aa843eaeebd53610a08b1dc/AudioWAV/1056_MTI_FEA_XX.wav"></audio>
+      <details><summary><span data-en="Reveal the listener votes">揭晓听众的选择</span></summary>
+        <p><span data-en="8 people heard only the voice. Each chose one of six labels.">8 人只听声音，每人从六类中选一项。</span></p>
+        <ul class="counts"><li><span data-en="anger">生气</span><meter min="0" max="8" value="0" aria-hidden="true"></meter><b>0</b></li><li><span data-en="disgust">厌恶</span><meter min="0" max="8" value="0" aria-hidden="true"></meter><b>0</b></li><li><span data-en="fear">害怕</span><meter min="0" max="8" value="2" aria-hidden="true"></meter><b>2</b></li><li><span data-en="happy">喜悦</span><meter min="0" max="8" value="2" aria-hidden="true"></meter><b>2</b></li><li><span data-en="neutral">中性</span><meter min="0" max="8" value="2" aria-hidden="true"></meter><b>2</b></li><li><span data-en="sadness">悲伤</span><meter min="0" max="8" value="2" aria-hidden="true"></meter><b>2</b></li></ul>
+        <p><span data-en="The actor was asked to portray fear.">演员收到的指令是表现“害怕”。</span></p>
+        <p><span data-en="Estimated share who would choose happy">模型估计会选“喜悦”的听众比例</span><br><strong><span data-en="Original Tiny">原版 Tiny</span> 33.03%</strong> · <strong><span data-en="Fine-tuned">微调版</span> 0.26%</strong></p>
+        <a href="https://huggingface.co/datasets/FunAudioLLM/Jev-Tiny-CREMA-D-Listener-Votes/viewer/listening/test?row=16" data-en="Inspect this recording">查看这条录音的数据</a>
+      </details>
+    </article><article id="clip-b" data-row="19">
+      <h2 id="title-B"><span data-en="Recording B">录音 B</span></h2>
+      <audio controls preload="none" aria-labelledby="title-B" src="https://media.githubusercontent.com/media/CheyneyComputerScience/CREMA-D/1658cd342dff90010aa843eaeebd53610a08b1dc/AudioWAV/1022_TAI_HAP_XX.wav"></audio>
+      <details><summary><span data-en="Reveal the listener votes">揭晓听众的选择</span></summary>
+        <p><span data-en="10 people heard only the voice. Each chose one of six labels.">10 人只听声音，每人从六类中选一项。</span></p>
+        <ul class="counts"><li><span data-en="anger">生气</span><meter min="0" max="10" value="1" aria-hidden="true"></meter><b>1</b></li><li><span data-en="disgust">厌恶</span><meter min="0" max="10" value="0" aria-hidden="true"></meter><b>0</b></li><li><span data-en="fear">害怕</span><meter min="0" max="10" value="0" aria-hidden="true"></meter><b>0</b></li><li><span data-en="happy">喜悦</span><meter min="0" max="10" value="9" aria-hidden="true"></meter><b>9</b></li><li><span data-en="neutral">中性</span><meter min="0" max="10" value="0" aria-hidden="true"></meter><b>0</b></li><li><span data-en="sadness">悲伤</span><meter min="0" max="10" value="0" aria-hidden="true"></meter><b>0</b></li></ul>
+        <p><span data-en="The actor was asked to portray happy.">演员收到的指令是表现“喜悦”。</span></p>
+        <p><span data-en="Estimated share who would choose happy">模型估计会选“喜悦”的听众比例</span><br><strong><span data-en="Original Tiny">原版 Tiny</span> 99.76%</strong> · <strong><span data-en="Fine-tuned">微调版</span> 32.51%</strong></p>
+        <a href="https://huggingface.co/datasets/FunAudioLLM/Jev-Tiny-CREMA-D-Listener-Votes/viewer/listening/test?row=19" data-en="Inspect this recording">查看这条录音的数据</a>
+      </details>
+    </article><article id="clip-c" data-row="0">
+      <h2 id="title-C"><span data-en="Recording C">录音 C</span></h2>
+      <audio controls preload="none" aria-labelledby="title-C" src="https://media.githubusercontent.com/media/CheyneyComputerScience/CREMA-D/1658cd342dff90010aa843eaeebd53610a08b1dc/AudioWAV/1031_TIE_SAD_XX.wav"></audio>
+      <details><summary><span data-en="Reveal the listener votes">揭晓听众的选择</span></summary>
+        <p><span data-en="10 people heard only the voice. Each chose one of six labels.">10 人只听声音，每人从六类中选一项。</span></p>
+        <ul class="counts"><li><span data-en="anger">生气</span><meter min="0" max="10" value="0" aria-hidden="true"></meter><b>0</b></li><li><span data-en="disgust">厌恶</span><meter min="0" max="10" value="0" aria-hidden="true"></meter><b>0</b></li><li><span data-en="fear">害怕</span><meter min="0" max="10" value="1" aria-hidden="true"></meter><b>1</b></li><li><span data-en="happy">喜悦</span><meter min="0" max="10" value="0" aria-hidden="true"></meter><b>0</b></li><li><span data-en="neutral">中性</span><meter min="0" max="10" value="7" aria-hidden="true"></meter><b>7</b></li><li><span data-en="sadness">悲伤</span><meter min="0" max="10" value="2" aria-hidden="true"></meter><b>2</b></li></ul>
+        <p><span data-en="The actor was asked to portray sadness.">演员收到的指令是表现“悲伤”。</span></p>
+        <p><span data-en="Estimated share who would choose happy">模型估计会选“喜悦”的听众比例</span><br><strong><span data-en="Original Tiny">原版 Tiny</span> 6.56%</strong> · <strong><span data-en="Fine-tuned">微调版</span> 0.01%</strong></p>
+        <a href="https://huggingface.co/datasets/FunAudioLLM/Jev-Tiny-CREMA-D-Listener-Votes/viewer/listening/test?row=0" data-en="Inspect this recording">查看这条录音的数据</a>
+      </details>
+    </article></div>
+  <section class="method"><h2><span data-en="What did the model learn?">模型学到了什么？</span></h2>
+    <p><span data-en="Both Tiny models answer the same question: what share of audio-only listeners would choose happy? Of 128 recordings from held-out actors, 98 received zero happy votes. The original model estimated 58.2% on average for these clips, and the FunASR-tuned head estimated 2.4%. Six recordings had a majority of happy votes. Their average observed share was 69.0%, while the tuned head estimated 26.3%.">两版 Tiny 回答同一问题：只听声音的听众中，有多少人会选择“喜悦”？在 128 条留出演员的录音里，98 条没有人选喜悦；原版的平均估计为 58.2%，用 FunASR 微调决策头后为 2.4%。另有 6 条录音超过半数听众选喜悦，平均票数占比为 69.0%，微调版的平均估计为 26.3%。</span></p>
+    <p><span data-en="These examples illustrate a four-way tie, nine happy votes out of ten, and zero happy votes. The players use the publisher’s WAVs. The study listeners heard the corresponding MP3 presentations. The predictions come from the same BF16 evaluation run.">这里选了四类平票、九成听众选喜悦，以及无人选喜悦的三个例子。网页播放发布者的原始 WAV，原研究听众听的是相应 MP3。模型输出取自同一轮 BF16 测试。</span></p>
+    <p class="links"><a href="https://huggingface.co/datasets/FunAudioLLM/Jev-Tiny-CREMA-D-Listener-Votes/viewer/listening/test" data-en="Play all 128 test recordings">试听全部 128 条测试录音</a> <a href="https://huggingface.co/spaces/FunAudioLLM/qwen-audio-jev?demo=listener-joy" data-en="Compare your own recording">上传录音对比两版模型</a> <a href="https://github.com/QwenAudio/Qwen-Audio-Jev/blob/main/finetune/crema_d.md" data-en="Reproduce the FunASR training">复现 FunASR 训练</a></p>
+    <p class="credit">CREMA-D · Houwei Cao, David G. Cooper, Michael K. Keutmann, Ruben C. Gur, Ani Nenkova &amp; Ragini Verma.
+    <a href="https://github.com/CheyneyComputerScience/CREMA-D/tree/1658cd342dff90010aa843eaeebd53610a08b1dc" data-en="Original audio and ratings">原始音频和投票</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a> · <a href="https://opendatacommons.org/licenses/dbcl/1-0/">DbCL 1.0</a> · <a href="https://huggingface.co/FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny-CREMA-D-Listener-Joy" data-en="Tuned weights">微调权重</a></p>
+  </section>
+</main>
+<script src="../language.js"></script><script src="page.js"></script>
+</body></html>
