@@ -52,10 +52,12 @@ identical output.
 <a id="run-funasr"></a>
 
 **Run that same recording through FunASR.** Switch from the small CLI-check
-environment to the [FunASR native runner setup](https://github.com/modelscope/FunASR/blob/cce00ca509806335cd312ce0e81c49c28a95277a/examples/qwen_audio_jev/README.md#prepare-the-environment-and-checkpoint)
+environment to the [FunASR native runner setup](https://github.com/modelscope/FunASR/blob/295ffdac2e4e91f3d4db9134b7de645ca7068a8b/examples/qwen_audio_jev/README.md#prepare-the-environment-and-checkpoint)
 (x86-64 Linux, Python 3.12, FFmpeg and the linked FunASR and Jev source versions).
 **No GPU? Use Jev-Tiny**, the CPU setup and its complete local checkpoint.
 For full Jev, or Tiny on CUDA, follow the single BF16 GPU setup instead.
+On a cluster, keep the GPU selection made by your scheduler. With one GPU
+visible, `cuda:0` names that allocated device, not necessarily host GPU 0.
 Obtain permission before downloading dependencies or weights. Save the
 [Python script](https://qwenaudio.github.io/qwen-audio-jev/run_funasr.py) as
 `run_funasr.py` in the folder with `intent.json` and `intent-0.wav`. If the browser
