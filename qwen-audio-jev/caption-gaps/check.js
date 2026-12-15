@@ -5,11 +5,12 @@
   const first = '1\n00:00:00,500 --> 00:00:04,800\n[First reading]\n';
   const both = first + '\n2\n00:00:06,000 --> 00:00:09,510\n[Second reading]\n';
   const vad = JSON.stringify(window.CaptionDemo, null, 2);
-  const demo = {count:152160, scores:files.probabilities(vad,152160)};
-  const audio = get('audio');
+  const demo = {units:16000, format:'srt', count:152160, scores:files.probabilities(vad,152160)};
+  let player = get('audio');
   const fields = ['wav','vad','srt'].map(get);
   const seconds = n => (n/16000).toFixed(3);
-  const interval = r => seconds(r.start_sample)+' – '+seconds(r.end_sample)+' s';
+  const interval = r => 'start_ms' in r ? (r.start_ms/1000).toFixed(3)+' – '+(r.end_ms/1000).toFixed(3)+' s' :
+    seconds(r.start_sample)+' – '+seconds(r.end_sample)+' s';
   const download = (id, type, value) => {
     get(id).href = 'data:'+type+';charset=utf-8,'+encodeURIComponent(value);
   };
@@ -24,25 +25,30 @@
     const width = canvas.width = canvas.clientWidth * 2, height = canvas.height = canvas.clientHeight * 2;
     const ctx = canvas.getContext('2d'), x = width/input.count;
     const bottom = height-56;
-    ctx.fillStyle = '#4d4ec4';
-    input.scores.forEach((p,i) => {
-      const start = i*2560;
-      const w = Math.min(2560,input.count-start)*x;
-      ctx.fillRect(start*x,bottom,Math.max(1,w-1.5),-Math.max(1,p*(bottom-6)));
-    });
-    ctx.fillStyle = '#ab4735';
-    ctx.fillRect(0,bottom-report.threshold*(bottom-6),width,2);
+    if (report.caption_check) {
+      ctx.fillStyle = '#4d4ec4';
+      input.scores.forEach((p,i) => {
+        const start = i*2560;
+        const w = Math.min(2560,input.count-start)*x;
+        ctx.fillRect(start*x,bottom,Math.max(1,w-1.5),-Math.max(1,p*(bottom-6)));
+      });
+      ctx.fillStyle = '#ab4735';
+      ctx.fillRect(0,bottom-report.threshold*(bottom-6),width,2);
+    }
+    const top = report.caption_check ? bottom : (height-56)/2;
     ctx.fillStyle = '#178475';
-    for (const [a,b] of input.cues) ctx.fillRect(a*x,bottom+8,Math.max(1,(b-a)*x),17);
+    for (const [a,b] of input.cues) ctx.fillRect(a*x,top+8,Math.max(1,(b-a)*x),17);
     ctx.fillStyle = '#efa91c';
-    for (const g of report.caption_check.gaps) {
-      ctx.fillRect(g.start_sample*x,bottom+31,Math.max(1,(g.end_sample-g.start_sample)*x),18);
+    for (const g of (report.caption_check || report).gaps) {
+      const a = report.caption_check ? g.start_sample : g.start_ms*input.units/1000;
+      const b = report.caption_check ? g.end_sample : g.end_ms*input.units/1000;
+      ctx.fillRect(a*x,top+31,Math.max(1,(b-a)*x),18);
     }
     position();
   }
 
   function position() {
-    get('cursor').style.left = Math.min(100, audio.currentTime*16000/input.count*100)+'%';
+    get('cursor').style.left = Math.min(100, player.currentTime*input.units/input.count*100)+'%';
   }
 
   function clearActive() {
@@ -52,15 +58,19 @@
 
   function tick() {
     position();
-    if (active && audio.currentTime >= active.end) audio.pause();
-    if (!audio.paused) marker = requestAnimationFrame(tick);
+    if (active && player.currentTime >= active.end) player.pause();
+    if (!player.paused) marker = requestAnimationFrame(tick);
   }
-  audio.onplay = () => { cancelAnimationFrame(marker); tick(); };
-  audio.onpause = () => {
-    if (audio.paused) { cancelAnimationFrame(marker); clearActive(); }
-  };
-  audio.onseeked = () => { if (audio.paused) position(); };
-  audio.ontimeupdate = () => { if (active && audio.currentTime >= active.end) audio.pause(); };
+  for (const el of [get('audio'),get('video')]) {
+    el.onplay = () => {
+      if (el === player) { cancelAnimationFrame(marker); tick(); }
+    };
+    el.onpause = () => {
+      if (el === player && el.paused) { cancelAnimationFrame(marker); clearActive(); }
+    };
+    el.onseeked = () => { if (el === player && el.paused) position(); };
+    el.ontimeupdate = () => { if (el === player && active && el.currentTime >= active.end) el.pause(); };
+  }
 
   function playButton(region) {
     const button = document.createElement('button');
@@ -68,20 +78,20 @@
     button.setAttribute('aria-pressed','false');
     button.onclick = async () => {
       if (active && active.button === button) {
-        audio.pause();
+        player.pause();
         clearActive();
         return;
       }
       clearActive();
-      active = {button, end:region.end_sample/16000};
+      active = {button, end:'end_ms' in region ? region.end_ms/1000 : region.end_sample/16000};
       button.setAttribute('aria-pressed','true');
       try {
-        audio.currentTime = region.start_sample/16000;
-        await audio.play();
+        player.currentTime = 'start_ms' in region ? region.start_ms/1000 : region.start_sample/16000;
+        await player.play();
       } catch {
         if (active && active.button === button) {
           clearActive();
-          get('summary').textContent = text('无法复听，请检查 WAV 文件。','Playback failed. Check the WAV file.');
+          get('summary').textContent = text('无法复听，请检查媒体文件。','Playback failed. Check the media file.');
         }
       }
     };
@@ -90,9 +100,13 @@
 
   function describe() {
     document.title = text('检查字幕漏句','Find missing captions')+' · Qwen-Audio-Jev';
-    get('source').textContent = localURL ? text('本机录音','Local recording') : text('练习录音','Practice recording');
+    get('source').textContent = localURL ? text('本机文件','Local media') : text('练习录音','Practice recording');
     get('toggle').textContent = complete ? text('移除第二条字幕','Remove second cue') : text('补上第二条字幕','Add second cue');
-    const check = report.caption_check;
+    const timing = !report.caption_check;
+    const check = report.caption_check || report;
+    get('hint').textContent = timing ?
+      text('按字幕时间列出完整空档，可能包含静音或音乐。这里只检查时间。','These gaps come from caption times alone. They may contain silence or music.') :
+      text('黄色标记可能漏掉轻声，也可能标出噪声。请切换到全部空档，听完字幕之间的停顿。','Quiet words can be missed and noise can trigger a marker. Switch to all gaps to hear the full pause.');
     const n = check.gaps.length;
     const detail = n === 1 ? ' ('+interval(check.gaps[0])+')' : '';
     const limit = check.min_gap_ms;
@@ -103,46 +117,92 @@
     const result = n ? text('待核对 '+n+' 处','Gaps to check · '+n)+detail :
       text('没有至少 '+limit+' 毫秒的缺口。','No gaps of '+limit+' ms or longer.');
     summary.textContent = cues+' · '+result;
-    get('timeline').setAttribute('aria-label',text('人声、字幕与缺口时间轴','Speech, captions and gaps on the original timeline'));
+    get('timeline').setAttribute('aria-label',timing ? text('字幕与空档时间轴','Captions and uncovered time') :
+      text('人声、字幕与缺口时间轴','Speech, captions and gaps on the original timeline'));
     get('error').textContent = failure ? errors[failure]() : '';
   }
 
   function update() {
-    audio.pause();
+    player.pause();
     clearActive();
     const threshold = get('threshold').valueAsNumber/100;
     get('level').value = threshold.toFixed(2);
-    report = files.check(input, threshold, Number(get('minimum').value), get('context').checked ? 160 : 0);
-    get('end').textContent = seconds(input.count)+' s';
-    get('replay').replaceChildren(...report.regions.map(playButton));
+    const timing = get('whole').checked;
+    const minimum = Number(get('minimum').value);
+    for (const id of ['threshold-control','context-control','speech-key']) get(id).hidden = timing;
+    get('plot').classList.toggle('timing',timing);
+    report = timing ? files.coverage(input, minimum) :
+      files.check(input, threshold, minimum, get('context').checked ? 160 : 0);
+    get('end').textContent = (input.count/input.units).toFixed(3)+' s';
+    get('replay').replaceChildren(...(timing ? report.gaps : report.regions).map(playButton));
+    get('json').download = timing ? 'coverage.json' : 'regions.json';
+    get('track').download = timing ? 'uncovered.vtt' : 'gaps.vtt';
     download('json','application/json',JSON.stringify(report,null,2)+'\n');
-    download('track','text/vtt',files.vtt(report.caption_check.gaps));
+    download('track','text/vtt',files.vtt((report.caption_check || report).gaps, timing));
     describe();
     paint();
   }
 
   const errors = {
-    choose: () => text('请先选齐三个文件。','Choose all three files first.'),
+    choose: () => text('请先选择媒体文件和字幕。','Choose local media and captions first.'),
+    media: () => text('浏览器无法确定媒体时长。请换用能在本机播放的文件。','Cannot read a finite duration. Choose a file this browser can play.'),
     size: () => text('文件过大，请按上方限制选择短录音和对应文件。','Check the file size limits above. Use a shorter matching set.'),
     wav: () => text('请使用完整的单声道 16 kHz PCM16 WAV。','Use an intact mono 16 kHz PCM16 WAV.'),
     duration: () => text('预测与 WAV 的采样点数不一致，请核对录音。','The sample counts differ. Use predictions from this WAV.'),
     vad: () => text('请使用同一录音的完整 Tiny 流式 vad.json，问题 ID 为 vad。','Use one complete Tiny streaming JSON with question ID vad for this WAV.'),
-    clock: () => text('字幕起止时间倒置或超出录音。','Check for reversed captions or times beyond the WAV.'),
-    srt: () => text('请使用普通 UTF-8 SRT，带序号和毫秒时间，条目间空一行。','Use plain UTF-8 SRT with numbers, millisecond times and a blank line between cues.'),
+    clock: () => text('字幕起止时间倒置或超出媒体时长。','Check for reversed captions or times beyond the media duration.'),
+    srt: () => text('请使用普通 UTF-8 SRT 或 WebVTT，条目间空一行。','Use plain UTF-8 SRT or WebVTT with a blank line between cues.'),
     read: () => text('文件读取失败，请选择可在本机读取的文件。','Cannot read these files. Check local access.')
   };
 
-  function changeSource(next, wav) {
-    audio.pause();
+  function changeSource(next, file) {
+    player.pause();
+    cancelAnimationFrame(marker);
     clearActive();
     const oldURL = localURL;
-    localURL = wav ? URL.createObjectURL(wav) : null;
+    localURL = file ? URL.createObjectURL(file) : null;
     input = next;
-    audio.src = localURL || '../speech-regions/demo.wav';
+    const target = get(input.video ? 'video' : 'audio');
+    if (player !== target) {
+      player.hidden = true;
+      player.removeAttribute('src');
+      player.load();
+      player = target;
+    }
+    player.hidden = false;
+    player.src = localURL || '../speech-regions/demo.wav';
     if (oldURL) URL.revokeObjectURL(oldURL);
     get('toggle').hidden = get('intro').hidden = Boolean(localURL);
     get('restore').hidden = !localURL;
+    get('whole').checked = get('whole').disabled = !input.scores;
     update();
+  }
+
+  let cancelProbe;
+  // Media stays in a local object URL. Avoid reading a whole video into JS memory.
+  function metadata(file) {
+    return new Promise((resolve,reject) => {
+      const probe = document.createElement('video');
+      const url = URL.createObjectURL(file);
+      const timeout = setTimeout(() => finish(), 12000);
+      function finish(result) {
+        clearTimeout(timeout);
+        cancelProbe = probe.onloadedmetadata = probe.onerror = null;
+        probe.removeAttribute('src');
+        probe.load();
+        URL.revokeObjectURL(url);
+        if (result) resolve(result);
+        else reject(new Error('media'));
+      }
+      cancelProbe = () => finish();
+      probe.onloadedmetadata = () => {
+        const count = Math.round(probe.duration*1000);
+        finish(Number.isSafeInteger(count) && count > 0 && {count, units:1000, video:probe.videoWidth>0});
+      };
+      probe.onerror = cancelProbe;
+      probe.preload = 'metadata';
+      probe.src = url;
+    });
   }
 
   function example() {
@@ -155,6 +215,8 @@
   }
   function invalidate() {
     generation++;
+    if (cancelProbe) cancelProbe();
+    get('remove-vad').hidden = !get('vad').files.length;
     get('apply').disabled = false;
     failure = null;
     get('error').textContent = '';
@@ -166,10 +228,12 @@
     resetSettings();
     invalidate();
     fields.forEach(field => { field.value = ''; });
+    get('remove-vad').hidden = true;
     changeSource(example());
     get('toggle').focus();
   }
   for (const field of fields) field.onchange = invalidate;
+  get('remove-vad').onclick = () => { get('vad').value = ''; invalidate(); };
   get('clear').onclick = get('restore').onclick = restore;
   get('apply').onclick = async () => {
     invalidate();
@@ -177,18 +241,30 @@
     const chosen = fields.map(f => f.files[0]);
     get('apply').disabled = true;
     try {
-      if (chosen.some(f => !f)) throw new Error('choose');
-      if (chosen.some((f,i) => f.size > [20,4,1][i]*1048576)) throw new Error('size');
-      const [wav, json, srt] = await Promise.all(chosen.map(f => f.arrayBuffer()));
-      if (token !== generation) return;
-      const decode = (value, name) => {
-        try { return new TextDecoder('utf-8',{fatal:true}).decode(value); }
+      const [media, predictions, subtitles] = chosen;
+      if (!media || !subtitles) throw new Error('choose');
+      if (subtitles.size > 1048576 || (predictions &&
+          (media.size > 20*1048576 || predictions.size > 4*1048576))) throw new Error('size');
+      const decode = async (file, name) => {
+        const bytes = await file.arrayBuffer();
+        try { return new TextDecoder('utf-8',{fatal:true}).decode(bytes); }
         catch { throw new Error(name); }
       };
-      const count = files.samples(wav);
-      const scores = files.probabilities(decode(json,'vad'),count);
-      const cues = files.captions(decode(srt,'srt'),count);
-      changeSource({count, scores, cues}, chosen[0]);
+      const raw = await decode(subtitles,'srt');
+      if (token !== generation) return;
+      const format = /\.vtt$/i.test(subtitles.name) ? 'vtt' : 'srt';
+      let next;
+      if (predictions) {
+        const count = files.samples(await media.arrayBuffer());
+        const scores = files.probabilities(await decode(predictions,'vad'),count);
+        next = {count, scores, units:16000};
+      } else {
+        if (!/\.(?:wav|mp3|webm|m4a|mp4)$/i.test(media.name)) throw new Error('media');
+        next = await metadata(media);
+      }
+      if (token !== generation) return;
+      const cues = files.captions(raw, next.count, format, next.units/1000);
+      changeSource({...next, cues, format}, media);
       get('local').open = false;
       get('restore').focus();
     } catch (e) {
@@ -201,7 +277,7 @@
   };
   get('toggle').onclick = () => { complete = !complete; input = example(); update(); };
   get('reset').onclick = () => { resetSettings(); update(); };
-  get('threshold').oninput = get('minimum').onchange = get('context').onchange = update;
+  get('threshold').oninput = get('minimum').onchange = get('context').onchange = get('whole').onchange = update;
   document.addEventListener('jev-language', describe);
   window.addEventListener('resize',paint);
   input = example();

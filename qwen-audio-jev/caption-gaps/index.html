@@ -5,7 +5,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; media-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Find missing captions · Qwen-Audio-Jev</title>
-  <meta name="description" content="Hear a line missing from subtitles. Check a local SRT file against Jev-Tiny speech activity and download a WebVTT review track.">
+  <meta name="description" content="Hear a line missing from subtitles. Check SRT or WebVTT timing on local media, optionally compare Jev-Tiny speech activity and download a WebVTT review track.">
   <link rel="stylesheet" href="style.css">
   <script defer src="../language.js"></script>
   <script defer src="demo.js"></script>
@@ -29,23 +29,25 @@
       <button id="toggle" hidden></button>
       <button id="restore" hidden data-zh="清除文件，返回练习">Clear files and return to demo</button>
     </div>
+    <label class="mode"><input id="whole" type="checkbox"><span data-zh="复听所有无字幕区间，含停顿">Review all gaps, including pauses</span></label>
     <div class="legend">
-      <span data-zh="人声概率">Speech probability</span>
+      <span id="speech-key" data-zh="人声概率">Speech probability</span>
       <span data-zh="已有字幕">Caption times</span>
       <span data-zh="待核对">Check by ear</span>
     </div>
     <div id="plot"><canvas id="timeline" role="img" aria-describedby="summary"></canvas><i id="cursor" aria-hidden="true"></i></div>
     <div id="axis"><span>0 s</span><span id="end">9.510 s</span></div>
     <audio controls id="audio" preload="metadata" src="../speech-regions/demo.wav"></audio>
+    <video id="video" controls playsinline preload="metadata" hidden></video>
     <p id="summary" role="status"></p>
     <div id="replay"></div>
     <details id="settings">
       <summary data-zh="调整检测和复听范围">Adjust detection and playback</summary>
-      <label><span data-zh="人声阈值">Speech threshold</span> <input id="threshold" type="range" min="0" max="100" step="5" value="50"><output id="level" for="threshold">0.50</output></label>
+      <label id="threshold-control"><span data-zh="人声阈值">Speech threshold</span> <input id="threshold" type="range" min="0" max="100" step="5" value="50"><output id="level" for="threshold">0.50</output></label>
       <label><span data-zh="最短连续时长">Minimum gap</span>
         <select id="minimum"><option>160</option><option>320</option><option selected>480</option><option>960</option></select> ms
       </label>
-      <label><input id="context" type="checkbox" checked> <span data-zh="复听时前后各留 160 毫秒">Keep 160 ms on each side for replay</span></label>
+      <label id="context-control"><input id="context" type="checkbox" checked> <span data-zh="复听时前后各留 160 毫秒">Keep 160 ms on each side for replay</span></label>
       <button id="reset" data-zh="恢复默认设置">Reset settings</button>
     </details>
     <p id="hint" data-zh="黄色标记只看时间。低声说话可能漏检，噪声也可能被选中。字幕文字仍需自己核对。">The yellow markers only check timing. Quiet words may be missed and noise can trigger a marker. Check the words separately.</p>
@@ -56,12 +58,16 @@
     <noscript>Play the WAV here. The ZIP includes the SRT files and review times. Enable JavaScript to compare them interactively.</noscript>
   </section>
   <details id="local" class="card">
-    <summary data-zh="在本机检查自己的 SRT">Check my own SRT on this device</summary>
-    <p data-zh="先用 Jev-Tiny 在本机生成 vad.json。选取同一时间轴的三个文件。浏览器只读取本地文件，不上传、不运行模型。时长相同也可能选错录音。">First generate vad.json locally with Jev-Tiny. Choose three files on the same timeline. Processing stays in this tab, with no uploads or model inference. Matching duration cannot confirm file identity.</p>
+    <summary data-zh="用自己的音频或视频检查字幕">Check captions on my audio or video</summary>
+    <p data-zh="选一份本机音视频和同一时间轴的字幕，即可复听无字幕的时间段。无需模型，无需上传。">Choose local media and captions on the same timeline to hear gaps. No model or upload required.</p>
+    <label><b data-zh="1. 音频或视频">1. Audio or video</b><input id="wav" type="file" accept=".wav,.mp3,.m4a,.mp4,.webm"></label>
+    <p data-zh="用浏览器能播放的 WAV、MP3、M4A、MP4 或 WebM。只检查时间时，播放器从本地读取媒体。">Use a WAV, MP3, M4A, MP4 or WebM your browser plays. Timing uses the duration reported by the player.</p>
+    <label><b data-zh="2. 普通 UTF-8 SRT 或 WebVTT，最多 1 MiB">2. Plain UTF-8 SRT or WebVTT, up to 1 MiB</b><input id="srt" type="file" accept=".srt,.vtt"></label>
+    <p data-zh="SRT 需要序号。WebVTT 以 WEBVTT 和空行开头。请去掉样式、时间偏移和定位参数。">Number the cues in SRT. Start a .vtt file with WEBVTT and a blank line. Omit styling, time offsets and cue settings.</p>
+    <label><b data-zh="3. 可选的 Jev-Tiny 人声预测">3. Optional Jev-Tiny speech predictions</b><input id="vad" type="file" accept=".json"></label>
+    <p data-zh="要对比人声范围，请使用同一份单声道 16 kHz PCM16 WAV（最多 20 MiB）及完整流式 vad.json（最多 4 MiB）。时长相同也可能选错录音。">To compare detected speech, use the same mono 16 kHz PCM16 WAV (up to 20 MiB) and its complete streaming vad.json (up to 4 MiB). Equal durations cannot confirm identity.</p>
     <a href="https://github.com/QwenAudio/Qwen-Audio-Jev/blob/4934a20156e4eaffbd180a4dc1e1173190bf036c/docs/speech-regions.md#find-speech-in-your-own-wav" data-href-zh="https://github.com/QwenAudio/Qwen-Audio-Jev/blob/4934a20156e4eaffbd180a4dc1e1173190bf036c/docs/speech-regions.md#中文指南" data-zh="生成 vad.json 的步骤 →">How to generate vad.json →</a>
-    <label><b data-zh="1. 单声道 16 kHz PCM16 WAV，最多 20 MiB">1. Mono 16 kHz PCM16 WAV, up to 20 MiB</b><input id="wav" type="file" accept=".wav"></label>
-    <label><b data-zh="2. 完整的 Tiny 流式 vad.json，最多 4 MiB">2. Complete Tiny streaming vad.json, up to 4 MiB</b><input id="vad" type="file" accept=".json"></label>
-    <label><b data-zh="3. 普通 UTF-8 SRT，最多 1 MiB">3. Plain UTF-8 SRT, up to 1 MiB</b><input id="srt" type="file" accept=".srt"></label>
+    <button id="remove-vad" type="button" hidden data-zh="移除预测文件">Remove predictions</button>
     <div class="row">
       <button id="apply" class="primary" data-zh="检查并复听">Check and listen</button>
       <button id="clear" data-zh="清除所选文件">Clear files</button>
@@ -71,8 +77,10 @@
   </details>
   <section class="card">
     <h2 data-zh="用同一段录音复现">Try the same files locally</h2>
-    <p data-zh="练习用原版 Tiny 在 CPU 上保存的 60 个概率。两份字幕只标第几遍朗读。离线包使用补字幕前的默认设置。">This exercise reuses 60 Tiny predictions saved on CPU. The two subtitle files just label the readings. The offline ZIP starts with the second label missing and uses the default settings.</p>
-    <a id="zip" download href="jev-caption-gaps.zip" data-zh="下载离线练习包（ZIP）">Download the offline exercise (ZIP)</a>
+    <p data-zh="练习用原版 Tiny 在 CPU 上保存的 60 个概率。两份字幕只标第几遍朗读。朗读练习包使用补字幕前的默认设置。">This exercise reuses 60 Tiny predictions saved on CPU. The two subtitle files just label the readings. The practice ZIP includes the first example with default settings.</p>
+    <p id="coverage-kit"><a id="kit" download href="jev-caption-checker.zip" data-zh="下载完整离线检查器和带噪练习（ZIP）">Download the full offline checker and noise exercise (ZIP)</a></p>
+    <p data-zh="解压后打开 index.html。先用 noise 目录里的 meeting.wav 和 omitted.srt，再加入同目录的 vad.json，对比 3–6 秒中有多少被检出。">Extract and open index.html. Try meeting.wav and omitted.srt from the noise folder. Add vad.json from that folder and compare how much of 3–6 seconds is flagged.</p>
+    <a id="zip" download href="jev-caption-gaps.zip" data-zh="只下载朗读练习（ZIP）">Download just the reading exercise (ZIP)</a>
     <div class="links">
       <a download="demo.wav" href="../speech-regions/demo.wav" data-zh="练习 WAV">Demo WAV</a>
       <a id="predictions" download="vad.json">vad.json</a>

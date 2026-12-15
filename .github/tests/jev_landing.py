@@ -140,6 +140,29 @@ PROBE = """<!doctype html><meta charset="utf-8">
       assert(doc().documentElement.scrollWidth <= width, 'Caption checker overflows');
       doc().querySelector('#toggle').click();
       assert(readGaps().caption_check.gaps.length === 1, 'Cannot remove second cue');
+      const timing = doc().querySelector('#whole');
+      assert(timing && timing.offsetWidth && !timing.checked, 'Missing full gap option');
+      timing.click();
+      const coverage = readGaps();
+      assert(coverage.mode === 'timing_only' && coverage.gaps.length === 2 &&
+        coverage.gaps[0].end_ms === 500 && coverage.gaps[1].start_ms === 4800 &&
+        coverage.gaps[1].end_ms === 9510, 'Wrong uncovered times');
+      assert(!('whisper_clip_timestamps' in coverage) && !('threshold' in coverage),
+             'Unscored gaps must be separate from speech decisions');
+      assert(doc().querySelector('#json').download === 'coverage.json', 'Wrong coverage download');
+      assert(doc().querySelector('#kit').getAttribute('href') === 'jev-caption-checker.zip', 'Missing local checker');
+      doc().querySelector('#toggle').click();
+      assert(readGaps().gaps[1].end_ms === 6000 && readGaps().gaps.length === 2,
+             'Do not hide an uncaptioned pause');
+      timing.click();
+      assert(!readGaps().caption_check.gaps.length, 'Speech view lost the second cue');
+      assert(doc().documentElement.scrollWidth <= width, 'Coverage view overflows');
+      const api = frame.contentWindow.CaptionFiles;
+      const vtt = 'WEBVTT\\n\\n00:00.000 --> 00:03.000\\nfirst\\n\\n00:06.000 --> 00:09.000\\nthird';
+      const cues = api.captions(vtt, 9000, 'vtt', 1);
+      const full = api.coverage({count:9000, cues, units:1000, format:'vtt'}, 480);
+      assert(full.gaps.length === 1 && full.gaps[0].start_ms === 3000 && full.gaps[0].end_ms === 6000,
+             'A complete WebVTT gap should survive without inference');
       const checker = doc();
       frame.src = home + '?lang=' + lang + '#library';
       await wait(() => doc() !== checker && ready(home, '#library') &&
@@ -286,6 +309,20 @@ def verify_quality_files(root):
             assert b"00:00:06.240 --> 00:00:09.510" in files.read("gaps.vtt")
             assert files.read("both.srt").startswith(files.read("partial.srt"))
             assert json.loads(files.read("regions.json"))["whisper_clip_timestamps"] == "6.08,9.51"
+        checker = gaps.with_name("jev-caption-checker.zip")
+        assert checker.is_file(), "Missing offline caption checker"
+        with zipfile.ZipFile(checker) as archive:
+            assert archive.testzip() is None
+            assert archive.read("demo.wav") == (regions / "demo.wav").read_bytes()
+            assert archive.read("files.js") == (checker.parent / "files.js").read_bytes()
+            assert archive.read("check.js") == (checker.parent / "check.js").read_bytes().replace(
+                b"../speech-regions/demo.wav", b"demo.wav"
+            )
+            assert b"coverage" in archive.read("index.html")
+            assert b"03,000 --> 00:00:06,000" not in archive.read("noise/omitted.srt")
+            assert b"03,000 --> 00:00:06,000" in archive.read("noise/meeting.srt")
+            assert len(json.loads(archive.read("noise/vad.json"))["steps"]) == 57
+            assert b"CC BY 4.0" in archive.read("README.md")
         archive = site / "jev-audio-chapters.zip"
         assert archive.is_file(), "Missing recording chapter download"
         assert hashlib.sha256(archive.read_bytes()).hexdigest() == (
@@ -338,7 +375,7 @@ def main():
                         finally:
                             proc.terminate()
                 assert report == "passed", f"{width}px: {report}"
-                print(f"{width}px: caption gaps, speech regions, bilingual live demo, listening lab, workbench, ranked chapters, quality replay and saved links passed")
+                print(f"{width}px: full caption timeline, caption gaps, speech regions, bilingual live demo, listening lab, workbench, ranked chapters, quality replay and saved links passed")
         finally:
             server.shutdown()
 
