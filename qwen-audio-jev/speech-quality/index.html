@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>哪段最需要复听？ · Which clip needs a second listen? · Qwen-Audio-Jev</title>
+  <meta name="description" content="试听同一句话的三个版本，对照 Jev-Tiny 音质评分。Listen to three versions of one reading. Compare your choice with Jev-Tiny and download the WAV with six matching transcripts.">
+  <meta property="og:title" content="Which clip needs a second listen? · 哪段最需要复听？">
+  <meta property="og:description" content="Nine seconds of audio. Hear the difference and compare your pick with Jev-Tiny.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://qwenaudio.github.io/qwen-audio-jev/speech-quality/">
+  <meta property="og:image" content="https://qwenaudio.github.io/qwen-audio-jev/speech-quality/listen.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Three waveforms for the same reading with different noise levels.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://qwenaudio.github.io/qwen-audio-jev/speech-quality/">
+  <link rel="icon" href="../assets/qwen-mark.png">
+  <link rel="stylesheet" href="listen.css">
+  <script defer src="../language.js"></script>
+  <script defer src="samples.js"></script>
+  <script defer src="listen.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../?lang=zh#library" data-href-en="../?lang=en#library">
+    <img alt="" width="27" height="27" src="../assets/qwen-mark.png"> Qwen-Audio-Jev
+  </a>
+  <div class="languages">
+    <button type="button" data-lang="zh" lang="zh-CN">中文</button>
+    <button type="button" data-lang="en" lang="en">EN</button>
+  </div>
+</header>
+<main>
+  <div class="intro">
+    <p class="kicker">LISTENING LAB <span>/</span> JEV-TINY</p>
+    <h1 data-en="Which clip needs a second listen?">哪段最需要复听？</h1>
+    <p data-en="Hear three versions of the same reading. Start at low volume. Pick the least clear clip to reveal how Jev-Tiny rated all three.">同一句朗读，三种听感。请先调低音量。选出你听得最费力的一段，再看 Jev-Tiny 给三段录音打了多少分。</p>
+  </div>
+  <section class="deck" aria-label="三段录音" data-aria-en="Three recordings">
+    <div id="clips"></div>
+    <noscript>请开启 JavaScript，或直接试听。 Enable JavaScript or play the WAV files.
+      <a href="a.wav">A</a> / <a href="b.wav">B</a> / <a href="c.wav">C</a>
+    </noscript>
+    <p id="error" role="alert" hidden data-en="Audio could not play. Try the WAV in the download below.">无法播放音频，请试试下方压缩包里的 WAV 文件。</p>
+    <div id="result" hidden>
+      <div class="answer">
+        <div><h2 id="outcome" tabindex="-1"></h2>
+          <p data-en="Tiny suggests B → C → A, lowest quality first. A is the original. B has more added noise than C.">按音质从低到高，Tiny 建议依次复听 B → C → A。A 是原音，B 比 C 加入了更多噪声。</p>
+        </div>
+        <button id="reset" data-en="Try again">重新选择</button>
+      </div>
+    </div>
+  </section>
+  <p class="note" data-en="These saved CPU scores range from 1 (very poor) to 5 (excellent). Tiny heard only the audio. Even a clear recording can have an incorrect transcript. Your pick stays on this page.">这里展示的是 CPU 预先算出的音质分，1 分最差，5 分最好。Tiny 只听音频，清晰的录音也可能被转写错。你的选择只留在本页。</p>
+  <section class="practice">
+    <div class="practice-head">
+      <div>
+        <h2 data-en="Find clip B in six formats">在六种文件中找到 B 段</h2>
+        <p data-en="The same three seconds start at sample 48,000 in the 16 kHz WAV. Compare how each file marks the interval.">B 段从第 3 秒到第 6 秒，在 16 kHz 的 WAV 中从采样点 48000 开始。切换格式，看看它们怎样表示同一段时间。</p>
+      </div>
+      <label>
+        <span data-en="Format">格式</span>
+        <select id="format" disabled>
+          <option>Transformers</option><option>whisper.cpp</option>
+          <option>Whisper</option><option>FunASR</option><option>SRT</option><option>WebVTT</option>
+        </select>
+      </label>
+    </div>
+    <div class="snippet" aria-live="polite">
+      <span id="field">transformers.json · chunks[1]</span>
+      <code id="snippet">"timestamp": [3, 6]</code>
+    </div>
+    <p data-en="The ZIP includes the audio, six transcripts, ratings and credits. Text describes edits. No speech recognizer ran.">压缩包内含音频、六种时间标注文件、评分和来源。文字说明录音的处理方式，未运行语音识别。</p>
+    <div class="links">
+      <a class="primary" download="speech-quality.zip" href="speech-quality.zip" data-en="Download files ↓  ZIP · 247 KiB">下载示例 ↓  ZIP · 247 KiB</a>
+      <a href="https://github.com/QwenAudio/Qwen-Audio-Jev/blob/52da3bd4c78a732b5d9aae123f56311e407e8fe3/docs/transcript-review.md#中文指南" data-href-en="https://github.com/QwenAudio/Qwen-Audio-Jev/blob/52da3bd4c78a732b5d9aae123f56311e407e8fe3/docs/transcript-review.md" data-en="Score your own recording →">给自己的录音打分 →</a>
+    </div>
+  </section>
+</main>
+<footer>
+  <a href="https://github.com/QwenAudio/Qwen-Audio-Jev" data-en="Qwen-Audio-Jev on GitHub ↗">在 GitHub 查看 Qwen-Audio-Jev ↗</a>
+  <p><a href="https://www.openslr.org/12/">LibriSpeech</a> 6930-76324-0000 · Vassil Panayotov, Guoguo Chen, Daniel Povey &amp; Sanjeev Khudanpur · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+  <span data-en="The first three seconds appear once as recorded and twice with added noise.">取开头三秒，保留一份原音，另两份分别加入不同程度的噪声。</span></p>
+</footer>
+</body>
+</html>

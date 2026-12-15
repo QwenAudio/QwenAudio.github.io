@@ -91,6 +91,31 @@ PROBE = """<!doctype html><meta charset="utf-8">
     panel.querySelector('summary').click();
     assert(panel.open && [...panel.querySelectorAll('meter')].map(m => m.value).join() === '0,0,2,2,2,2',
            'First recording should reveal the four-way tie');
+    for (const lang of ['zh', 'en']) {
+      const previous = doc();
+      frame.src = home + '?lang=' + lang + '#library';
+      const path = '/qwen-audio-jev/speech-quality/';
+      await wait(() => doc() !== previous && ready(home, '#library') &&
+        doc().querySelector('#library a[href="speech-quality/?lang=' + lang + '"]'),
+        'Missing localized quality comparison');
+      doc().querySelector('#library a[href="speech-quality/?lang=' + lang + '"]').click();
+      await wait(() => ready(path, '') && doc().querySelectorAll('.clip .pick').length === 3,
+                 'Missing quality players');
+      assert(doc().documentElement.lang === (lang === 'en' ? 'en' : 'zh-CN'), 'Wrong language');
+      assert(doc().querySelector('#result').hidden, 'Premature score reveal');
+      doc().querySelectorAll('.pick')[0].click();
+      const scores = () => [...doc().querySelectorAll('.score')].map(el => el.innerText.trim());
+      assert(!doc().querySelector('#result').hidden && scores().join() === '4.50,2.12,3.77',
+             'Unexpected quality scores');
+      assert(doc().querySelector('#result').innerText.includes('B'), 'Missing first replay');
+      doc().querySelector('[data-lang=' + (lang === 'en' ? 'zh' : 'en') + ']').click();
+      assert(doc().querySelector('#result').innerText.includes('A') &&
+             doc().querySelector('.clip').classList.contains('chosen'), 'Lost selection');
+      assert(doc().documentElement.scrollWidth <= width, 'Quality page overflows');
+      doc().querySelector('#reset').click();
+      assert(doc().querySelector('#result').hidden && !doc().querySelector('.chosen'),
+             'Stale selection after reset');
+    }
     await fetch('/result', {method:'POST', body:'passed'});
   } catch (error) { await fetch('/result', {method:'POST', body:error.message}); }
 })();
@@ -119,7 +144,37 @@ class ProbeHandler(SimpleHTTPRequestHandler):
         pass
 
 
+def verify_quality_files(root):
+    """Compare the players and saved scores with the actual downloadable recording."""
+    import io
+    import json
+    import wave
+    import zipfile
+
+    site = root / "qwen-audio-jev" / "speech-quality"
+    with zipfile.ZipFile(site / "speech-quality.zip") as bundle:
+        assert bundle.testzip() is None
+        assert sorted(bundle.namelist()) == sorted([
+            "clips/demo.wav", "clips/SOURCE.txt", "clips/demo.srt", "clips/demo.vtt",
+            "clips/funasr.json", "clips/transformers.json", "clips/whisper.json",
+            "clips/whisper_cpp.json", "clips-review/quality.vtt", "clips-review/review.json",
+        ])
+        assert b"CC BY 4.0" in bundle.read("clips/SOURCE.txt")
+        rows = json.loads(bundle.read("clips-review/review.json"))["segments"]
+        assert [row["rank"] for row in rows] == [3, 1, 2]
+        assert [round(row["quality"], 2) for row in rows] == [4.50, 2.12, 3.77]
+        with wave.open(io.BytesIO(bundle.read("clips/demo.wav"))) as audio:
+            assert audio.getparams()[:4] == (1, 2, 16000, 144000)
+            for name, row in zip("abc", rows):
+                assert row["start_frame"] == audio.tell()
+                with wave.open(str(site / f"{name}.wav")) as clip:
+                    assert clip.getparams()[:4] == (1, 2, 16000, 48000)
+                    assert clip.readframes(48000) == audio.readframes(48000)
+                assert row["end_frame"] == audio.tell()
+
+
 def main():
+    verify_quality_files(Path(__file__).resolve().parents[2])
     chrome = os.environ.get("CHROME_BIN") or shutil.which("google-chrome") or shutil.which("chromium")
     if not chrome:
         raise SystemExit("Chrome is required (set CHROME_BIN)")
@@ -148,7 +203,7 @@ def main():
                         finally:
                             proc.terminate()
                 assert report == "passed", f"{width}px: {report}"
-                print(f"{width}px: bilingual live demo, listening lab, workbench and saved links passed")
+                print(f"{width}px: bilingual live demo, listening lab, workbench, quality replay and saved links passed")
         finally:
             server.shutdown()
 
