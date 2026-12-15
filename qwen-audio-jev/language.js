@@ -1,8 +1,5 @@
 (function(){
-  const locales = navigator.languages?.length ? navigator.languages : [navigator.language || ''];
-  const preferred = locales.map(tag => tag.toLowerCase().split('-')[0])
-    .find(tag => tag === 'en' || tag === 'zh');
-  let language = preferred || 'zh';
+  let language = 'en';
   try {
     const saved = localStorage.getItem('jev-language');
     if (saved === 'en' || saved === 'zh') language = saved;
@@ -17,18 +14,29 @@
   function aria(zh, en) {
     return `data-aria-zh="${escape(zh)}" data-aria-en="${escape(en)}" aria-label="${escape(text(zh, en))}"`;
   }
+  // Carry the active language across demo pages without changing the saved preference.
+  document.querySelectorAll('a[href]').forEach(link => {
+    const href = link.getAttribute('href');
+    if (!/^(?:[\w.-]+\/|request-examples\.html)(?:#.*)?$/.test(href)) return;
+    link.dataset.hrefEn ??= href.replace(/(?=#|$)/, '?lang=en');
+    link.dataset.hrefZh ??= href.replace(/(?=#|$)/, '?lang=zh');
+  });
   function apply() {
     document.documentElement.lang = text('zh-CN', 'en');
     document.title = 'Qwen-Audio-Jev';
-    document.querySelectorAll('[data-en]').forEach(el => {
+    // Static pages supply the translation alongside their original text.
+    document.querySelectorAll('[data-en], [data-zh]').forEach(el => {
+      el.dataset.en ??= el.textContent;
       el.dataset.zh ??= el.textContent;
       el.textContent = text(el.dataset.zh, el.dataset.en);
     });
-    document.querySelectorAll('a[data-href-en]').forEach(link => {
+    document.querySelectorAll('a[data-href-en], a[data-href-zh]').forEach(link => {
+      link.dataset.hrefEn ??= link.getAttribute('href');
       link.dataset.hrefZh ??= link.getAttribute('href');
       link.setAttribute('href', text(link.dataset.hrefZh, link.dataset.hrefEn));
     });
-    document.querySelectorAll('[data-aria-en]').forEach(el => {
+    document.querySelectorAll('[data-aria-en], [data-aria-zh]').forEach(el => {
+      el.dataset.ariaEn ??= el.getAttribute('aria-label');
       el.dataset.ariaZh ??= el.getAttribute('aria-label');
       el.setAttribute('aria-label', text(el.dataset.ariaZh, el.dataset.ariaEn));
     });
