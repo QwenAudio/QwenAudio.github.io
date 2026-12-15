@@ -1,10 +1,15 @@
 (() => {
+  const english = document.documentElement.lang === 'en';
+  const switcher = document.getElementById('language');
+  // Each article URL has a fixed language. Carry it back to the homepage.
+  try { localStorage.setItem('qwen-audio-language', english ? 'en' : 'zh'); } catch {}
   const filters = [...document.querySelectorAll('[data-filter]')];
   if (filters.length) {
     const rows = [...document.querySelectorAll('.post-row')];
     function select() {
       const current = filters.find(button => '#' + button.dataset.filter === location.hash) || filters[0];
       const key = current.dataset.filter;
+      switcher.hash = location.hash;
       for (const button of filters) button.setAttribute('aria-pressed', String(button === current));
       for (const row of rows) row.hidden = key !== 'all' && key !== row.dataset.group;
       document.querySelector('#total').textContent = rows.filter(row => !row.hidden).length;
@@ -38,7 +43,8 @@
     const sync = () => {
       const playing = !audio.paused && !audio.ended;
       box.classList.toggle('is-playing', playing);
-      button.setAttribute('aria-label', (playing ? '暂停' : '播放') + audio.getAttribute('aria-label'));
+      const action = english ? (playing ? 'Pause ' : 'Play ') : (playing ? '暂停' : '播放');
+      button.setAttribute('aria-label', action + audio.getAttribute('aria-label'));
       if (Number.isFinite(audio.duration)) slider.max = audio.duration;
       slider.value = audio.currentTime;
       time.textContent = clock(audio.currentTime);

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACM Multimedia 2026 Outstanding Paper Award — shorter reasoning helps speech models respond faster · Qwen Audio</title>
+<meta name="description" content="ECoM Reasoning, a collaboration between Alibaba’s Qwen Audio team, Shanghai Jiao Tong University and the Shanghai Innovation Institute, received the Outstanding Paper…">
+<link rel="canonical" href="https://qwenaudio.github.io/en/blog/acm-mm-2026/">
+<link rel="alternate" hreflang="zh-CN" href="https://qwenaudio.github.io/blog/acm-mm-2026/">
+<link rel="alternate" hreflang="en" href="https://qwenaudio.github.io/en/blog/acm-mm-2026/">
+<link rel="icon" href="/qwen-audio-3.0-asr/assets/qwen-logo.png">
+<link rel="stylesheet" href="/hub/styles.css"><link rel="stylesheet" href="/blog/blog.css">
+<script defer src="/blog/blog.js?v=2"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="shell masthead">
+<a class="brand" href="/" aria-label="Qwen Audio home"><img src="/qwen-audio-3.0-asr/assets/qwen-logo.png" width="32" height="32" alt="">Qwen Audio</a>
+<nav aria-label="Main navigation"><a href="/#featured">Qwen-Audio series</a><a href="/#projects">All projects</a><a href="/en/blog/" aria-current="page">Blog</a><a href="https://github.com/QwenAudio">GitHub</a></nav>
+<a id="language" href="/blog/acm-mm-2026/" hreflang="zh-CN" lang="zh-CN" aria-label="Switch to Chinese">中文</a>
+</header>
+<main id="main">
+<article class="reading" data-aid="4887">
+<a class="back" href="/en/blog/"><span aria-hidden="true">←</span> <span>All articles</span></a>
+<header lang="en"><h1>ACM Multimedia 2026 Outstanding Paper Award — shorter reasoning helps speech models respond faster</h1>
+<div class="byline"><time datetime="2026-11-19">2026-11-19</time><span>Qwen Audio</span><a target="_blank" rel="noopener noreferrer" href="https://mp.weixin.qq.com/s?__biz=MzA3MTQ0NTUyMw==&amp;mid=2247489834&amp;idx=1&amp;sn=e693bb159a8e6616279bfd5a4528d4a7&amp;chksm=9f2c2456a85bad404f00150e230fba2243cf8957b00e560a5a9778fbaee13237099e44913144#rd">Original on WeChat (Chinese) ↗</a></div></header>
+<div class="article-body" lang="en"><div class="art-figure"><img loading="lazy" width="1080" height="764" src="/blog/media/950c26e92cee5ff12885ef55588c5c5a1db8646a479191ebb1b95b0d53edfd5d.png" alt=""></div><p>ECoM Reasoning, a collaboration between Alibaba’s Qwen Audio team, Shanghai Jiao Tong University and the Shanghai Innovation Institute, received the Outstanding Paper Award in Multimedia Reasoning at the ACM Multimedia 2026 main conference.</p><div class="art-figure"><img loading="lazy" width="1080" height="576" src="/blog/media/a87ce9021546f20718d09fd8714fd56e1e46b570e906e7856d4efa7c80875879.png" alt="Figure 1. Excerpt from the list of award recipients on the ACM Multimedia 2026 website."></div><p class="caption">Figure 1. Excerpt from the list of award recipients on the ACM Multimedia 2026 website.</p><h2><strong>Let the speech model sketch out its reasoning first</strong></h2><p>When you ask a math question aloud, the model has to work out how the numbers relate to each other and then solve the problem. Writing out every reasoning step before speaking can improve accuracy, but it also makes you wait longer. Our method, ECoM Reasoning (Efficient Chain-of-Modality Reasoning), skips the verbatim transcript of the question. The model produces a short outline directly from speech, keeping only the key numbers, operations and intermediate results. It then writes the answer and generates speech.</p><p>We train the model in stages using Progressive Compression. It first learns to understand spoken questions and answer them, then learns to reason in full text. Finally, we continue training on compressed reasoning traces. To build the training data, we rank tokens by importance and retain about 40% of the original reasoning tokens in our main experiment. At inference time, the model can generate a shorter reasoning trace directly.</p><h2><strong>About 69% less text and higher accuracy on spoken math questions</strong></h2><p>Across four English spoken math benchmarks, ECoM Reasoning averaged 60.66% accuracy. That puts it 2.92 percentage points ahead of CoM with full reasoning traces and 21.08 points ahead of standard CoM without explicit reasoning. Compared with full reasoning, the average number of generated text tokens fell from 96.56 to 30.21. In streaming tests on a single NVIDIA A800, the average time to the first speech token fell from 4.90 to 1.60 seconds. This could shorten the wait in applications such as spoken math tutoring that require several reasoning steps.</p><p>For technical details, see our earlier paper review<a target="_blank" rel="noopener noreferrer" href="https://mp.weixin.qq.com/s?__biz=MzA3MTQ0NTUyMw==&amp;mid=2247489117&amp;idx=1&amp;sn=116e462543cbc4fe2c871ebdf0a534ad&amp;scene=21#wechat_redirect"> ECoM-Reasoning teaches end-to-end speech models to reason with fewer tokens</a>.</p><p class="caption"><a href="https://mp.weixin.qq.com/s?__biz=MzA3MTQ0NTUyMw==&amp;mid=2247489834&amp;idx=1&amp;sn=e693bb159a8e6616279bfd5a4528d4a7&amp;chksm=9f2c2456a85bad404f00150e230fba2243cf8957b00e560a5a9778fbaee13237099e44913144#rd">Visit the original article for the full paper.</a></p></div>
+<nav class="adjacent" aria-label="Article navigation"><a href="/en/blog/asr-hotwords/"><small>Newer</small><span lang="en">Getting names and places right with hotwords in large ASR models</span></a><a href="/en/blog/asr-voice-input/"><small>Older</small><span lang="en">Qwen-Audio-3.1-ASR, part 2 — keeping up with speech and turning it into accurate, natural text</span></a></nav>
+</article>
+</main>
+<footer class="shell"><a class="brand" href="/">Qwen Audio</a><p>Alibaba · Speech &amp; audio research</p><a href="https://github.com/QwenAudio/QwenAudio.github.io">Website source ↗</a></footer>
+</body></html>

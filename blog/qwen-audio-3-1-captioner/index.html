@@ -5,22 +5,24 @@
 <title>模型上新｜把音频变成结构化档案：Qwen-Audio-3.1-Captioner 音频全信息打标模型上线 · Qwen Audio</title>
 <meta name="description" content="模型上新｜把音频变成结构化档案：Qwen-Audio-3.1-Captioner 音频全信息打标模型上线 · 阿里语音AI · 2026-12-02">
 <link rel="canonical" href="https://qwenaudio.github.io/blog/qwen-audio-3-1-captioner/">
+<link rel="alternate" hreflang="zh-CN" href="https://qwenaudio.github.io/blog/qwen-audio-3-1-captioner/">
+<link rel="alternate" hreflang="en" href="https://qwenaudio.github.io/en/blog/qwen-audio-3-1-captioner/">
 <link rel="icon" href="/qwen-audio-3.0-asr/assets/qwen-logo.png">
 <link rel="stylesheet" href="/hub/styles.css"><link rel="stylesheet" href="/blog/blog.css">
-<script defer src="/hub/main.js"></script><script defer src="/blog/blog.js"></script>
+<script defer src="/blog/blog.js?v=2"></script>
 </head>
 <body>
-<a class="skip" href="/#main">Skip to content</a>
+<a class="skip" href="#main">跳至正文</a>
 <header class="shell masthead">
 <a class="brand" href="/" aria-label="Qwen Audio home"><img src="/qwen-audio-3.0-asr/assets/qwen-logo.png" width="32" height="32" alt="">Qwen Audio</a>
-<nav aria-label="Main navigation"><a href="/#featured" data-zh="Qwen-Audio 系列">Qwen-Audio series</a><a href="/#projects" data-zh="所有项目">All projects</a><a href="/blog/" aria-current="page" data-zh="文章">Blog</a><a href="https://github.com/QwenAudio">GitHub</a></nav>
-<button id="language" type="button" aria-label="Switch to Chinese">中文</button>
+<nav aria-label="主导航"><a href="/#featured">Qwen-Audio 系列</a><a href="/#projects">所有项目</a><a href="/blog/" aria-current="page">文章</a><a href="https://github.com/QwenAudio">GitHub</a></nav>
+<a id="language" href="/en/blog/qwen-audio-3-1-captioner/" hreflang="en" lang="en" aria-label="切换为英文">EN</a>
 </header>
 <main id="main">
 <article class="reading" data-aid="4891">
-<a class="back" href="/blog/"><span aria-hidden="true">←</span> <span data-zh="全部文章">All articles</span></a>
+<a class="back" href="/blog/"><span aria-hidden="true">←</span> <span>全部文章</span></a>
 <header lang="zh-CN"><h1>模型上新｜把音频变成结构化档案：Qwen-Audio-3.1-Captioner 音频全信息打标模型上线</h1>
-<div class="byline"><time datetime="2026-12-02">2026-12-02</time><span>阿里语音AI</span><a target="_blank" rel="noopener noreferrer" href="https://mp.weixin.qq.com/s?__biz=MzA3MTQ0NTUyMw==&amp;mid=2247490048&amp;idx=1&amp;sn=828896df26b4be5aa54b6a03d895c2b2&amp;chksm=9f2c277ca85bae6ad9fcd844e79f1e8ecad7f234e152254f53d8b75a2393eb1a6abf08e99fc0#rd" data-zh="微信原文 ↗">WeChat ↗</a></div></header>
+<div class="byline"><time datetime="2026-12-02">2026-12-02</time><span>阿里语音AI</span><a target="_blank" rel="noopener noreferrer" href="https://mp.weixin.qq.com/s?__biz=MzA3MTQ0NTUyMw==&amp;mid=2247490048&amp;idx=1&amp;sn=828896df26b4be5aa54b6a03d895c2b2&amp;chksm=9f2c277ca85bae6ad9fcd844e79f1e8ecad7f234e152254f53d8b75a2393eb1a6abf08e99fc0#rd">微信原文 ↗</a></div></header>
 <div class="article-body" lang="zh-CN"><div class="player">
 <audio controls preload="none" src="/blog/media/68a58e1b1755ce43514eb89677a93b9beb2155fc5c5646932d8bbfc582f0ee12.mp3" aria-label="文章朗读"></audio>
 <div class="audio-ui" hidden><button class="play" aria-label="播放文章朗读" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4L20 12L7 20Z"/><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button>
@@ -91,8 +93,8 @@ annotations = [
     json.loads(channel[&quot;text&quot;])
     for channel in result[&quot;transcripts&quot;]
 ]</code></pre><h2><strong>使用前请确认</strong></h2>请确保输入音频已获合法授权，并遵守平台有关个人信息保护、数据留存及使用范围的正式规则。<p>欢迎体验</p><p>音频打标 HTTP API:</p><p><a href="https://help.aliyun.com/zh/model-studio/qwen-audio-asr-captioner-http-api">https://help.aliyun.com/zh/model-studio/qwen-audio-asr-captioner-http-api</a></p><p>Hugging Face 体验：</p><p><a href="https://huggingface.co/spaces/Jerrister/Qwen-Audio-3.1-Captioner">https://huggingface.co/spaces/Jerrister/Qwen-Audio-3.1-Captioner</a></p><p>Model Scope 体验：</p><p><a href="https://modelscope.cn/studios/jerr1ster/qwen-audio-3-1-captioner">https://modelscope.cn/studios/jerr1ster/qwen-audio-3-1-captioner</a></p><div class="art-figure"><img loading="lazy" width="1080" height="683" src="/blog/media/ff0dd525376192b3077e613fb97147c64b9861326cf8104b86ef9c28ad58b09e.png" alt="文章配图"></div><hr><p class="caption"><a href="https://mp.weixin.qq.com/s?__biz=MzA3MTQ0NTUyMw==&amp;mid=2247490048&amp;idx=1&amp;sn=828896df26b4be5aa54b6a03d895c2b2&amp;chksm=9f2c277ca85bae6ad9fcd844e79f1e8ecad7f234e152254f53d8b75a2393eb1a6abf08e99fc0#rd">👇点击阅读原文，直达模型 API</a></p></div>
-<nav class="adjacent" aria-label="文章导航"><a href="/blog/qwen-audio-jev/"><small data-zh="较新一篇">Newer</small><span lang="zh-CN">最新开源｜从听懂声音到做出判断：Qwen-Audio-Jev 帮你做选择、辨对错、评优劣</span></a><a href="/blog/tts-plus-artificial-analysis/"><small data-zh="较早一篇">Older</small><span lang="zh-CN">Qwen-Audio-3.1-TTS-Plus 登顶 Artificial Analysis 语音合成双榜第一</span></a></nav>
+<nav class="adjacent" aria-label="文章导航"><a href="/blog/qwen-audio-jev/"><small>较新一篇</small><span lang="zh-CN">最新开源｜从听懂声音到做出判断：Qwen-Audio-Jev 帮你做选择、辨对错、评优劣</span></a><a href="/blog/tts-plus-artificial-analysis/"><small>较早一篇</small><span lang="zh-CN">Qwen-Audio-3.1-TTS-Plus 登顶 Artificial Analysis 语音合成双榜第一</span></a></nav>
 </article>
 </main>
-<footer class="shell"><a class="brand" href="/">Qwen Audio</a><p data-zh="阿里巴巴 · 语音与音频研究">Alibaba · Speech &amp; audio research</p><a href="https://github.com/QwenAudio/QwenAudio.github.io" data-zh="网站源码 ↗">Website source ↗</a></footer>
+<footer class="shell"><a class="brand" href="/">Qwen Audio</a><p>阿里巴巴 · 语音与音频研究</p><a href="https://github.com/QwenAudio/QwenAudio.github.io">网站源码 ↗</a></footer>
 </body></html>

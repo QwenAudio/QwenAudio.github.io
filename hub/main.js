@@ -20,6 +20,15 @@ try {
 function renderLanguage() {
   document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en';
   for (const element of translated) element.textContent = element.dataset[language];
+  for (const link of document.querySelectorAll('[data-zh-href]')) {
+    link.href = language === 'zh' ? link.dataset.zhHref : link.dataset.enHref;
+  }
+  for (const icon of document.querySelectorAll('.latest .extras svg')) {
+    const kind = icon.dataset.kind;
+    const name = language === 'en' ? kind : (kind === 'Audio' ? '音频' : '视频');
+    icon.setAttribute('aria-label', name);
+    icon.parentNode.title = name;
+  }
   languageButton.textContent = language === 'zh' ? 'EN' : '中文';
   languageButton.setAttribute('aria-label', language === 'zh' ? 'Switch to English' : '切换为中文');
 }
@@ -29,3 +38,11 @@ languageButton.addEventListener('click', () => {
   renderLanguage();
 });
 renderLanguage();
+window.addEventListener('pageshow', event => {
+  if (!event.persisted) return;
+  try {
+    const saved = localStorage.getItem('qwen-audio-language');
+    if (saved === 'zh' || saved === 'en') language = saved;
+  } catch { /* Storage is optional. */ }
+  renderLanguage();
+});

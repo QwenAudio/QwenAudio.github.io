@@ -17,6 +17,11 @@
 .post-row:hover,.post-row:focus-visible{text-decoration:none;color:var(--green);background:#f7faf8}
 .post-row time,.extras{color:#64756d;font-size:13px}
 .post-label{color:var(--green);font-weight:600;font-size:13px}
+@media(min-width:851px){
+  html:lang(en) .post-row{grid-template-columns:102px 98px minmax(0,1fr) auto 22px}
+}
+html:lang(en) .article-body{line-height:1.76}
+html:lang(en) .post-title{line-height:1.45}
 .post-row[data-group=research] .post-label{color:#295b82}
 .post-row[data-group=models] .post-label{color:#964554}
 .post-title{font-size:17px;line-height:1.65;font-weight:580;overflow-wrap:anywhere}
@@ -32,6 +37,7 @@
 .article-body{margin-top:28px;font-size:17px;line-height:1.94;overflow-wrap:anywhere;color:#26352e}
 .article-body p{margin:0 0 18px}
 .article-body strong{color:#17221f;font-weight:660}
+.article-body .topic{display:block;margin-top:1em}
 .article-body h2,.article-body h3{line-height:1.52;margin:42px 0 15px;color:#152c22;font-size:24px}
 .article-body h3{font-size:19px;margin-top:28px}
 .article-body ul{padding-left:1.35em;margin:14px 0 22px}
