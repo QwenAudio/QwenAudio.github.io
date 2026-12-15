@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>技术实践｜给多端 Flutter 应用接上百炼语音大模型 · Qwen Audio</title>
+<meta name="description" content="技术实践｜给多端 Flutter 应用接上百炼语音大模型 · 阿里语音AI · 2026-11-12">
+<link rel="canonical" href="https://qwenaudio.github.io/blog/flutter-integration/">
+<link rel="icon" href="/qwen-audio-3.0-asr/assets/qwen-logo.png">
+<link rel="stylesheet" href="/hub/styles.css"><link rel="stylesheet" href="/blog/blog.css">
+<script defer src="/hub/main.js"></script><script defer src="/blog/blog.js"></script>
+</head>
+<body>
+<a class="skip" href="/#main">Skip to content</a>
+<header class="shell masthead">
+<a class="brand" href="/" aria-label="Qwen Audio home"><img src="/qwen-audio-3.0-asr/assets/qwen-logo.png" width="32" height="32" alt="">Qwen Audio</a>
+<nav aria-label="Main navigation"><a href="/#featured" data-zh="Qwen-Audio 系列">Qwen-Audio series</a><a href="/#projects" data-zh="所有项目">All projects</a><a href="/blog/" aria-current="page" data-zh="文章">Blog</a><a href="https://github.com/QwenAudio">GitHub</a></nav>
+<button id="language" type="button" aria-label="Switch to Chinese">中文</button>
+</header>
+<main id="main">
+<article class="reading" data-aid="4884">
+<a class="back" href="/blog/"><span aria-hidden="true">←</span> <span data-zh="全部文章">All articles</span></a>
+<header lang="zh-CN"><h1>技术实践｜给多端 Flutter 应用接上百炼语音大模型</h1>
+<div class="byline"><time datetime="2026-11-12">2026-11-12</time><span>阿里语音AI</span><a target="_blank" rel="noopener noreferrer" href="https://mp.weixin.qq.com/s?__biz=MzA3MTQ0NTUyMw==&amp;mid=2247489787&amp;idx=1&amp;sn=ab92752c17af20af7fa32cee24e187fe&amp;chksm=9f2c2587a85bac91f18065082fc755d8296df1924fe0582528f7fe9422d2fe0ea60ffa303cca#rd" data-zh="微信原文 ↗">WeChat ↗</a></div></header>
+<div class="article-body" lang="zh-CN"><div class="art-figure"><img loading="lazy" width="930" height="396" src="/blog/media/ac1714f13046133b697d082b311815130159cea1a7f81ba0a1404e7a3411bc71.png" alt="文章配图"></div><p>复用一套 Flutter 业务与语音调用代码，为 Android、iOS 和鸿蒙三端应用加入语音转写、内容播报和对话助手。</p><p>百炼语音模型 Flutter SDK 用统一的 Dart 接口连接原生语音能力，并内置 Android、iOS、HarmonyOS 三端桥接。团队可以围绕共用的 Flutter 页面、业务逻辑和语音调用方式，为上述三个平台快速接入语音识别、语音合成与语音对话大模型。从会议转写、内容播报到语音助手，共用的上层代码有助于减少各平台的重复开发，让团队将更多精力投入交互体验和业务集成。</p><h2><strong>在移动端接入生态中选择适合应用的语音接入路径</strong></h2><p>移动端语音集成目前已有原生语音 SDK、跨端会话 SDK 和协议接入等多种路径，海外与国内都出现了面向 Flutter 的官方方案，为开发者提供更多的接入途径。</p><p>Google Firebase AI Logic 为 Gemini Live 提供 Swift、Android 和 Flutter 接入，Live API 集成目前标注为 Preview；ElevenLabs Agents 提供官方 Flutter SDK，基于 LiveKit WebRTC 组织实时语音会话。火山引擎豆包和百度智能云也已公开面向端到端语音模型的 Android、iOS SDK 文档，Flutter 开发者同样有多家可选。</p><p>这些方案的分工各有侧重：Firebase 的 Dart 示例由应用提供音频采集与播放逻辑，ElevenLabs Agents 的 Flutter SDK 则围绕语音会话提供更高层的调用方式。选型时，可以同时考察模型能力、目标平台、音频控制方式、会话接口和鉴权方案。</p><p>百炼语音 Flutter SDK 通过共用的 Dart 接口提供识别、合成、翻译和对话能力，并提供可核实的安卓、苹果、鸿蒙操作系统桥接。对于希望在同一工程中组合多类百炼语音能力、围绕现有录放音模块开发人机交互的团队，这是一条值得评估的语音大模型接入路径。</p><h2><strong>找到你的语音场景</strong></h2><p>接入可以从一个明确的功能开始，再逐步组合识别、合成、翻译与对话。分发包已按场景提供示例，支持 Qwen-Audio-3.0 和 Qwen-Audio-3.1 系列模型的 ASR Streaming、Message、Filetrans 和 Flash API，以及 TTS Flash/Plus和 Realtime Flash/Plus，分别面向持续转写、短段输入、文件识别、播报与实时对话等场景。</p><div class="art-figure"><img loading="lazy" width="1080" height="332" src="/blog/media/d72d5d7dec9a47fb11ac21035b35a2abb81c0e22c455182c2ccd8020df107c7a.jpg" alt="文章配图"></div><p>例如，把模型逐步生成的文本分段送入 TTS，就能实现流式播报；收到工具调用后，可执行自己的查询服务，再把结果返回给模型，继续对话。示例中的天气、票价函数使用固定演示数据，真实业务服务由开发者自行接入。</p><h2><strong>音频由 Flutter 掌控更方便融入现有应用</strong></h2><p>音频采集和播放留在 Flutter 侧：应用采集 PCM，通过  <code>sendAudio</code>送入 SDK；下行音频由 <code>DartStream</code>返回，再交给自己的播放器。示例使用<code>flutter_sound</code>展示了这一过程，已有录音、字幕<ins>a</ins>或播放模块的应用，可以围绕原有链路集成，不必替换既有音频组件。</p><p>识别结果、合成状态、文件转写结果与音频数据分别通过事件流或音频流提供，业务界面按需订阅即可。需要字幕展示、播放控制或自定义交互的产品，也能在 Flutter 层处理相应逻辑，无需深入原生桥接。</p><p>对于同时维护 Android、iOS 和 HarmonyOS 的团队，共用的 Dart 接口有助于复用上层调用逻辑。平台权限、音频依赖及部分原生接口仍需按目标平台配置和验证，可用能力也需与所选原生整合包保持一致。</p><div class="art-figure"><img loading="lazy" width="1080" height="648" src="/blog/media/7dccca69fbb0d23f6246c0e40f9f343083d4f8f1c98671431000c5da236e9125.png" alt="（图 1：SDK 分层与控制 / 事件 / 音频数据流）"></div><p class="caption">（图 1：SDK 分层与控制 / 事件 / 音频数据流）</p><p>从实现上看，控制命令通过 MethodChannel 进入原生层；状态与结果通过四条 EventChannel返回；音频上下行各用一条 BasicMessageChannel，下行再按类型分成两条 Dart 音频流。这样的分工让业务可以分别处理会话状态、字幕和播放逻辑。</p><h2><strong>用工程参数和实测结果做选型</strong></h2><p>以下工程参数来自最新 SDK 分发包的静态统计。</p><div class="art-figure"><img loading="lazy" width="1080" height="186" src="/blog/media/6fc28c297de8f2d4b7dbe098490fd166685cfa22c84492dbfa7016d89de3f0d8.jpg" alt="文章配图"></div><p>以上是静态工程参数；体验指标则需要在目标设备上测量，并区分「数据到达 Dart」与「用户实际听到声音」两个时点。</p><div class="art-figure"><img loading="lazy" width="1080" height="354" src="/blog/media/c0a84d6e797e04a7007adfa36db79e643b863b13d58fe61541f48de90f226313.jpg" alt="文章配图"></div><h2><strong>从示例开始把语音功能接进业务</strong></h2><p>示例工程按能力组织页面，百炼相关实现集中在<code>example/lib/pages/dashscope/</code> 。实时识别、录音文件识别、流式合成、实时翻译和实时对话都可以找到对应入口；参数构造集中在<code>dashscope_params.dart</code> ，便于对照模型、服务地址和会话配置进行调整。</p><p>具体接入可按三步推进：</p><ul><li><p>选择能力。 先确定做语音输入、播报、翻译还是实时对话，再选择对应模型与示例页面。</p></li><li><p>接通链路。 通过本地 <code>path</code> 依赖引入<code>aliyun_neonui</code> ，配置服务地址和鉴权，订阅事件与音频流，完成初始化和会话调用。</p></li><li><p>融入产品。 替换示例界面及演示业务，接入实际的录放音、字幕和业务服务，处理停止、取消、异常与资源释放。</p></li></ul><p>以流式 ASR 为例，应用先订阅事件，依次调用 <code>nuiInitialize</code> 、<code>dialogSetParams</code> 和 <code>dialogStart</code> ；收到任务启动和录音开启状态后，再用一个循环提交 PCM。中间结果用于更新当前句，整句结束时提交该句，用户停止后调用 <code>dialogStop</code>，等待转写完成事件再释放。</p><p>下面以百炼实时语音识别为例，展示 SDK 实际调用链。音频由 Flutter 采集后通过 <code>sendAudio</code> 推送，事件从 <code>eventStream</code> 订阅。</p><pre><code>// 1) 初始化
+final nui = NativeNui();
+final sub = nui.eventStream.listen((event) {
+// 解析 eventText(event) / 直接解析 event[&#x27;event&#x27;] 等，见 example/lib/dashscope_events.dart
+});
+final url = dashInferenceUrl(cfg.dashUrl, cfg.dashWorkspaceId);
+final initRet = await nui.nuiInitialize(
+params: dashRealtimeInitParams(
+url: url,
+deviceId: cfg.deviceId,
+debugPath: cfg.debugPath,
+saveWav: true,
+saveWavById: true,
+logTrackLevel: kDashLogLevelNone,
+enableReconnection: true,
+　),
+logLevel: LogLevelExtension.toInt(LogLevel.verbose),
+saveLog: cfg.saveLog,
+);
+
+// 2) 设置会话参数（model/apikey 等须在 dialogSetParams 下发，SDK 从 dialogStart 取参数存在已知限制）
+final dialogParams = dashRealtimeDialogParams(
+apikey: cfg.dashApiKey,
+model: &#x27;qwen-audio-3.1-asr-flash-streaming&#x27;, // 或 fun-asr-realtime 等，具体以页面可选模型为准
+format: &#x27;pcm&#x27;,
+sampleRate: 16000,
+heartbeat: true,
+);
+final setRet = await nui.dialogSetParams(dialogParams);
+
+// 3) 启动会话（vadMode: p2t 适用于按需停止场景）
+final startRet = await nui.dialogStart(
+vadMode: VadMode.p2t.code,
+dialogParams: dialogParams,
+);
+
+// 4) 开始采集并推送音频（flutter_sound/AudioInput）
+final audio = AudioInput(onData: (data) =&gt; nui.sendAudio(data));
+await audio.start();
+
+// 5) 停止：先停采集，再停止会话
+await audio.stop();
+final stopRet = await nui.dialogStop();
+await sub.cancel();</code></pre><p>确认模型与原生版本支持后，可由 SDK 负责弱网续传，业务层保持一个发送循环，避免从滞后检查点重复回放旧音频。示例默认开启 SDK 侧续传， <code>onWarning</code>仅用于日志观察，中间结果用于更新当前句、整句结束再定稿； <code>sendAudio</code>的返回值和识别结果中的<code>endTime</code>都不是云端接收确认。对会议记录等场景，可由业务另存原始录音，必要时用文件转写校准，避免直接追加补偿结果。</p><p>生产接入时，应通过服务端管理鉴权，优先采用官方支持的临时凭证方案，并按所选模型校准输入输出音频格式。若产品需要离线唤醒、离线合成或端侧回声消除，还需选择包含相应端侧能力的原生整合包。</p><p>对于准备在 Flutter 应用中加入语音能力的团队，不妨先从一段实时转写或一次流式播报开始，跑通事件流与音频流；再逐步组合翻译与对话功能，把语音能力真正接进业务的开发流程。</p><hr><p>参考资料：</p><p>[1] 阿里云 CosyVoice SDK：<a href="https://help.aliyun.com/zh/model-studio/cosyvoice-android-sdk">https://help.aliyun.com/zh/model-studio/cosyvoice-android-sdk</a></p><p>[2] 阿里云 Qwen-Audio 实时语音对话：<a href="https://help.aliyun.com/zh/model-studio/qwen-audio-realtime-user-guides">https://help.aliyun.com/zh/model-studio/qwen-audio-realtime-user-guides</a></p><p>[3] 阿里云移动端语音 SDK 选型与下载：<a href="https://help.aliyun.com/zh/model-studio/sdk-selection-and-download">https://help.aliyun.com/zh/model-studio/sdk-selection-and-download</a></p><p>[4] Google Firebase AI Logic 的 Gemini Live API 接入：<a href="https://firebase.google.com/docs/ai-logic/live-api?hl=zh-cn">https://firebase.google.com/docs/ai-logic/live-api?hl=zh-cn</a></p><p>[5] ElevenLabs 官方 Flutter SDK：<a href="https://github.com/elevenlabs/elevenlabs-flutter">https://github.com/elevenlabs/elevenlabs-flutter</a></p><p>[6] 阿里云 Qwen-Audio TTS 模型音色列表：<a href="https://help.aliyun.com/zh/model-studio/qwen-audio-tts-voice-list">https://help.aliyun.com/zh/model-studio/qwen-audio-tts-voice-list</a></p><p>[7] 阿里云语音识别模型与接口选型：<a href="https://help.aliyun.com/zh/model-studio/asr-model/">https://help.aliyun.com/zh/model-studio/asr-model/</a></p><p>[8] 阿里云语音合成模型与接口选型：<a href="https://help.aliyun.com/zh/model-studio/tts-model">https://help.aliyun.com/zh/model-studio/tts-model</a></p><p>[9] 火山引擎豆包端到端语音SDK：<a href="https://docs.volcengine.com/docs/DoubaoVoice/End-to-endAndroidSDKinterfacedocumentation?lang=zh">https://docs.volcengine.com/docs/DoubaoVoice/End-to-endAndroidSDKinterfacedocumentation?lang=zh</a></p><p>[10] 百度端到端语音语言大模型移动端 SDK：<a href="https://ai.baidu.com/ai-doc/SPEECH/1map35eq6">https://ai.baidu.com/ai-doc/SPEECH/1map35eq6</a></p><p>[11] Flutter 官方支持平台：<a href="https://docs.flutter.dev/reference/supported-platforms">https://docs.flutter.dev/reference/supported-platforms</a></p><p>[12] Flutter OHOS 适配项目：<a href="https://gitcode.com/CPF-Flutter/flutter_flutter/tree/oh-3.22.3-release">https://gitcode.com/CPF-Flutter/flutter_flutter/tree/oh-3.22.3-release</a></p><p>[13] 阿里云 Qwen-Audio-ASR-Streaming Android SDK：<a href="https://help.aliyun.com/zh/model-studio/qwen-audio-asr-streaming-android-sdk">https://help.aliyun.com/zh/model-studio/qwen-audio-asr-streaming-android-sdk</a></p><p class="caption"><a href="https://mp.weixin.qq.com/s?__biz=MzA3MTQ0NTUyMw==&amp;mid=2247489787&amp;idx=1&amp;sn=ab92752c17af20af7fa32cee24e187fe&amp;chksm=9f2c2587a85bac91f18065082fc755d8296df1924fe0582528f7fe9422d2fe0ea60ffa303cca#rd">👇点击阅读原文，直达下载链接</a></p></div>
+<nav class="adjacent" aria-label="文章导航"><a href="/blog/asr-languages/"><small data-zh="较新一篇">Newer</small><span lang="zh-CN">Qwen-Audio-3.1-ASR 技术系列解读（1）：不同语言与专业词，如何识别得更准？</span></a><a href="/blog/j-lens/"><small data-zh="较早一篇">Older</small><span lang="zh-CN">论文解读｜J-lens输出的数学含义：短程预测与稀疏概念</span></a></nav>
+</article>
+</main>
+<footer class="shell"><a class="brand" href="/">Qwen Audio</a><p data-zh="阿里巴巴 · 语音与音频研究">Alibaba · Speech &amp; audio research</p><a href="https://github.com/QwenAudio/QwenAudio.github.io" data-zh="网站源码 ↗">Website source ↗</a></footer>
+</body></html>

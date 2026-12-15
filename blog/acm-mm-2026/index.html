@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACM MM 2026 杰出论文奖｜让语音大模型用更短的推理链，更快开口 · Qwen Audio</title>
+<meta name="description" content="ACM MM 2026 杰出论文奖｜让语音大模型用更短的推理链，更快开口 · 阿里语音AI · 2026-11-19">
+<link rel="canonical" href="https://qwenaudio.github.io/blog/acm-mm-2026/">
+<link rel="icon" href="/qwen-audio-3.0-asr/assets/qwen-logo.png">
+<link rel="stylesheet" href="/hub/styles.css"><link rel="stylesheet" href="/blog/blog.css">
+<script defer src="/hub/main.js"></script><script defer src="/blog/blog.js"></script>
+</head>
+<body>
+<a class="skip" href="/#main">Skip to content</a>
+<header class="shell masthead">
+<a class="brand" href="/" aria-label="Qwen Audio home"><img src="/qwen-audio-3.0-asr/assets/qwen-logo.png" width="32" height="32" alt="">Qwen Audio</a>
+<nav aria-label="Main navigation"><a href="/#featured" data-zh="Qwen-Audio 系列">Qwen-Audio series</a><a href="/#projects" data-zh="所有项目">All projects</a><a href="/blog/" aria-current="page" data-zh="文章">Blog</a><a href="https://github.com/QwenAudio">GitHub</a></nav>
+<button id="language" type="button" aria-label="Switch to Chinese">中文</button>
+</header>
+<main id="main">
+<article class="reading" data-aid="4887">
+<a class="back" href="/blog/"><span aria-hidden="true">←</span> <span data-zh="全部文章">All articles</span></a>
+<header lang="zh-CN"><h1>ACM MM 2026 杰出论文奖｜让语音大模型用更短的推理链，更快开口</h1>
+<div class="byline"><time datetime="2026-11-19">2026-11-19</time><span>阿里语音AI</span><a target="_blank" rel="noopener noreferrer" href="https://mp.weixin.qq.com/s?__biz=MzA3MTQ0NTUyMw==&amp;mid=2247489834&amp;idx=1&amp;sn=e693bb159a8e6616279bfd5a4528d4a7&amp;chksm=9f2c2456a85bad404f00150e230fba2243cf8957b00e560a5a9778fbaee13237099e44913144#rd" data-zh="微信原文 ↗">WeChat ↗</a></div></header>
+<div class="article-body" lang="zh-CN"><div class="art-figure"><img loading="lazy" width="1080" height="764" src="/blog/media/950c26e92cee5ff12885ef55588c5c5a1db8646a479191ebb1b95b0d53edfd5d.png" alt="文章配图"></div><p>近日，阿里巴巴 Qwen Audio 团队与上海交通大学、上海创智学院合作完成的 ECoM Reasoning 研究论文获得 ACM Multimedia 2026 主会杰出论文奖（Outstanding Paper Award），获奖方向为多媒体推理（Multimedia Reasoning）。</p><div class="art-figure"><img loading="lazy" width="1080" height="576" src="/blog/media/a87ce9021546f20718d09fd8714fd56e1e46b570e906e7856d4efa7c80875879.png" alt="（图 1：ACM Multimedia 2026官网获奖名单（节选））"></div><p class="caption">（图 1：ACM Multimedia 2026官网获奖名单（节选））</p><h2><strong>让语音大模型先打个简短的草稿</strong></h2><p>口头问一道数学题，模型既要听懂数字之间的关系，也要算出答案。让模型在开口前写出完整的文字推理，有助于答得更准，但也会拉长等待时间。我们提出的 ECoM Reasoning（高效模态链推理）省去了生成用户问题逐字转写的步骤，让模型直接根据输入语音生成一份简短的推理草稿，只保留关键数字、运算关系和中间结果，再写出回答文本并生成语音。</p><p>为此，我们采用了渐进式压缩（Progressive Compression）。模型先学习语音理解与回答，再学习完整的文本推理，最后用压缩后的推理文本继续训练。构建训练数据时，我们按 token 的重要性筛选推理内容，在主实验设置中保留原推理文本约 40% 的 token。这样，模型在实际回答时可以直接生成更短的推理链。</p><h2><strong>文本生成量减少约 69%，口语数学问答准确率提升</strong></h2><p>在四项英文口语数学问答基准上，ECoM Reasoning 的平均准确率达到 60.66%，比采用完整推理链的 CoM 高 2.92 个百分点，比无显式推理的标准 CoM 高 21.08 个百分点。与完整推理链相比，平均生成的文本 token 从 96.56 降至 30.21。在单张 NVIDIA A800 的流式测试中，首个语音 token 的平均延迟从 4.90 秒降至 1.60 秒。这为语音数学辅导等需要多步推理的场景提供了一种缩短等待时间的做法。</p><p>关于这项研究的更多技术细节，欢迎阅读此前发布的<a target="_blank" rel="noopener noreferrer" href="https://mp.weixin.qq.com/s?__biz=MzA3MTQ0NTUyMw==&amp;mid=2247489117&amp;idx=1&amp;sn=116e462543cbc4fe2c871ebdf0a534ad&amp;scene=21#wechat_redirect">论文解读｜ECoM-Reasoning：让端到端的语音大模型学会轻量级推理</a>。</p><p class="caption"><a href="https://mp.weixin.qq.com/s?__biz=MzA3MTQ0NTUyMw==&amp;mid=2247489834&amp;idx=1&amp;sn=e693bb159a8e6616279bfd5a4528d4a7&amp;chksm=9f2c2456a85bad404f00150e230fba2243cf8957b00e560a5a9778fbaee13237099e44913144#rd">👇点击阅读原文，直达论文原文</a></p></div>
+<nav class="adjacent" aria-label="文章导航"><a href="/blog/asr-hotwords/"><small data-zh="较新一篇">Newer</small><span lang="zh-CN">技术解读｜人名、地名容易听错？大模型 ASR 如何用好热词</span></a><a href="/blog/asr-voice-input/"><small data-zh="较早一篇">Older</small><span lang="zh-CN">Qwen-Audio-3.1-ASR 技术系列解读（2）：语音输入，如何跟得上、认得准、写得自然？</span></a></nav>
+</article>
+</main>
+<footer class="shell"><a class="brand" href="/">Qwen Audio</a><p data-zh="阿里巴巴 · 语音与音频研究">Alibaba · Speech &amp; audio research</p><a href="https://github.com/QwenAudio/QwenAudio.github.io" data-zh="网站源码 ↗">Website source ↗</a></footer>
+</body></html>
