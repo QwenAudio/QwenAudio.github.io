@@ -64,7 +64,7 @@ window.CaptionFiles = (() => {
     return scores;
   }
 
-  function captions(raw, count, format='srt', unitsPerMs=16) {
+  function captions(raw, count, format='srt', unitsPerMs=16, withText=false) {
     const web = format === 'vtt';
     const pattern = web ? /^(?:(\d{2,}):)?([0-5]\d):([0-5]\d)\.(\d{3})$/ :
                           /^(\d{2,}):([0-5]\d):([0-5]\d),(\d{3})$/;
@@ -93,7 +93,7 @@ window.CaptionFiles = (() => {
       const start = time(pair[0]), end = time(pair[2]);
       expect(start <= end && end <= Math.ceil(count / unitsPerMs), 'clock');
       const a = Math.min(start*unitsPerMs, count), b = Math.min(end*unitsPerMs, count);
-      if (a < b && words.trim()) cues.push([a,b]);
+      if (a < b && words.trim()) cues.push(withText ? [a,b,words] : [a,b]);
     }
     return cues.sort((a,b) => a[0]-b[0]);
   }

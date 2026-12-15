@@ -195,6 +195,27 @@ PROBE = """<!doctype html><meta charset="utf-8">
       doc().querySelector('#clear').click();
       assert(!include.checked && !doc().querySelector('#asr-vtt').hasAttribute('href'), 'Old download after clear');
       assert(doc().documentElement.scrollWidth <= width, 'ASR converter overflows');
+      doc().querySelector('[data-lang=' + lang + ']').click();
+      const sync = doc().querySelector('#sync');
+      assert(sync && sync.getAttribute('href') === 'sync.html?lang=' + lang, 'Missing subtitle sync');
+      sync.click();
+      await wait(() => ready('/qwen-audio-jev/caption-gaps/sync.html', '') &&
+        doc().querySelector('#solution'), 'No sync exercise');
+      assert(doc().documentElement.lang === (lang === 'en' ? 'en' : 'zh-CN'), 'Sync lost language');
+      const byId = id => doc().getElementById(id);
+      const shiftAPI = frame.contentWindow.CaptionShift;
+      assert(shiftAPI && !byId('save-srt').hasAttribute('href'), 'Out-of-bounds export');
+      byId('solution').click();
+      assert(byId('delay').value === '-800' && byId('save-srt').download === 'synced.srt', 'Correction failed');
+      assert(shiftAPI.shift([{start:200,end:400,text:'a'}],-250,500).clipped === 1, 'Negative start lost');
+      assert(shiftAPI.shift([{start:500,end:600,text:'a'}],20,500).removed === 1, 'Outside cue retained');
+      assert(doc().documentElement.scrollWidth <= width, 'Sync screen overflows');
+      byId('slides').click();
+      assert(byId('viewer').getAttribute('src') === 'slides.webm', 'Missing Fun-ASR video');
+      byId('solution').click();
+      assert(byId('delay').value === '-600' && byId('save-vtt').download === 'synced.vtt', 'Slide correction failed');
+      byId('reset').click();
+      assert(!byId('save-vtt').hasAttribute('href'), 'Stale download after reset');
       const checker = doc();
       frame.src = home + '?lang=' + lang + '#library';
       await wait(() => doc() !== checker && ready(home, '#library') &&
@@ -344,6 +365,19 @@ def verify_quality_files(root):
         checker = gaps.with_name("jev-caption-checker.zip")
         assert checker.is_file(), "Missing offline caption checker"
         with zipfile.ZipFile(checker) as archive:
+            assert "sync.html" in archive.namelist(), "Missing offline subtitle sync"
+            for asset in ("sync.css", "slides.webm", "shift.js", "sync.js"):
+                expected = (checker.parent / asset).read_bytes()
+                if asset == "sync.js":
+                    expected = expected.replace(b"../speech-regions/demo.wav", b"demo.wav")
+                assert archive.read(asset) == expected
+            assert b"00:00:00,500 --> 00:00:04,005" in archive.read("sync/reading.srt")
+            assert len(json.loads(archive.read("sync/sample.json"))["sentence_info"]) == 3
+            assert b"Apache License" in archive.read("sync/LICENSE-Fun-ASR")
+            assert b"Timed captions" in archive.read("README.md")
+            assert hashlib.sha256((checker.parent / "fun-asr-captions.zip").read_bytes()).hexdigest() == (
+                "eb01f75f3e3e5adfa87bea2862900c319279f8985688285ff4169a80fe9e93d1"
+            )
             assert archive.testzip() is None
             assert archive.read("demo.wav") == (regions / "demo.wav").read_bytes()
             assert "transcript.js" in archive.namelist(), "Missing offline ASR converter"
@@ -414,7 +448,7 @@ def main():
                         finally:
                             proc.terminate()
                 assert report == "passed", f"{width}px: {report}"
-                print(f"{width}px: ASR JSON export, full caption timeline, caption gaps, speech regions, bilingual live demo, listening lab, workbench, ranked chapters, quality replay and saved links passed")
+                print(f"{width}px: subtitle sync, ASR JSON export, full caption timeline, caption gaps, speech regions, bilingual live demo, listening lab, workbench, ranked chapters, quality replay and saved links passed")
         finally:
             server.shutdown()
 
