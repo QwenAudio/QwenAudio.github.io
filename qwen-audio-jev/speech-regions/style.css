@@ -1,0 +1,43 @@
+* { box-sizing:border-box }
+body { background:#f5f6fb; color:#161933; margin:0 auto; width:min(90%,780px); font:16px/1.55 system-ui,sans-serif }
+header,.filters,.links,#clips { display:flex; align-items:center; gap:12px; flex-wrap:wrap }
+header { justify-content:space-between; padding:22px 0 }
+header a { text-decoration:none; font-weight:650 }
+a { color:#3738ae; text-underline-offset:3px }
+button,.languages { border-radius:20px; background:white; color:#393da8; border:1px solid #d2d5ed }
+button { font:inherit; padding:7px 14px; cursor:pointer }
+button:hover,button[aria-pressed=true] { background:#4345c5; color:white }
+.languages { padding:3px; display:flex }
+.languages button { font-size:14px; padding:5px 11px; border:0 }
+.tag { font:700 13px monospace; color:#5452bf; letter-spacing:.13em; margin:22px 0 10px }
+h1 { font-size:clamp(31px,5.5vw,46px); line-height:1.12; letter-spacing:-.035em; margin:0 }
+h2 { font-size:23px; letter-spacing:-.015em; margin:0 }
+p { color:#495272; margin:12px 0 }
+.card,.export { margin-top:22px; padding:clamp(16px,3.3vw,28px); border-radius:22px; background:white; border:1px solid #dddff0 }
+.filters { justify-content:space-between; font-size:15px }
+.filters label { font-weight:600; display:flex; align-items:center; gap:7px; flex-wrap:wrap }
+output { color:#4845be; font-variant-numeric:tabular-nums }
+input { cursor:pointer; accent-color:#4946c6; margin:0 }
+input[type=range] { width:125px; height:32px }
+input[type=checkbox] { width:18px; height:18px }
+.plot { position:relative; overflow:hidden; margin-top:24px; background:#f3f5fb }
+canvas { display:block; width:100%; height:128px }
+#cursor { position:absolute; top:0; height:100%; border-left:2px solid #17183b }
+.axis { display:flex; justify-content:space-between; margin:3px 0; font-size:13px }
+#key,footer { font-size:14px }
+audio { width:100%; display:block; margin:14px 0 }
+#clips { font-size:15px; font-variant-numeric:tabular-nums; gap:7px }
+#message:empty { margin:0 }
+code { display:block; color:#282979; padding:12px; background:#f1f2fc; border-radius:10px; overflow-wrap:anywhere }
+.links { margin-top:16px; gap:8px 18px }
+a[aria-disabled=true] { color:#626880 }
+footer { color:#495272; margin:26px 0 42px }
+@media(max-width:600px) {
+  header { padding:14px 0; font-size:14px }
+  .filters label:first-child { width:100% }
+  input[type=range] { width:100% }
+  .filters { font-size:14px; gap:8px }
+  .filters button { padding:6px 10px }
+  .tag { margin-top:14px }
+  canvas { height:100px }
+}
