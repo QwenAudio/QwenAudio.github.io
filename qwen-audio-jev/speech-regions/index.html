@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Find speech in a recording · Qwen-Audio-Jev</title>
+  <meta name="description" content="Listen to a pause, adjust Jev-Tiny's speech threshold, and export Whisper timestamps or Audacity labels.">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../language.js"></script>
+  <script defer src="listen.js"></script>
+</head>
+<body>
+<header>
+  <a href="../#library" data-zh="← 返回 Jev 试听实验室">← Jev listening lab</a>
+  <div class="languages" role="group" aria-label="Language" data-aria-zh="语言">
+    <button type="button" data-lang="en">EN</button><button type="button" data-lang="zh" lang="zh-CN">中文</button>
+  </div>
+</header>
+<main>
+  <p class="tag">QWEN-AUDIO-JEV · TINY</p>
+  <h1 data-zh="朗读从哪里开始？">Where does the reading start?</h1>
+  <p data-zh="同一句话读了两遍。先听完整录音，再听第二段。关掉前后文，看看句首有没有被截掉。">The same sentence plays twice. Listen to the whole recording, then play the second region. Turn off context and listen for a clipped first word.</p>
+  <section class="card" aria-label="Speech activity" data-aria-zh="语音活动">
+    <div class="filters">
+      <label><span data-zh="人声阈值">Speech threshold</span> <output for="threshold" id="value">0.50</output>
+        <input type="range" id="threshold" min="0" max="100" step="5" value="50">
+      </label>
+      <label><input type="checkbox" id="context" checked> <span data-zh="前后各加 160 毫秒">Add 160 ms on each side</span></label>
+      <button type="button" id="reset" data-zh="重置">Reset</button>
+    </div>
+    <div class="plot"><canvas id="chart" role="img" aria-labelledby="key"></canvas><i id="cursor"></i></div>
+    <div class="axis" aria-hidden="true"><span>0 s</span><span>9.51 s</span></div>
+    <p id="key" data-zh="柱高是每 160 毫秒的人声概率，横线是阈值，绿色背景是选中的区间。">Bar height shows speech probability every 160 ms. The line is the threshold. Green shading marks the selected regions.</p>
+    <audio id="player" src="demo.wav" controls preload="metadata"></audio>
+    <div id="clips"></div>
+    <p id="message" role="status"></p>
+    <noscript>Enable JavaScript to change the regions. The WAV and the offline ZIP work without the chart.</noscript>
+  </section>
+  <section class="export">
+    <h2 data-zh="在原时间轴上转写">Keep the original timeline</h2>
+    <p data-zh="把下方的起止秒数传给 Whisper 的 clip_timestamps。也可以在 Audacity 打开原录音，导入标签。">Pass these start and end times in seconds to Whisper’s clip_timestamps, or open the WAV in Audacity and import the labels.</p>
+    <code id="times" aria-live="polite"></code>
+    <div class="links">
+      <a download="demo.wav" href="demo.wav" data-zh="原始 WAV">Original WAV</a>
+      <a download="labels.txt" id="labels" data-zh="Audacity 标签">Audacity labels</a>
+      <a download="regions.json" id="json" data-zh="区间 JSON">Regions JSON</a>
+    </div>
+    <p><a id="guide" href="https://github.com/QwenAudio/Qwen-Audio-Jev/blob/e01f44cb1627ba4324e089ca35d3539b14c1eb22/docs/speech-regions.md" data-href-zh="https://github.com/QwenAudio/Qwen-Audio-Jev/blob/e01f44cb1627ba4324e089ca35d3539b14c1eb22/docs/speech-regions.md#中文指南" data-zh="在本机处理自己的录音 →">Use your own recording on CPU →</a></p>
+    <a id="offline" download href="jev-speech-regions.zip" data-zh="下载默认设置的离线试听包（ZIP）">Download the offline exercise with default settings (ZIP)</a>
+  </section>
+</main>
+<footer>
+  <p data-zh="此页使用 Tiny 在 CPU 上保存的 60 个概率。调节阈值只会改变选择。请留意安静的人声和背景噪声。">This page reuses 60 saved Tiny predictions from CPU inference. Changing the threshold only changes the selection. Check for missed words and background noise.</p>
+  <p data-zh="Nolan Fout 朗读。原音重复两次，开头加入 0.5 秒静音，中间停顿 2 秒。">Read by Nolan Fout. We repeated the recording with 0.5 s of leading silence and a 2 s gap.</p>
+  <a href="https://www.openslr.org/12/">LibriSpeech 6930-75918-0000</a> · Vassil Panayotov, Guoguo Chen, Daniel Povey &amp; Sanjeev Khudanpur · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+</footer>
+</body>
+</html>

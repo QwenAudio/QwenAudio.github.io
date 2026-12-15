@@ -99,6 +99,7 @@ PROBE = """<!doctype html><meta charset="utf-8">
       doc().querySelector('#full-clip-demos .workbench audio'), 'Workbench did not open from the lab');
     assert(doc().documentElement.lang === 'zh-CN', 'Workbench lost Chinese');
     assert(doc().querySelector('a[href="./?lang=zh#library"]'), 'Workbench return link lost Chinese');
+    assert(doc().querySelector('a[href="speech-regions/?lang=zh"]'), 'Missing speech regions from workbench');
     for (const hash of ['#full-clip-demos', '#streaming']) {
       const previousDocument = doc();
       frame.src = home + '?lang=en&saved=' + hash.slice(1) + hash;
@@ -120,6 +121,32 @@ PROBE = """<!doctype html><meta charset="utf-8">
     assert(panel.open && [...panel.querySelectorAll('meter')].map(m => m.value).join() === '0,0,2,2,2,2',
            'First recording should reveal the four-way tie');
     for (const lang of ['zh', 'en']) {
+      await openHome('?lang=' + lang);
+      const link = doc().querySelector('#library a[href="speech-regions/?lang=' + lang + '"]');
+      assert(link, 'Missing speech region exercise');
+      link.click();
+      await wait(() => ready('/qwen-audio-jev/speech-regions/', '') && doc().querySelectorAll('#clips button').length === 2,
+                 'Missing speech regions');
+      const timestamps = () => doc().querySelector('#times').textContent;
+      const adjust = value => {
+        const slider = doc().querySelector('#threshold');
+        slider.value = value;
+        slider.dispatchEvent(new frame.contentWindow.Event('input'));
+      };
+      assert(doc().documentElement.lang === (lang === 'en' ? 'en' : 'zh-CN'), 'Wrong speech exercise language');
+      assert(timestamps() === '0.80,4.80,6.08,9.51', 'Incorrect default timestamps');
+      assert(doc().querySelector('#offline').getAttribute('href') === 'jev-speech-regions.zip', 'Missing offline download');
+      adjust(80);
+      doc().querySelector('#context').click();
+      assert(timestamps() === '0.96,4.32,6.24,9.51', 'Incorrect tight timestamps');
+      doc().querySelector('[data-lang=' + (lang === 'en' ? 'zh' : 'en') + ']').click();
+      assert(timestamps() === '0.96,4.32,6.24,9.51', 'Switching language changed the regions');
+      adjust(100);
+      assert(!doc().querySelector('#clips button') && !doc().querySelector('#labels').hasAttribute('href'),
+             'No speech must disable label export');
+      assert(doc().documentElement.scrollWidth <= width, 'Speech exercise overflows');
+      doc().querySelector('#reset').click();
+      assert(timestamps() === '0.80,4.80,6.08,9.51', 'Speech reset failed');
       const previous = doc();
       frame.src = home + '?lang=' + lang + '#library';
       const path = '/qwen-audio-jev/speech-quality/';
@@ -214,6 +241,17 @@ def verify_quality_files(root):
                     assert clip.readframes(48000) == audio.readframes(48000)
                 assert row["end_frame"] == audio.tell()
 
+        regions = site.parent / "speech-regions"
+        pack = regions / "jev-speech-regions.zip"
+        assert pack.is_file(), "Missing speech regions exercise"
+        assert hashlib.sha256(pack.read_bytes()).hexdigest() == (
+            "4c4bafe15440fb82bc675ab9f728a01186b10610d9efbb3ec52b9682479f8596"
+        )
+        with zipfile.ZipFile(pack) as files:
+            assert files.testzip() is None
+            assert (regions / "demo.wav").read_bytes() == files.read("demo.wav")
+            assert json.loads(files.read("regions.json"))["whisper_clip_timestamps"] == "0.80,4.80,6.08,9.51"
+            assert b"CC BY 4.0" in files.read("README.md")
         archive = site / "jev-audio-chapters.zip"
         assert archive.is_file(), "Missing recording chapter download"
         assert hashlib.sha256(archive.read_bytes()).hexdigest() == (
@@ -266,7 +304,7 @@ def main():
                         finally:
                             proc.terminate()
                 assert report == "passed", f"{width}px: {report}"
-                print(f"{width}px: bilingual live demo, listening lab, workbench, ranked chapters, quality replay and saved links passed")
+                print(f"{width}px: speech regions, bilingual live demo, listening lab, workbench, ranked chapters, quality replay and saved links passed")
         finally:
             server.shutdown()
 
