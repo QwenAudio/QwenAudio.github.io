@@ -154,16 +154,17 @@ window.CaptionFiles = (() => {
       whisper_clip_timestamps:times.join(',') || null};
   }
 
+  function time(ms) {
+    const two = n => String(n).padStart(2,'0');
+    return two(Math.floor(ms/3600000))+':'+two(Math.floor(ms/60000)%60)+':'+
+      two(Math.floor(ms/1000)%60)+'.'+String(ms%1000).padStart(3,'0');
+  }
+
   function vtt(gaps, timing=false) {
-    function time(ms) {
-      const two = n => String(n).padStart(2,'0');
-      return two(Math.floor(ms/3600000))+':'+two(Math.floor(ms/60000)%60)+':'+
-        two(Math.floor(ms/1000)%60)+'.'+String(ms%1000).padStart(3,'0');
-    }
     return 'WEBVTT\n\n'+gaps.map((g,i) =>
       time(timing ? g.start_ms : Math.round(g.start_sample/16))+' --> '+
       time(timing ? g.end_ms : Math.round(g.end_sample/16))+'\n'+
       (timing ? 'No caption ' : 'Check captions ')+(i+1)+'\n\n').join('');
   }
-  return {samples, probabilities, captions, coverage, check, vtt};
+  return {samples, probabilities, captions, coverage, check, time, vtt};
 })();

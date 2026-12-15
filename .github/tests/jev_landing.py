@@ -163,6 +163,38 @@ PROBE = """<!doctype html><meta charset="utf-8">
       const full = api.coverage({count:9000, cues, units:1000, format:'vtt'}, 480);
       assert(full.gaps.length === 1 && full.gaps[0].start_ms === 3000 && full.gaps[0].end_ms === 6000,
              'A complete WebVTT gap should survive without inference');
+      const exchange = frame.contentWindow.CaptionTranscript;
+      assert(exchange && doc().querySelector('#srt').accept.includes('.json'), 'Missing ASR JSON input');
+      const sentence = {start:3000, end:6000, text:'secret & text', spk:4};
+      for (const input of [
+        {sentence_info:[sentence]}, [{sentence_info:[sentence]}],
+        {segments:[{start:3,end:6,text:sentence.text}]},
+        {chunks:[{timestamp:[3,6],text:sentence.text}]},
+        {transcription:[{offsets:{from:3000,to:6000},text:sentence.text}]}
+      ]) {
+        const parsed = exchange.parse(JSON.stringify(input));
+        const safe = exchange.render(parsed, false), words = exchange.render(parsed, true);
+        assert(safe.srt === '1\\n00:00:03,000 --> 00:00:06,000\\nCue 1\\n\\n', 'Timing leaked text or changed the clock');
+        assert(words.vtt.endsWith('00:00:03.000 --> 00:00:06.000\\nsecret &amp; text\\n\\n'), 'Bad text WebVTT');
+      }
+      for (const invalid of ['{"chunks":[],"chunks":[]}', '{"chunks":[{"timestamp":[0,null],"text":"a"}]}',
+                             '{"segments":[],"sentence_info":[]}']) {
+        let failed = false;
+        try { exchange.parse(invalid); } catch { failed = true; }
+        assert(failed, 'Accepted an ambiguous or incomplete transcript');
+      }
+      doc().querySelector('#open-files').click();
+      const panel = doc().querySelector('#local');
+      await wait(() => panel.open, 'Cannot open local converter');
+      doc().querySelector('#try-json').click();
+      await wait(() => doc().querySelector('#asr-vtt').href, 'No subtitle links');
+      const include = doc().querySelector('#include-text');
+      assert(!include.checked && doc().querySelector('#asr-vtt').download === 'timing.vtt', 'Text should be opt-in');
+      include.click();
+      assert(doc().querySelector('#asr-srt').download === 'captions.srt', 'Words not enabled');
+      doc().querySelector('#clear').click();
+      assert(!include.checked && !doc().querySelector('#asr-vtt').hasAttribute('href'), 'Old download after clear');
+      assert(doc().documentElement.scrollWidth <= width, 'ASR converter overflows');
       const checker = doc();
       frame.src = home + '?lang=' + lang + '#library';
       await wait(() => doc() !== checker && ready(home, '#library') &&
@@ -314,6 +346,13 @@ def verify_quality_files(root):
         with zipfile.ZipFile(checker) as archive:
             assert archive.testzip() is None
             assert archive.read("demo.wav") == (regions / "demo.wav").read_bytes()
+            assert "transcript.js" in archive.namelist(), "Missing offline ASR converter"
+            assert archive.read("transcript.js") == (checker.parent / "transcript.js").read_bytes()
+            assert b"def export_captions(" in archive.read("review_transcript.py")
+            assert b"MIT License" in archive.read("LICENSE-Jev.txt")
+            assert len(json.loads(archive.read("inputs/missing.json"))["sentence_info"]) == 2
+            for name in ("whisper", "whisper_cpp", "transformers", "funasr"):
+                assert json.loads(archive.read(f"inputs/{name}.json"))
             assert archive.read("files.js") == (checker.parent / "files.js").read_bytes()
             assert archive.read("check.js") == (checker.parent / "check.js").read_bytes().replace(
                 b"../speech-regions/demo.wav", b"demo.wav"
@@ -375,7 +414,7 @@ def main():
                         finally:
                             proc.terminate()
                 assert report == "passed", f"{width}px: {report}"
-                print(f"{width}px: full caption timeline, caption gaps, speech regions, bilingual live demo, listening lab, workbench, ranked chapters, quality replay and saved links passed")
+                print(f"{width}px: ASR JSON export, full caption timeline, caption gaps, speech regions, bilingual live demo, listening lab, workbench, ranked chapters, quality replay and saved links passed")
         finally:
             server.shutdown()
 
