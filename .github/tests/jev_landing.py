@@ -122,6 +122,28 @@ PROBE = """<!doctype html><meta charset="utf-8">
            'First recording should reveal the four-way tie');
     for (const lang of ['zh', 'en']) {
       await openHome('?lang=' + lang);
+      const captions = doc().querySelector('#library a[href="caption-gaps/?lang=' + lang + '"]');
+      assert(captions, 'Missing caption link');
+      captions.click();
+      await wait(() => ready('/qwen-audio-jev/caption-gaps/', '') && doc().querySelector('#replay button'),
+                 'Caption check did not find the missing second reading');
+      const readGaps = () => JSON.parse(decodeURIComponent(doc().querySelector('#json').href.split(',')[1]));
+      assert(doc().documentElement.lang === (lang === 'en' ? 'en' : 'zh-CN'), 'Wrong caption language');
+      assert(readGaps().caption_check.gaps[0].start_sample === 99840, 'Incorrect gap start');
+      assert(readGaps().whisper_clip_timestamps === '6.08,9.51', 'Missing replay context');
+      assert(doc().querySelector('#zip').getAttribute('href') === 'jev-caption-gaps.zip', 'Missing offline exercise');
+      assert(doc().querySelector('#toggle').offsetWidth > 0, 'Cannot see the add-caption button');
+      doc().querySelector('#toggle').click();
+      assert(readGaps().whisper_clip_timestamps === null && !doc().querySelector('#replay button'), 'Stale replay');
+      doc().querySelector('[data-lang=' + (lang === 'en' ? 'zh' : 'en') + ']').click();
+      assert(!readGaps().caption_check.gaps.length, 'Translation changed captions');
+      assert(doc().documentElement.scrollWidth <= width, 'Caption checker overflows');
+      doc().querySelector('#toggle').click();
+      assert(readGaps().caption_check.gaps.length === 1, 'Cannot remove second cue');
+      const checker = doc();
+      frame.src = home + '?lang=' + lang + '#library';
+      await wait(() => doc() !== checker && ready(home, '#library') &&
+        doc().querySelector('#library a[href="speech-regions/?lang=' + lang + '"]'), 'Missing lab');
       const link = doc().querySelector('#library a[href="speech-regions/?lang=' + lang + '"]');
       assert(link, 'Missing speech region exercise');
       link.click();
@@ -134,6 +156,7 @@ PROBE = """<!doctype html><meta charset="utf-8">
         slider.dispatchEvent(new frame.contentWindow.Event('input'));
       };
       assert(doc().documentElement.lang === (lang === 'en' ? 'en' : 'zh-CN'), 'Wrong speech exercise language');
+      assert(doc().querySelector('a[href="../caption-gaps/?lang=' + lang + '"]'), 'Missing speech-to-caption link');
       assert(timestamps() === '0.80,4.80,6.08,9.51', 'Incorrect default timestamps');
       assert(doc().querySelector('#offline').getAttribute('href') === 'jev-speech-regions.zip', 'Missing offline download');
       adjust(80);
@@ -252,6 +275,17 @@ def verify_quality_files(root):
             assert (regions / "demo.wav").read_bytes() == files.read("demo.wav")
             assert json.loads(files.read("regions.json"))["whisper_clip_timestamps"] == "0.80,4.80,6.08,9.51"
             assert b"CC BY 4.0" in files.read("README.md")
+        gaps = regions.parent / "caption-gaps" / "jev-caption-gaps.zip"
+        assert gaps.is_file(), "Missing caption exercise"
+        assert hashlib.sha256(gaps.read_bytes()).hexdigest() == (
+            "7d4c5b5803c818d8ff88a08533ce3702540d98872198d7c04cfba0db463c8c37"
+        )
+        with zipfile.ZipFile(gaps) as files:
+            assert files.testzip() is None
+            assert files.read("demo.wav") == (regions / "demo.wav").read_bytes()
+            assert b"00:00:06.240 --> 00:00:09.510" in files.read("gaps.vtt")
+            assert files.read("both.srt").startswith(files.read("partial.srt"))
+            assert json.loads(files.read("regions.json"))["whisper_clip_timestamps"] == "6.08,9.51"
         archive = site / "jev-audio-chapters.zip"
         assert archive.is_file(), "Missing recording chapter download"
         assert hashlib.sha256(archive.read_bytes()).hexdigest() == (
@@ -304,7 +338,7 @@ def main():
                         finally:
                             proc.terminate()
                 assert report == "passed", f"{width}px: {report}"
-                print(f"{width}px: speech regions, bilingual live demo, listening lab, workbench, ranked chapters, quality replay and saved links passed")
+                print(f"{width}px: caption gaps, speech regions, bilingual live demo, listening lab, workbench, ranked chapters, quality replay and saved links passed")
         finally:
             server.shutdown()
 
