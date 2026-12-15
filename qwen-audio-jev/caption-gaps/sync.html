@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; media-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Fix early or late captions · Qwen-Audio-Jev</title>
+  <meta name="description" content="Shift SRT, WebVTT or timed ASR JSON on your device. Preview captions on your own recording and compare them with Jev-Tiny speech times.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="sync.css">
+  <script defer src="../language.js"></script>
+  <script defer src="files.js"></script>
+  <script defer src="transcript.js"></script>
+  <script defer src="demo.js"></script>
+  <script defer src="shift.js"></script>
+  <script defer src="sync.js"></script>
+</head>
+<body>
+<header>
+  <a href="index.html?lang=en" data-href-zh="index.html?lang=zh" data-zh="← 检查字幕缺口">← Check for gaps</a>
+  <div class="languages" role="group" aria-label="Language" data-aria-zh="语言">
+    <button data-lang="en">EN</button><button data-lang="zh" lang="zh-CN">中文</button>
+  </div>
+</header>
+<main>
+  <p class="brand">QWEN-AUDIO-JEV · TINY</p>
+  <h1 data-zh="字幕早了还是晚了？">Captions out of sync?</h1>
+  <p data-zh="整条字幕一起移动。负数提前，正数推迟。如果偏差越来越大，需要分段调整。">Move all captions by one offset. Negative means earlier, positive means later. A growing delay needs separate edits.</p>
+  <div class="choices">
+    <button id="reading" data-zh="朗读练习">Reading</button>
+    <button id="slides" data-zh="Fun-ASR 视频">Fun-ASR video</button>
+    <button id="own" data-zh="用自己的文件">Use my files</button>
+  </div>
+  <section id="inputs" class="card" hidden>
+    <h2 data-zh="只在本机处理">On your device</h2>
+    <label><b data-zh="字幕或转写 · UTF-8，最多 1 MiB">Captions or transcript · UTF-8, up to 1 MiB</b><input id="trackFile" type="file" accept=".srt,.vtt,.json"></label>
+    <p data-zh="选择编号 SRT、普通 WebVTT 或带时间的 Whisper、Transformers、whisper.cpp、FunASR JSON。仅支持纯文本，合并连续空白，不保留样式和字幕编号。">Use numbered SRT, plain WebVTT or timed Whisper, Transformers, whisper.cpp or FunASR JSON. Plain text only. Whitespace is folded, styles and cue IDs are not preserved.</p>
+    <label><b data-zh="音频或视频 · 可选">Audio or video · optional</b><input id="mediaFile" type="file" accept=".mp4,.webm,.mp3,.m4a,.wav"></label>
+    <label><b data-zh="Jev-Tiny 人声概率 vad.json · 可选">Jev-Tiny speech probabilities (vad.json) · optional</b><input id="vadFile" type="file" accept=".json"></label>
+    <p data-zh="仅对比人声时需要同一条单声道 16 kHz PCM16 WAV（最多 20 MiB）和对应的预测（最多 4 MiB）。">Speech comparison needs the same mono 16 kHz PCM16 WAV (up to 20 MiB) and its complete predictions (up to 4 MiB).</p>
+    <a href="https://github.com/QwenAudio/Qwen-Audio-Jev/blob/67abaa4eee8919768946a6b9e80a854bb2c9b6c8/docs/speech-regions.md#find-speech-in-your-own-wav" data-href-zh="https://github.com/QwenAudio/Qwen-Audio-Jev/blob/67abaa4eee8919768946a6b9e80a854bb2c9b6c8/docs/speech-regions.md#中文指南" data-zh="怎样生成 vad.json？">How to generate vad.json</a>
+    <div class="row">
+      <button class="primary" id="apply" data-zh="载入文件">Load files</button>
+      <button id="clear" data-zh="清除文件">Clear files</button>
+    </div>
+    <p role="alert" id="error"></p>
+  </section>
+  <section id="desk" class="card">
+    <p id="prompt"></p>
+    <video id="viewer" controls playsinline preload="metadata" hidden></video>
+    <div id="line" dir="auto"></div>
+    <audio id="sound" controls preload="metadata" src="../speech-regions/demo.wav"></audio>
+    <div class="legend">
+      <span id="speech" data-zh="Tiny 人声概率">Tiny speech probability</span>
+      <span data-zh="原始字幕">Original</span>
+      <span data-zh="调整后">Shifted</span>
+    </div>
+    <div class="chart"><canvas id="bars" role="img" aria-describedby="report" aria-label="Caption timing" data-aria-zh="字幕时间"></canvas><i id="playhead" hidden></i></div>
+    <div id="axis"><output id="clock"></output><span id="limit"></span></div>
+    <div class="adjust">
+      <button id="earlier" data-zh="提前 100 ms">−100 ms</button>
+      <label><span class="sr" data-zh="整体偏移量（毫秒）">Offset in milliseconds</span>
+        <input id="delay" type="number" step="1" value="0" autocomplete="off"> ms</label>
+      <button id="later" data-zh="推迟 100 ms">+100 ms</button>
+    </div>
+    <div class="row">
+      <button id="solution" class="primary"></button>
+      <button id="reset" data-zh="回到原始时间">Reset to original</button>
+    </div>
+    <div id="seek">
+      <label><span data-zh="选择字幕">Cue</span> <input type="number" min="1" step="1" value="1" id="cue" autocomplete="off"></label>
+      <button id="jump" data-zh="定位到本句">Go to cue</button>
+      <button id="pin" data-zh="将本句开头对准播放位置">Align start to playhead</button>
+    </div>
+    <p id="report" role="status"></p>
+    <p id="compare"></p>
+    <label class="mode" id="trimRow" hidden><input type="checkbox" id="trim" autocomplete="off"><span data-zh="允许裁短越界字幕并移除完全在范围外的句子">Allow trimming and removal of out-of-range cues</span></label>
+    <label class="mode"><input type="checkbox" id="words" autocomplete="off"><span data-zh="在预览和下载中保留字幕原文">Include words in preview and downloads</span></label>
+    <p id="warning" role="alert"></p>
+    <div class="links">
+      <a id="save-srt" download data-zh="下载 SRT">Download SRT</a>
+      <a id="save-vtt" download data-zh="下载 WebVTT">Download WebVTT</a>
+      <a id="raw" download></a>
+    </div>
+  </section>
+  <noscript>Enable JavaScript to shift captions. Download the ZIP for the example tracks.</noscript>
+  <section class="card">
+    <h2 data-zh="怎样核对时间？">How to check the timing</h2>
+    <p data-zh="暂停在一句话开始的位置，选中对应字幕，点“将本句开头对准播放位置”。再检查开头、中间和结尾。比较人声时，图中使用每 160 毫秒的预测。概率达到 0.5 的部分算作人声，停顿和背景声都可能影响结果。">Pause where a line begins. Select its cue number and choose Align start to playhead. Check the beginning, middle and end. Speech comparison uses 160 ms steps with a threshold of 0.5. Pauses and noise can affect the estimate.</p>
+    <p data-zh="勾选保留原文后才会导出自己的文字。不上传文件，不写回原文件。每次换文件后重新载入。浏览器需要支持相应的媒体编码。">Words from your files are opt-in. Nothing is uploaded or written back to the original. Reload after changing files. Playback depends on browser codec support.</p>
+    <p id="offline"><a href="jev-caption-checker.zip" download data-zh="下载离线校准工具和练习文件">Get the offline editor and practice files</a></p>
+    <p><a href="fun-asr-captions.zip" id="live" download data-zh="下载 Fun-ASR 投屏排练包，含八秒预览">Get the Fun-ASR projection kit with an eight-second preview</a></p>
+    <div class="links">
+      <a href="https://github.com/QwenAudio/Fun-ASR/blob/main/docs/realtime_demo_en.md#show-captions-on-a-second-screen" data-href-zh="https://github.com/QwenAudio/Fun-ASR/blob/main/docs/realtime_demo.md#投屏或用-obs-显示字幕" data-zh="在 OBS 中演示">Rehearse with OBS</a>
+      <a href="https://www.funasr.com/en/blog/generate-subtitles-srt-vtt-from-audio-video.html" data-href-zh="https://www.funasr.com/blog/generate-subtitles-srt-vtt-from-audio-video.html" data-zh="字幕时间排查">Subtitle timing guide</a>
+      <a href="https://github.com/QwenAudio/Qwen-Audio-Jev">Qwen-Audio-Jev ↗</a>
+    </div>
+  </section>
+</main>
+<footer>
+  <p data-zh="Nolan Fout 的同一句朗读播放两遍，前置 0.5 秒静音，中间间隔 2 秒。标签标记剪辑位置。视频采用 Fun-ASR 的预设字幕，无声。">A reading by Nolan Fout plays twice with 0.5 s of leading silence and a 2 s pause. Labels mark edits. The silent video uses preset Fun-ASR captions.</p>
+  <a href="https://www.openslr.org/12/">LibriSpeech 6930-75918-0000</a> · Vassil Panayotov, Guoguo Chen, Daniel Povey &amp; Sanjeev Khudanpur · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://github.com/QwenAudio/Fun-ASR/blob/80eb1e62a46102e7306779211907c82fdcc0db68/client_mic.html">Fun-ASR · Apache 2.0</a>
+</footer>
+</body>
+</html>

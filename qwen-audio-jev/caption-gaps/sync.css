@@ -1,0 +1,42 @@
+.choices,.adjust,#seek { display:flex; align-items:center; gap:9px; flex-wrap:wrap }
+.choices { margin:18px 0 }
+.choices #own { margin-left:auto; border-color:#4447a5; font-weight:650 }
+.card { margin-top:14px }
+#prompt { margin:0 0 14px; color:#202454; font-weight:600 }
+#inputs .row { margin-top:18px }
+#inputs p, #inputs a, footer { font-size:14px }
+#viewer { margin:0; max-height:36vh; border-radius:13px 13px 0 0 }
+#line { background:#122e3b; color:#fff; font-size:clamp(18px,3vw,24px); font-weight:600;
+  min-height:68px; padding:14px 18px; display:grid; place-items:center; text-align:center;
+  border-radius:12px; line-height:1.4; overflow-wrap:anywhere; max-height:190px; overflow:auto; white-space:pre-line }
+#viewer:not([hidden]) + #line { border-radius:0 0 13px 13px }
+#line:empty::before { content:'· · ·'; color:#93bfc5 }
+.legend span:nth-child(2)::before { background:#9da5c5 }
+.legend span:nth-child(3)::before { background:#06836f }
+.chart { border-radius:7px; background:#eff2fa; position:relative; overflow:hidden }
+#bars { width:100%; height:94px; background:none; display:block }
+#playhead { position:absolute; top:0; bottom:0; width:2px; background:#a54300 }
+#axis, #report, #compare, #clock { font-variant-numeric:tabular-nums }
+#axis { padding-top:4px }
+#report { padding:11px 14px; background:#e5f6f2; color:#0e5348; border-radius:10px }
+#report.warn { background:#fff2cf; color:#603810 }
+input[type=number] { width:8em; max-width:100%; border:1px solid #b7bfd8; border-radius:9px; color:#181e48;
+  font:600 18px/1.4 ui-monospace,monospace; padding:8px; text-align:center; font-variant-numeric:tabular-nums }
+#cue { width:5em; font-size:16px }
+.adjust { justify-content:center; background:#f4f5fc; padding:12px 8px; margin:14px 0; border-radius:12px }
+.adjust button { font-weight:600 }
+.adjust label,#seek label { margin:0; display:flex; align-items:center; gap:7px }
+#seek { font-size:14px; margin:16px 0; border-block:1px solid #e2e4f0; padding:14px 0 }
+#warning { color:#962d1d }
+#compare:empty,#warning:empty { margin:0 }
+#desk .links a { font-weight:650; background:#edeeff; padding:8px 14px; border-radius:10px }
+.sr { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden }
+@media (max-width:580px) {
+  button { padding:8px 10px; font-size:14px }
+  .choices #own { margin-left:0 }
+  .choices { gap:7px }
+  .adjust { gap:7px; padding-inline:5px }
+  .adjust label { order:-1; width:100%; justify-content:center }
+  #desk .links a { padding:7px 10px }
+  #bars { height:76px }
+}
