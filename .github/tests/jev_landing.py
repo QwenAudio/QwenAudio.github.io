@@ -102,8 +102,19 @@ PROBE = """<!doctype html><meta charset="utf-8">
       await wait(() => ready(path, '') && doc().querySelectorAll('.clip .pick').length === 3,
                  'Missing quality players');
       assert(doc().documentElement.lang === (lang === 'en' ? 'en' : 'zh-CN'), 'Wrong language');
-      assert(doc().querySelector('#result').hidden, 'Premature score reveal');
+      const limit = doc().querySelector('#replay-count');
+      const chapters = doc().querySelector('#chapters a[download]');
+      const guide = doc().querySelector('#chapter-guide');
+      assert(chapters && chapters.getAttribute('href') === 'jev-audio-chapters.zip', 'Missing chapter pack');
+      assert(guide.getAttribute('href').endsWith(lang === 'zh'
+        ? '#没有字幕时按秒复听' : '#review-a-recording-without-subtitles'), 'Missing guide for this language');
+      assert(limit && doc().querySelector('#result').hidden && !limit.offsetWidth, 'Premature replay order');
       doc().querySelectorAll('.pick')[0].click();
+      const order = () => doc().querySelector('#order').textContent;
+      assert(order() === 'B → C → A', 'Unexpected listening order');
+      limit.value = '2';
+      limit.dispatchEvent(new Event('change'));
+      assert(order() === 'B → C', 'Unexpected six-second order');
       const scores = () => [...doc().querySelectorAll('.score')].map(el => el.innerText.trim());
       assert(!doc().querySelector('#result').hidden && scores().join() === '4.50,2.12,3.77',
              'Unexpected quality scores');
@@ -111,6 +122,8 @@ PROBE = """<!doctype html><meta charset="utf-8">
       doc().querySelector('[data-lang=' + (lang === 'en' ? 'zh' : 'en') + ']').click();
       assert(doc().querySelector('#result').innerText.includes('A') &&
              doc().querySelector('.clip').classList.contains('chosen'), 'Lost selection');
+      assert(order() === 'B → C' && guide.getAttribute('href').endsWith(lang === 'en'
+        ? '#没有字幕时按秒复听' : '#review-a-recording-without-subtitles'), 'Language change lost replay settings');
       assert(doc().documentElement.scrollWidth <= width, 'Quality page overflows');
       doc().querySelector('#reset').click();
       assert(doc().querySelector('#result').hidden && !doc().querySelector('.chosen'),
@@ -146,6 +159,7 @@ class ProbeHandler(SimpleHTTPRequestHandler):
 
 def verify_quality_files(root):
     """Compare the players and saved scores with the actual downloadable recording."""
+    import hashlib
     import io
     import json
     import wave
@@ -171,6 +185,27 @@ def verify_quality_files(root):
                     assert clip.getparams()[:4] == (1, 2, 16000, 48000)
                     assert clip.readframes(48000) == audio.readframes(48000)
                 assert row["end_frame"] == audio.tell()
+
+        archive = site / "jev-audio-chapters.zip"
+        assert archive.is_file(), "Missing recording chapter download"
+        assert hashlib.sha256(archive.read_bytes()).hexdigest() == (
+            "c0a6fde6004908417866dbb612b4bc68c3707b296872211f3367f3fbbcea47b3"
+        )
+        with zipfile.ZipFile(archive) as chapters:
+            assert chapters.testzip() is None
+            assert chapters.read("chapter-clips/demo.wav") == bundle.read("clips/demo.wav")
+            assert chapters.read("chapter-clips/SOURCE.txt") == bundle.read("clips/SOURCE.txt")
+            assert chapters.read("windows/quality.vtt") == bundle.read("clips-review/quality.vtt")
+            assert chapters.read("rated.mka").startswith(bytes.fromhex("1a45dfa3"))
+            assert b"--window-seconds" in chapters.read("examples/review_transcript.py")
+            assert b"CC BY 4.0" in chapters.read("chapter-clips/SOURCE.txt")
+            assert chapters.read("LICENSE") and chapters.read("windows/player.html")
+            expected = [";FFMETADATA1"]
+            for row in rows:
+                title = f'Clip {row["index"]} | {row["quality"]:.2f}/5 | Replay {row["rank"]}'
+                expected.extend(("[CHAPTER]", "TIMEBASE=1/16000", f'START={row["start_frame"]}',
+                                 f'END={row["end_frame"]}', "title=" + title))
+            assert chapters.read("windows/quality.ffmeta").decode().splitlines() == expected
 
 
 def main():
@@ -203,7 +238,7 @@ def main():
                         finally:
                             proc.terminate()
                 assert report == "passed", f"{width}px: {report}"
-                print(f"{width}px: bilingual live demo, listening lab, workbench, quality replay and saved links passed")
+                print(f"{width}px: bilingual live demo, listening lab, workbench, ranked chapters, quality replay and saved links passed")
         finally:
             server.shutdown()
 

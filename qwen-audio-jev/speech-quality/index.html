@@ -50,9 +50,38 @@
         </div>
         <button id="reset" data-en="Try again">重新选择</button>
       </div>
+      <div class="sequence">
+        <label>
+          <span data-en="Listen for">复听时长</span>
+          <select id="replay-count">
+            <option value="1" data-en="3 seconds">3 秒</option>
+            <option value="2" data-en="6 seconds">6 秒</option>
+            <option value="3" selected data-en="9 seconds">9 秒</option>
+          </select>
+        </label>
+        <div aria-live="polite" aria-atomic="true">
+          <span id="progress"></span>
+          <strong id="order"></strong>
+        </div>
+        <button type="button" id="replay"></button>
+      </div>
     </div>
   </section>
   <p class="note" data-en="These saved CPU scores range from 1 (very poor) to 5 (excellent). Tiny heard only the audio. Even a clear recording can have an incorrect transcript. Your pick stays on this page.">这里展示的是 CPU 预先算出的音质分，1 分最差，5 分最好。Tiny 只听音频，清晰的录音也可能被转写错。你的选择只留在本页。</p>
+  <section class="practice" id="chapters">
+    <h2 data-en="Find the hardest part to hear, even without subtitles">没有字幕，怎样找到最听不清的几秒？</h2>
+    <p data-en="Tiny rated three seconds at a time. The chapters follow the recording. Replay 1 marks the lowest score. Pick a clip above to listen in score order.">Tiny 每三秒评一次音质。章节按录音时间排列，Replay 1 标出分数最低的一段。在上方选出一段后，可以按分数从低到高连续复听。</p>
+    <div class="links">
+      <a class="primary" download="jev-audio-chapters.zip" href="jev-audio-chapters.zip" data-en="Chapter ZIP ↓ 603.5 KiB">下载章节包 ↓  ZIP · 603.5 KiB</a>
+      <a id="chapter-guide" href="https://github.com/QwenAudio/Qwen-Audio-Jev/blob/997bdebd9ffb8e24bcc3f0fb1cf4cddb0e97dfaa/docs/transcript-review.md#没有字幕时按秒复听" data-href-en="https://github.com/QwenAudio/Qwen-Audio-Jev/blob/997bdebd9ffb8e24bcc3f0fb1cf4cddb0e97dfaa/docs/transcript-review.md#review-a-recording-without-subtitles" data-en="Rate my WAV on CPU →">用 CPU 给自己的 WAV 评分 →</a>
+    </div>
+    <p class="how" data-en="Unzip and open rated.mka in a player that lists Matroska chapters. Or open windows/player.html and choose chapter-clips/demo.wav. The sample uses saved ratings and needs no model.">解压后，用支持 Matroska 章节的播放器打开 rated.mka。也可打开 windows/player.html，选择 chapter-clips/demo.wav。示例使用保存的评分，无需安装模型。</p>
+    <details>
+      <summary data-en="How do I add chapters with FFmpeg?">怎样用 FFmpeg 加入章节？</summary>
+      <p data-en="From the extracted folder, run this command with FFmpeg installed. Open the new file and compare the chapter times with rated.mka. These ratings belong to the sample WAV only.">安装 FFmpeg 后，在解压目录中执行下方命令。打开新文件，与 rated.mka 对照章节时间。这里的评分只对应示例 WAV。</p>
+      <pre class="snippet" dir="ltr"><code>ffmpeg -n -i chapter-clips/demo.wav -f ffmetadata -i windows/quality.ffmeta -map 0:a:0 -map_chapters 1 -c:a copy replay.mka</code></pre>
+    </details>
+  </section>
   <section class="practice">
     <div class="practice-head">
       <div>
@@ -74,7 +103,7 @@
     <p data-en="The ZIP includes the audio, six transcripts, ratings and credits. Text describes edits. No speech recognizer ran.">压缩包内含音频、六种时间标注文件、评分和来源。文字说明录音的处理方式，未运行语音识别。</p>
     <div class="links">
       <a class="primary" download="speech-quality.zip" href="speech-quality.zip" data-en="Download files ↓  ZIP · 247 KiB">下载示例 ↓  ZIP · 247 KiB</a>
-      <a href="https://github.com/QwenAudio/Qwen-Audio-Jev/blob/52da3bd4c78a732b5d9aae123f56311e407e8fe3/docs/transcript-review.md#中文指南" data-href-en="https://github.com/QwenAudio/Qwen-Audio-Jev/blob/52da3bd4c78a732b5d9aae123f56311e407e8fe3/docs/transcript-review.md" data-en="Score your own recording →">给自己的录音打分 →</a>
+      <a href="https://github.com/QwenAudio/Qwen-Audio-Jev/blob/997bdebd9ffb8e24bcc3f0fb1cf4cddb0e97dfaa/docs/transcript-review.md#中文指南" data-href-en="https://github.com/QwenAudio/Qwen-Audio-Jev/blob/997bdebd9ffb8e24bcc3f0fb1cf4cddb0e97dfaa/docs/transcript-review.md" data-en="Use an existing transcript →">用已有字幕定位 →</a>
     </div>
   </section>
 </main>
