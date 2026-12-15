@@ -2,7 +2,7 @@
 
 function openRequestExamples() {
   if (location.hash === '#full-clip-demos' || location.hash === '#streaming') {
-    location.replace('request-examples.html' + location.hash);
+    location.replace('request-examples.html?lang=' + window.JevUI.text('zh', 'en') + location.hash);
   }
 }
 openRequestExamples();

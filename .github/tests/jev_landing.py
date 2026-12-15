@@ -29,8 +29,9 @@ PROBE = """<!doctype html><meta charset="utf-8">
     }
     throw Error(message + ' at ' + frame.contentWindow.location.href);
   };
+  const localized = () => doc().querySelector('button[data-lang][aria-pressed="true"]');
   const ready = (path, hash) => doc().readyState !== 'loading' &&
-    doc().location.pathname === path && doc().location.hash === hash;
+    doc().location.pathname === path && doc().location.hash === hash && localized();
   const target = element => element.getBoundingClientRect().top;
   const workbenchReady = hash => ready(workbench, hash) && doc().querySelector(hash);
   let previousTop;
@@ -49,14 +50,24 @@ PROBE = """<!doctype html><meta charset="utf-8">
       previousTop = top;
     }
     assert(frame.contentWindow.innerWidth === width, 'Incorrect viewport width');
-    const initialLanguage = width === 390 ? 'zh-CN' : 'en';
-    assert(doc().documentElement.lang === initialLanguage, 'Fresh visitor language should be ' + initialLanguage);
+    const checkLocale = (lang, label) => {
+      assert(doc().documentElement.lang === (lang === 'en' ? 'en' : 'zh-CN'), 'Expected language ' + lang);
+      assert(doc().querySelector('button[data-lang="' + lang + '"][aria-pressed="true"]'), 'Wrong active button');
+      const paper = doc().querySelector('header a.paper');
+      assert(paper && paper.textContent === label, 'Unexpected report label for ' + lang);
+      assert(paper.href === 'https://arxiv.org/abs/2610.21614', 'Incorrect technical report destination');
+      for (const study of ['confidence', 'banking-calls', 'speech-commands', 'fleurs', 'listener-votes', 'speech-quality']) {
+        assert(doc().querySelector('a[href="' + study + '/?lang=' + lang + '"]'), 'Missing ' + lang + ' link for ' + study);
+      }
+    };
+    checkLocale('en', 'Read paper');
     const hero = doc().querySelector('.hero .actions');
     const links = [...hero.querySelectorAll('a')];
     const live = links.find(a => a.href === 'https://huggingface.co/spaces/FunAudioLLM/qwen-audio-jev');
     assert(live && links.some(a => a.getAttribute('href') === '#library'), 'Missing hero destination');
     for (const [language, label] of [['zh', '用自己的音频体验 Jev 或 Tiny'], ['en', 'Try Jev or Tiny with your audio'], ['zh', '用自己的音频体验 Jev 或 Tiny']]) {
       doc().querySelector('button[data-lang="' + language + '"]').click();
+      checkLocale(language, language === 'en' ? 'Read paper' : '技术报告');
       assert(live.innerText.trim() === label, 'Unexpected live demo label for ' + language);
       const boxes = links.map(a => a.getBoundingClientRect());
       for (const [index, box] of boxes.entries()) {
@@ -67,23 +78,40 @@ PROBE = """<!doctype html><meta charset="utf-8">
                  box.bottom <= other.top + 1 || other.bottom <= box.top + 1, 'Overlapping hero links');
       }
     }
-    const labLink = doc().querySelector('#library a[href="request-examples.html#full-clip-demos"]');
+    const openHome = async query => {
+      const previous = doc();
+      frame.src = home + query;
+      await wait(() => doc() !== previous && ready(home, ''),
+                 'Homepage did not initialize for ' + query);
+    };
+    await openHome('');
+    checkLocale('zh', '技术报告');
+    doc().querySelector('button[data-lang="en"]').click();
+    await openHome('?lang=zh');
+    checkLocale('zh', '技术报告');
+    await openHome('');
+    checkLocale('en', 'Read paper');
+    doc().querySelector('button[data-lang="zh"]').click();
+    const labLink = doc().querySelector('#library a[href="request-examples.html?lang=zh#full-clip-demos"]');
     assert(labLink, 'No workbench link in listening lab');
     labLink.click();
     await wait(() => workbenchReady('#full-clip-demos') &&
       doc().querySelector('#full-clip-demos .workbench audio'), 'Workbench did not open from the lab');
+    assert(doc().documentElement.lang === 'zh-CN', 'Workbench lost Chinese');
+    assert(doc().querySelector('a[href="./?lang=zh#library"]'), 'Workbench return link lost Chinese');
     for (const hash of ['#full-clip-demos', '#streaming']) {
       const previousDocument = doc();
-      frame.src = home + '?saved=' + hash.slice(1) + hash;
+      frame.src = home + '?lang=en&saved=' + hash.slice(1) + hash;
       await wait(() => doc() !== previousDocument && workbenchReady(hash), 'Saved link did not open the workbench ' + hash);
+      assert(doc().location.search === '?lang=en' && doc().documentElement.lang === 'en', 'Saved link lost English');
     }
-    localStorage.setItem('jev-language', 'zh');
+    assert(localStorage.getItem('jev-language') === 'zh', 'Explicit language choice lost');
     frame.src = home + '?lang=en';
     await wait(() => ready(home, '') && doc().documentElement.lang === 'en', 'Shared English URL ignored');
     const votes = doc().querySelector('a[href="listener-votes/?lang=en"]');
     assert(votes, 'Missing English listening study');
     votes.click();
-    await wait(() => doc().readyState !== 'loading' && doc().location.pathname.endsWith('/listener-votes/') && doc().querySelector('#clip-a details'),
+    await wait(() => doc().readyState !== 'loading' && doc().location.pathname.endsWith('/listener-votes/') && localized() && doc().querySelector('#clip-a details'),
                'Listener study did not open');
     const panel = doc().querySelector('#clip-a details');
     assert(!panel.open, 'Study should start with the votes hidden');
