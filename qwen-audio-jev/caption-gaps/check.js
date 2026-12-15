@@ -144,6 +144,10 @@
   }
 
   const errors = {
+    asr: () => text('请使用一份带时间戳的 UTF-8 转写 JSON。Tiny 的 vad.json 请放在第 3 项。','Choose one UTF-8 timed ASR result. Use the third field for Tiny vad.json.'),
+    duplicate: () => text('JSON 有重复字段，请核对原始导出。','Duplicate JSON fields. Check the original export.'),
+    asrtime: () => text('请核对起止时间。Whisper 和 Transformers 用秒，whisper.cpp 和 FunASR 用整数毫秒。','Check start and end times. Whisper and Transformers use seconds. whisper.cpp and FunASR use whole milliseconds.'),
+    markup: () => text('请先移除样式、控制字符或时间箭头。取消勾选仍可下载时间轨。','Remove markup, controls or timing arrows. Uncheck the box to download times only.'),
     choose: () => text('请先选择媒体文件和字幕。','Choose local media and captions first.'),
     media: () => text('浏览器无法确定媒体时长。请换用能在本机播放的文件。','Cannot read a finite duration. Choose a file this browser can play.'),
     size: () => text('文件过大，请按上方限制选择短录音和对应文件。','Check the file size limits above. Use a shorter matching set.'),
@@ -228,11 +232,102 @@
     resetSettings();
     invalidate();
     fields.forEach(field => { field.value = ''; });
+    pending = prepare();
     get('remove-vad').hidden = true;
     changeSource(example());
     get('toggle').focus();
   }
   for (const field of fields) field.onchange = invalidate;
+  const sample = {sentence_info:[
+    {start:0, end:3000, text:'Original reading'},
+    {start:6000, end:9000, text:'Same reading with less noise'}
+  ]};
+  download('sample-json','application/json',JSON.stringify(sample,null,2)+'\n');
+  const transcript = window.CaptionTranscript;
+  const include = get('include-text');
+  const names = {funasr:'FunASR', whisper:'Whisper', whisper_cpp:'whisper.cpp', transformers:'Transformers'};
+  const choices = ['srt','vtt'];
+  let selected, converted, problem, request = 0;
+  const describeConversion = () => {
+    get('asr-error').textContent = problem ? errors[problem]() : '';
+    if (!converted) return;
+    const {format, cues, skipped} = converted;
+    get('asr-status').textContent = names[format]+' · '+text('已保留 '+cues.length+' 条 · 已跳过 '+skipped+' 条',
+      cues.length+' cues · '+skipped+' skipped');
+    get('asr-info').textContent = include.checked ?
+      text('字幕将包含原文，连续空白合并。请先核对再分享。','Downloads include words with spaces normalized. Check before sharing.') :
+      text('只导出编号和时间，跳过空白及取整后时长为零的条目。','Cue numbers and times only. Blank or zero-length cues after rounding are skipped.');
+  };
+
+  function dropTracks() {
+    for (const ext of choices) {
+      const a = get('asr-'+ext);
+      if (a.hasAttribute('href')) URL.revokeObjectURL(a.href);
+      a.removeAttribute('href');
+      a.removeAttribute('download');
+      a.textContent = '';
+    }
+  }
+  function writeTracks() {
+    dropTracks();
+    problem = null;
+    if (converted) {
+      try {
+        const contents = transcript.render(converted,include.checked);
+        for (const ext of choices) {
+          const a = get('asr-'+ext);
+          const type = ext === 'srt' ? 'application/x-subrip' : 'text/vtt';
+          a.textContent = a.download = (include.checked ? 'captions.' : 'timing.')+ext;
+          a.href = URL.createObjectURL(new Blob([contents[ext]],{type:type+';charset=utf-8'}));
+        }
+      } catch (e) {
+        dropTracks();
+        problem = e.message === 'markup' ? 'markup' : 'read';
+      }
+    }
+    describeConversion();
+  }
+  async function decode(file, name) {
+    const bytes = await file.arrayBuffer();
+    try { return new TextDecoder('utf-8',{fatal:true}).decode(bytes); }
+    catch { throw new Error(name); }
+  }
+  async function prepare(useSample=false) {
+    const id = ++request;
+    converted = problem = null;
+    include.checked = false;
+    get('conversion').hidden = true;
+    get('sample-info').hidden = !useSample;
+    get('try-json').hidden = Boolean(get('srt').files.length);
+    dropTracks();
+    describeConversion();
+    selected = useSample ? new File([JSON.stringify(sample)],'missing.json') : get('srt').files[0];
+    if (!selected || !/\.json$/i.test(selected.name)) return;
+    try {
+      if (selected.size > 1048576) throw new Error('size');
+      const raw = await decode(selected,'asr');
+      if (id !== request) return;
+      converted = transcript.parse(raw);
+      get('conversion').hidden = false;
+      writeTracks();
+    } catch (e) {
+      if (id !== request) return;
+      problem = Object.hasOwn(errors,e.message) ? e.message : 'read';
+      describeConversion();
+    }
+  }
+  let pending;
+  get('srt').onchange = () => { invalidate(); pending = prepare(); };
+  get('try-json').onclick = () => { invalidate(); pending = prepare(true); };
+  include.onchange = writeTracks;
+  document.addEventListener('jev-language',describeConversion);
+  function openFiles() {
+    get('local').open = true;
+    get('local').scrollIntoView({block:'start'});
+  }
+  get('open-files').onclick = openFiles;
+  window.addEventListener('hashchange',() => { if (location.hash === '#local') openFiles(); });
+
   get('remove-vad').onclick = () => { get('vad').value = ''; invalidate(); };
   get('clear').onclick = get('restore').onclick = restore;
   get('apply').onclick = async () => {
@@ -241,18 +336,18 @@
     const chosen = fields.map(f => f.files[0]);
     get('apply').disabled = true;
     try {
-      const [media, predictions, subtitles] = chosen;
+      const [media, predictions] = chosen;
+      const subtitles = selected;
       if (!media || !subtitles) throw new Error('choose');
       if (subtitles.size > 1048576 || (predictions &&
           (media.size > 20*1048576 || predictions.size > 4*1048576))) throw new Error('size');
-      const decode = async (file, name) => {
-        const bytes = await file.arrayBuffer();
-        try { return new TextDecoder('utf-8',{fatal:true}).decode(bytes); }
-        catch { throw new Error(name); }
-      };
-      const raw = await decode(subtitles,'srt');
+      const json = /\.json$/i.test(subtitles.name);
+      if (json) await pending;
       if (token !== generation) return;
-      const format = /\.vtt$/i.test(subtitles.name) ? 'vtt' : 'srt';
+      if (json && !converted) return;
+      const raw = json ? null : await decode(subtitles,'srt');
+      if (token !== generation) return;
+      const format = json ? converted.format : /\.vtt$/i.test(subtitles.name) ? 'vtt' : 'srt';
       let next;
       if (predictions) {
         const count = files.samples(await media.arrayBuffer());
@@ -263,7 +358,11 @@
         next = await metadata(media);
       }
       if (token !== generation) return;
-      const cues = files.captions(raw, next.count, format, next.units/1000);
+      const units = next.units/1000;
+      const cues = json ? converted.cues.map(({start,end}) => {
+        if (end > Math.ceil(next.count/units)) throw new Error('clock');
+        return [Math.min(start*units,next.count), Math.min(end*units,next.count)];
+      }) : files.captions(raw, next.count, format, units);
       changeSource({...next, cues, format}, media);
       get('local').open = false;
       get('restore').focus();
@@ -283,5 +382,7 @@
   input = example();
   document.body.classList.add('interactive');
   get('toggle').hidden = false;
+  pending = prepare();
   update();
+  if (location.hash === '#local') openFiles();
 })();

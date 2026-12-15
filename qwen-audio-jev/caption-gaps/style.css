@@ -53,8 +53,18 @@ label,input[type=file] { display:block; margin:12px 0 }
 input[type=file] { width:100%; margin-top:5px }
 input { accent-color:#4448b5 }
 .links { margin-top:12px }
-#error { color:#972d1c }
-#error:empty { margin:0 }
+#error,#asr-error { color:#972d1c }
+#error:empty,#asr-error:empty { margin:0 }
+#open-files { display:inline-block; margin-top:12px; font-weight:650 }
+body:not(.interactive) #open-files { display:none }
+#local { scroll-margin:12px }
+#local summary { font-size:18px; line-height:1.35 }
+#local #conversion { margin:15px 0; padding:16px; background:#edf6f4; border-radius:12px }
+#asr-status { color:#125547 }
+#conversion p { font-size:14px }
+#conversion .links a { font-weight:650; background:white; padding:6px 12px; border-radius:10px }
+#conversion .links { gap:8px }
+#sample-json { font-size:14px }
 footer { margin:22px 0 40px }
 @media (max-width:520px) {
   header { font-size:14px; margin:13px 0 16px }

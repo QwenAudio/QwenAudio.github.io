@@ -5,11 +5,12 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; media-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Find missing captions · Qwen-Audio-Jev</title>
-  <meta name="description" content="Hear a line missing from subtitles. Check SRT or WebVTT timing on local media, optionally compare Jev-Tiny speech activity and download a WebVTT review track.">
+  <meta name="description" content="Convert Whisper, Transformers, whisper.cpp or FunASR JSON to SRT and WebVTT on your device. Listen for gaps and compare Jev-Tiny speech activity.">
   <link rel="stylesheet" href="style.css">
   <script defer src="../language.js"></script>
   <script defer src="demo.js"></script>
   <script defer src="files.js"></script>
+  <script defer src="transcript.js"></script>
   <script defer src="check.js"></script>
 </head>
 <body>
@@ -22,6 +23,7 @@
 <main>
   <p class="brand">QWEN-AUDIO-JEV · TINY</p>
   <h1 data-zh="字幕漏了哪一句？">Did the captions miss a line?</h1>
+  <a id="open-files" href="#local" data-zh="转写 JSON 转字幕 · 检查本机文件 ↓">Convert ASR JSON or check local files ↓</a>
   <p id="intro" data-zh="同一句朗读两遍，字幕只标了第一遍。先听标出的片段，再给第二遍加上标签，看看结果怎么变。">The same line plays twice. Only the first reading has a caption. Play the flagged passage, then add a label for the second reading.</p>
   <section class="card" aria-label="Caption coverage" data-aria-zh="字幕覆盖范围">
     <div class="row">
@@ -58,27 +60,43 @@
     <noscript>Play the WAV here. The ZIP includes the SRT files and review times. Enable JavaScript to compare them interactively.</noscript>
   </section>
   <details id="local" class="card">
-    <summary data-zh="用自己的音频或视频检查字幕">Check captions on my audio or video</summary>
-    <p data-zh="选一份本机音视频和同一时间轴的字幕，即可复听无字幕的时间段。无需模型，无需上传。">Choose local media and captions on the same timeline to hear gaps. No model or upload required.</p>
-    <label><b data-zh="1. 音频或视频">1. Audio or video</b><input id="wav" type="file" accept=".wav,.mp3,.m4a,.mp4,.webm"></label>
-    <p data-zh="用浏览器能播放的 WAV、MP3、M4A、MP4 或 WebM。只检查时间时，播放器从本地读取媒体。">Use a WAV, MP3, M4A, MP4 or WebM your browser plays. Timing uses the duration reported by the player.</p>
-    <label><b data-zh="2. 普通 UTF-8 SRT 或 WebVTT，最多 1 MiB">2. Plain UTF-8 SRT or WebVTT, up to 1 MiB</b><input id="srt" type="file" accept=".srt,.vtt"></label>
-    <p data-zh="SRT 需要序号。WebVTT 以 WEBVTT 和空行开头。请去掉样式、时间偏移和定位参数。">Number the cues in SRT. Start a .vtt file with WEBVTT and a blank line. Omit styling, time offsets and cue settings.</p>
+    <summary data-zh="转换 JSON 或用自己的音频或视频检查字幕">Convert JSON or check captions on my audio or video</summary>
+    <p data-zh="转写 JSON 单独就能导出字幕。想复听空档，再选音频或视频。文件只在本机处理。">Convert JSON with just the transcript. Add audio or video to listen for gaps. Files stay on your device.</p>
+    <label><b data-zh="1. 转写 JSON、SRT 或 WebVTT，最多 1 MiB">1. Transcript JSON, SRT or WebVTT, up to 1 MiB</b><input id="srt" type="file" accept=".srt,.vtt,.json"></label>
+    <p data-zh="支持 Whisper、Transformers、whisper.cpp 和 FunASR 的带时间戳 JSON，以及编号 SRT 和普通 WebVTT。文件请使用 UTF-8。">Use timed JSON from Whisper, Transformers, whisper.cpp or FunASR, numbered SRT or plain WebVTT. Choose UTF-8 files.</p>
+    <div class="row">
+      <button id="try-json" data-zh="试用 FunASR JSON 示例">Try sample FunASR JSON</button>
+      <a id="sample-json" download="missing.json" data-zh="下载示例 JSON">Sample JSON</a>
+    </div>
+    <p id="asr-error" role="alert"></p>
+    <div id="conversion" hidden>
+      <strong id="asr-status" role="status"></strong>
+      <p id="sample-info" hidden data-zh="示例从九秒练习中移除了中间一句。文字是编辑标签。用离线包的 noise/dub.webm 复听第 3 到 6 秒。">The sample omits the middle edit label of a nine-second exercise. Use noise/dub.webm from the offline ZIP to hear 3–6 s.</p>
+      <label class="mode"><input type="checkbox" id="include-text" autocomplete="off"><span data-zh="字幕中保留原文">Include transcript text in subtitles</span></label>
+      <p id="asr-info"></p>
+      <div class="links">
+        <a id="asr-srt" download="timing.srt">timing.srt</a>
+        <a id="asr-vtt" download="timing.vtt">timing.vtt</a>
+      </div>
+    </div>
+    <p><a href="https://github.com/QwenAudio/Qwen-Audio-Jev/blob/67abaa4eee8919768946a6b9e80a854bb2c9b6c8/docs/transcript-review.md#export-srt-and-webvtt-from-asr-json" data-href-zh="https://github.com/QwenAudio/Qwen-Audio-Jev/blob/67abaa4eee8919768946a6b9e80a854bb2c9b6c8/docs/transcript-review.md#将转写结果导出为字幕" data-zh="输入格式和 Python 转换命令">Input formats and Python commands</a></p>
+    <label><b data-zh="2. 复听用的音频或视频">2. Audio or video for playback</b><input id="wav" type="file" accept=".wav,.mp3,.m4a,.mp4,.webm"></label>
+    <p data-zh="使用同一时间轴、能在本机播放的 WAV、MP3、M4A、MP4 或 WebM。JSON 时间四舍五入到毫秒。">Use a matching WAV, MP3, M4A, MP4 or WebM your browser plays. JSON times round to the nearest millisecond.</p>
     <label><b data-zh="3. 可选的 Jev-Tiny 人声预测">3. Optional Jev-Tiny speech predictions</b><input id="vad" type="file" accept=".json"></label>
     <p data-zh="要对比人声范围，请使用同一份单声道 16 kHz PCM16 WAV（最多 20 MiB）及完整流式 vad.json（最多 4 MiB）。时长相同也可能选错录音。">To compare detected speech, use the same mono 16 kHz PCM16 WAV (up to 20 MiB) and its complete streaming vad.json (up to 4 MiB). Equal durations cannot confirm identity.</p>
-    <a href="https://github.com/QwenAudio/Qwen-Audio-Jev/blob/4934a20156e4eaffbd180a4dc1e1173190bf036c/docs/speech-regions.md#find-speech-in-your-own-wav" data-href-zh="https://github.com/QwenAudio/Qwen-Audio-Jev/blob/4934a20156e4eaffbd180a4dc1e1173190bf036c/docs/speech-regions.md#中文指南" data-zh="生成 vad.json 的步骤 →">How to generate vad.json →</a>
+    <a href="https://github.com/QwenAudio/Qwen-Audio-Jev/blob/67abaa4eee8919768946a6b9e80a854bb2c9b6c8/docs/speech-regions.md#find-speech-in-your-own-wav" data-href-zh="https://github.com/QwenAudio/Qwen-Audio-Jev/blob/67abaa4eee8919768946a6b9e80a854bb2c9b6c8/docs/speech-regions.md#中文指南" data-zh="生成 vad.json 的步骤 →">How to generate vad.json →</a>
     <button id="remove-vad" type="button" hidden data-zh="移除预测文件">Remove predictions</button>
     <div class="row">
       <button id="apply" class="primary" data-zh="检查并复听">Check and listen</button>
       <button id="clear" data-zh="清除所选文件">Clear files</button>
     </div>
     <p role="alert" id="error"></p>
-    <p data-zh="只用有文字和非零时长的字幕。导出文件只含时间、编号和检查设置。请妥善保管。">Only nonblank cues with positive duration count. Exports omit your words, file names and audio. Keep timing information private.</p>
+    <p data-zh="只检查有文字且时长大于零的条目。复听轨和区间报告不含原文。请妥善保管时间信息。">Only nonblank cues with positive duration count. Review tracks and gap reports omit words. Keep timings private.</p>
   </details>
   <section class="card">
     <h2 data-zh="用同一段录音复现">Try the same files locally</h2>
     <p data-zh="练习用原版 Tiny 在 CPU 上保存的 60 个概率。两份字幕只标第几遍朗读。朗读练习包使用补字幕前的默认设置。">This exercise reuses 60 Tiny predictions saved on CPU. The two subtitle files just label the readings. The practice ZIP includes the first example with default settings.</p>
-    <p id="coverage-kit"><a id="kit" download href="jev-caption-checker.zip" data-zh="下载完整离线检查器和带噪练习（ZIP）">Download the full offline checker and noise exercise (ZIP)</a></p>
+    <p id="coverage-kit"><a id="kit" download href="jev-caption-checker.zip" data-zh="下载离线检查器、JSON 转换脚本和音视频练习（ZIP）">Download the full offline checker, JSON converter and exercises (ZIP)</a></p>
     <p data-zh="解压后打开 index.html。先用 noise 目录里的 meeting.wav 和 omitted.srt，再加入同目录的 vad.json，对比 3–6 秒中有多少被检出。">Extract and open index.html. Try meeting.wav and omitted.srt from the noise folder. Add vad.json from that folder and compare how much of 3–6 seconds is flagged.</p>
     <a id="zip" download href="jev-caption-gaps.zip" data-zh="只下载朗读练习（ZIP）">Download just the reading exercise (ZIP)</a>
     <div class="links">
@@ -87,7 +105,7 @@
       <a id="first" download="partial.srt">partial.srt</a>
       <a id="both" download="both.srt">both.srt</a>
     </div>
-    <p><a id="guide" href="https://github.com/QwenAudio/Qwen-Audio-Jev/blob/4934a20156e4eaffbd180a4dc1e1173190bf036c/docs/speech-regions.md#check-for-missing-captions" data-href-zh="https://github.com/QwenAudio/Qwen-Audio-Jev/blob/4934a20156e4eaffbd180a4dc1e1173190bf036c/docs/speech-regions.md#检查字幕有没有漏句" data-zh="用 Python 检查 SRT、WebVTT 或四种 JSON →">Check SRT, WebVTT or four JSON formats with Python →</a></p>
+    <p><a id="guide" href="https://github.com/QwenAudio/Qwen-Audio-Jev/blob/67abaa4eee8919768946a6b9e80a854bb2c9b6c8/docs/speech-regions.md#check-for-missing-captions" data-href-zh="https://github.com/QwenAudio/Qwen-Audio-Jev/blob/67abaa4eee8919768946a6b9e80a854bb2c9b6c8/docs/speech-regions.md#检查字幕有没有漏句" data-zh="用 Python 检查 SRT、WebVTT 或四种 JSON →">Check SRT, WebVTT or four JSON formats with Python →</a></p>
   </section>
 </main>
 <footer>
