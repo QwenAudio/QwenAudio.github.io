@@ -196,6 +196,13 @@ PROBE = """<!doctype html><meta charset="utf-8">
       assert(!include.checked && !doc().querySelector('#asr-vtt').hasAttribute('href'), 'Old download after clear');
       assert(doc().documentElement.scrollWidth <= width, 'ASR converter overflows');
       doc().querySelector('[data-lang=' + lang + ']').click();
+      const mediaHelp = () => {
+        const help = doc().querySelector('#media-help');
+        const page = lang === 'en' ? 'realtime_demo_en.md' : 'realtime_demo.md';
+        assert(help && help.getAttribute('href').includes('/' + page + '#') &&
+          help.textContent.includes('FFmpeg'), 'Missing localized media workaround');
+      };
+      mediaHelp();
       const sync = doc().querySelector('#sync');
       assert(sync && sync.getAttribute('href') === 'sync.html?lang=' + lang, 'Missing subtitle sync');
       sync.click();
@@ -203,6 +210,7 @@ PROBE = """<!doctype html><meta charset="utf-8">
         doc().querySelector('#solution'), 'No sync exercise');
       assert(doc().documentElement.lang === (lang === 'en' ? 'en' : 'zh-CN'), 'Sync lost language');
       const byId = id => doc().getElementById(id);
+      mediaHelp();
       const shiftAPI = frame.contentWindow.CaptionShift;
       assert(shiftAPI && !byId('save-srt').hasAttribute('href'), 'Out-of-bounds export');
       byId('solution').click();
@@ -327,6 +335,9 @@ def verify_quality_files(root):
             "clips/funasr.json", "clips/transformers.json", "clips/whisper.json",
             "clips/whisper_cpp.json", "clips-review/quality.vtt", "clips-review/review.json",
         ])
+        source_id = b"6930-75918-0000"
+        assert source_id in bundle.read("clips/SOURCE.txt"), "Credit the reference WAV, not the comparison"
+        assert source_id in (site / "index.html").read_bytes()
         assert b"CC BY 4.0" in bundle.read("clips/SOURCE.txt")
         rows = json.loads(bundle.read("clips-review/review.json"))["segments"]
         assert [row["rank"] for row in rows] == [3, 1, 2]
@@ -382,6 +393,14 @@ def verify_quality_files(root):
             assert archive.read("demo.wav") == (regions / "demo.wav").read_bytes()
             assert "transcript.js" in archive.namelist(), "Missing offline ASR converter"
             assert archive.read("transcript.js") == (checker.parent / "transcript.js").read_bytes()
+            for name in ("README.md", "review_transcript.py"):
+                assert source_id in archive.read(name) and b"6930-76324-0000" not in archive.read(name)
+            for name in ("index.html", "sync.html"):
+                assert b"media_captions.py" in archive.read(name)
+            assert hashlib.sha256(archive.read("media_captions.py")).hexdigest() == (
+                "c51ba4bc2743d831efdfcb37022cd449302eb3774412992069a3e7dfab4c208c"
+            )
+            assert archive.read("noise/meeting.wav") == bundle.read("clips/demo.wav")
             assert b"def export_captions(" in archive.read("review_transcript.py")
             assert b"MIT License" in archive.read("LICENSE-Jev.txt")
             assert len(json.loads(archive.read("inputs/missing.json"))["sentence_info"]) == 2
@@ -399,11 +418,18 @@ def verify_quality_files(root):
         archive = site / "jev-audio-chapters.zip"
         assert archive.is_file(), "Missing recording chapter download"
         assert hashlib.sha256(archive.read_bytes()).hexdigest() == (
-            "c0a6fde6004908417866dbb612b4bc68c3707b296872211f3367f3fbbcea47b3"
+            "81d2fdf5aedbe3a14be04667c4ab00c26914896af359e0aea9d126d53ac7a6ec"
         )
         with zipfile.ZipFile(archive) as chapters:
             assert chapters.testzip() is None
             assert chapters.read("chapter-clips/demo.wav") == bundle.read("clips/demo.wav")
+            assert source_id in chapters.read("examples/review_transcript.py")
+            ref = chapters.read("examples/audios/noul-reference.wav")
+            assert hashlib.sha256(ref).hexdigest() == (
+                "103c3f15eb3715ebc6243d142244128a3ac39b6bfae315baa6b8dc4a8be14aa8"
+            )
+            with wave.open(io.BytesIO(ref)) as original, wave.open(str(site / "a.wav")) as first:
+                assert first.readframes(48000) == original.readframes(48000)
             assert chapters.read("chapter-clips/SOURCE.txt") == bundle.read("clips/SOURCE.txt")
             assert chapters.read("windows/quality.vtt") == bundle.read("clips-review/quality.vtt")
             assert chapters.read("rated.mka").startswith(bytes.fromhex("1a45dfa3"))
