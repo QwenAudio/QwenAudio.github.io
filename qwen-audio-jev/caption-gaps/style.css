@@ -29,7 +29,17 @@ body:not(.interactive) :is(.legend,#plot,#summary,#axis,#local,#settings,#hint,#
 #cursor { position:absolute; top:0; left:0; height:100%; width:2px; background:#171938; pointer-events:none }
 canvas { display:block; height:122px; width:100%; background:#f4f5fb; border-radius:6px }
 #axis { color:#526080; font-size:13px }
-audio { width:100%; display:block; margin:14px 0 }
+audio,video { width:100%; display:block; margin:14px 0 }
+video { max-height:56vh; background:#141526; border-radius:12px }
+[hidden], #settings [hidden] { display:none !important }
+.mode { display:flex; gap:8px; align-items:center; cursor:pointer; font-weight:600; color:#33358d }
+.mode input { margin:0; width:18px; height:18px; flex:none }
+#coverage-kit a { font-weight:650 }
+#local .row { margin-top:16px }
+#local label+p { font-size:14px }
+#remove-vad { margin:6px }
+#plot.timing { background:repeating-linear-gradient(90deg,#f4f5fb 0 1px,transparent 1px 10%) }
+#plot.timing canvas { height:58px }
 #summary { padding:10px 14px; background:#fff4d4; color:#543710; border-radius:10px; font-variant-numeric:tabular-nums }
 #summary.clear { background:#def6ee; color:#164f45 }
 #replay { max-height:225px; overflow:auto; font-variant-numeric:tabular-nums; gap:6px }

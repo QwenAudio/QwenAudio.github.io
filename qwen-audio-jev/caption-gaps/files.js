@@ -1,4 +1,4 @@
-// Local file readers for the Jev-Tiny caption check. Ranges are half-open 16 kHz sample intervals.
+// Local file readers for the Jev-Tiny caption check. Intervals are half-open. Use milliseconds for media and 16 kHz samples for Tiny.
 window.CaptionFiles = (() => {
   'use strict';
   const rate = 16000, step = 2560;
@@ -64,33 +64,56 @@ window.CaptionFiles = (() => {
     return scores;
   }
 
-  function captions(raw, count) {
+  function captions(raw, count, format='srt', unitsPerMs=16) {
+    const web = format === 'vtt';
+    const pattern = web ? /^(?:(\d{2,}):)?([0-5]\d):([0-5]\d)\.(\d{3})$/ :
+                          /^(\d{2,}):([0-5]\d):([0-5]\d),(\d{3})$/;
     function time(s) {
-      const m = /^(\d{2,}):([0-5]\d):([0-5]\d),(\d{3})$/.exec(s);
+      const m = pattern.exec(s);
       expect(m, 'srt');
-      return ((Number(m[1])*60 + Number(m[2]))*60 + Number(m[3]))*1000 + Number(m[4]);
+      return ((Number(m[1] || 0)*60 + Number(m[2]))*60 + Number(m[3]))*1000 + Number(m[4]);
     }
     expect(!raw.includes('\0'), 'srt');
-    const linesOnly = raw.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
-    let start = 0, end = linesOnly.length;
-    while (linesOnly[start] === '\n') start++;
-    while (end > start && linesOnly[end-1] === '\n') end--;
-    const content = linesOnly.slice(start, end);
-    if (!content.trim()) return [];
+    const lines = raw.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+    let start = 0, end = lines.length;
+    while (lines[start] === '\n') start++;
+    while (end > start && lines[end-1] === '\n') end--;
+    const content = lines.slice(start, end);
+    const blocks = content.trim() ? content.split(/\n(?:[ \t]*\n)+/) : [];
+    if (web) expect(blocks.length && blocks.shift().trim() === 'WEBVTT', 'srt');
     const cues = [];
-    for (const block of content.split(/\n(?:[ \t]*\n)+/)) {
-      const lines = block.split('\n');
-      expect(lines.length >= 3 && /^\d+$/.test(lines[0].trim()), 'srt');
-      const pair = lines[1].trim().split(/\s+/);
-      const words = lines.slice(2).join('\n');
+    for (const block of blocks) {
+      const parts = block.split('\n');
+      if (!web) expect(/^\d+$/.test(parts[0].trim()), 'srt');
+      const i = web && parts[0].includes('-->') ? 0 : 1;
+      expect(parts.length >= i+2, 'srt');
+      const pair = parts[i].trim().split(/\s+/);
+      const words = parts.slice(i+1).join('\n');
       expect(pair.length === 3 && pair[1] === '-->' && !words.includes('-->'), 'srt');
       const start = time(pair[0]), end = time(pair[2]);
-      expect(start <= end && end <= Math.ceil(count / 16), 'clock');
-      const a = Math.min(start*16, count), b = Math.min(end*16, count);
-      // Keep only timings. Do not pass caption text to the player or downloads.
+      expect(start <= end && end <= Math.ceil(count / unitsPerMs), 'clock');
+      const a = Math.min(start*unitsPerMs, count), b = Math.min(end*unitsPerMs, count);
       if (a < b && words.trim()) cues.push([a,b]);
     }
     return cues.sort((a,b) => a[0]-b[0]);
+  }
+
+  // Use only cue boundaries. The result may include silence, music or undetected speech.
+  function coverage(input, minimum) {
+    const {count, units, cues, format} = input;
+    const ms = n => Math.round(n*1000/units);
+    let cursor = 0;
+    const gaps = [];
+    function keep(end) {
+      if (end-cursor >= minimum*units/1000) gaps.push({start_ms:ms(cursor), end_ms:ms(end)});
+    }
+    for (const [a,b] of cues) {
+      keep(a);
+      cursor = Math.max(cursor,b);
+    }
+    keep(count);
+    return {mode:'timing_only', format, duration_ms:ms(count), cues_used:cues.length,
+            min_gap_ms:minimum, gaps};
   }
 
   function append(list, start, end) {
@@ -127,19 +150,20 @@ window.CaptionFiles = (() => {
     }
     const times = frames.flatMap(f => [f.start_sample, f.end_sample]).map(t => (t/100).toFixed(2));
     return {sample_rate:rate, audio_samples:count, threshold, pad_ms:pad,
-      caption_check:{format:'srt', cues_used:cues.length, min_gap_ms:minimum, gaps}, regions,
+      caption_check:{format:input.format || 'srt', cues_used:cues.length, min_gap_ms:minimum, gaps}, regions,
       whisper_clip_timestamps:times.join(',') || null};
   }
 
-  function vtt(gaps) {
-    function time(sample) {
-      const ms = Math.round(sample / 16);
+  function vtt(gaps, timing=false) {
+    function time(ms) {
       const two = n => String(n).padStart(2,'0');
       return two(Math.floor(ms/3600000))+':'+two(Math.floor(ms/60000)%60)+':'+
         two(Math.floor(ms/1000)%60)+'.'+String(ms%1000).padStart(3,'0');
     }
     return 'WEBVTT\n\n'+gaps.map((g,i) =>
-      time(g.start_sample)+' --> '+time(g.end_sample)+'\nCheck captions '+(i+1)+'\n\n').join('');
+      time(timing ? g.start_ms : Math.round(g.start_sample/16))+' --> '+
+      time(timing ? g.end_ms : Math.round(g.end_sample/16))+'\n'+
+      (timing ? 'No caption ' : 'Check captions ')+(i+1)+'\n\n').join('');
   }
-  return {samples, probabilities, captions, check, vtt};
+  return {samples, probabilities, captions, coverage, check, vtt};
 })();
