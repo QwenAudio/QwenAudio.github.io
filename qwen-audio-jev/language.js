@@ -1,11 +1,15 @@
 (function(){
-  let language = 'en';
-  try {
-    const saved = localStorage.getItem('jev-language');
-    if (saved === 'en' || saved === 'zh') language = saved;
-  } catch {}
-  const requested = new URLSearchParams(location.search).get('lang');
-  if (requested === 'en' || requested === 'zh') language = requested;
+  function pageLanguage() {
+    const requested = new URLSearchParams(location.search).get('lang');
+    if (requested === 'en' || requested === 'zh') return requested;
+    try {
+      const saved = localStorage.getItem('jev-language');
+      if (saved === 'en' || saved === 'zh') return saved;
+    } catch {}
+    return 'en';
+  }
+  let language = pageLanguage();
+  const shareCases = location.protocol !== 'file:' && document.getElementById('case-select');
   const text = (zh, en) => language === 'en' ? en : zh;
   const escape = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
   function words(zh, en) {
@@ -47,8 +51,20 @@
     const button = e.target.closest('button[data-lang]');
     if (!button || language === button.dataset.lang) return;
     language = button.dataset.lang;
+    if (shareCases) {
+      const url = new URL(location.href);
+      url.searchParams.set('lang', language);
+      history.replaceState(history.state, '', url);
+    }
     try { localStorage.setItem('jev-language', language); } catch {}
     apply();
+  });
+  if (shareCases) window.addEventListener('popstate', () => {
+    const restored = pageLanguage();
+    if (restored !== language) {
+      language = restored;
+      apply();
+    }
   });
   window.JevUI = {text, words, aria, escape};
   apply();

@@ -50,6 +50,36 @@ PROBE = """<!doctype html><meta charset="utf-8">
       previousTop = top;
     }
     assert(frame.contentWindow.innerWidth === width, 'Incorrect viewport width');
+    const selected = () => doc().querySelector('#case-select')?.value;
+    const checkCase = async (query, id) => {
+      const previous = doc();
+      frame.src = home + query;
+      await wait(() => doc() !== previous && selected() === id, 'Wrong recording for ' + query);
+      const files = [...doc().querySelectorAll('#reader audio')].map(a => a.getAttribute('src'));
+      const expected = frame.contentWindow.JEV_CASES.find(c => c.id === id).audio;
+      assert(files.join() === expected.map(a => 'audio/' + a.file).join(), 'Wrong audio for ' + id);
+    };
+    await checkCase('?case=N07#library', 'N07');
+    assert(doc().querySelector('#scene-output [data-open]').dataset.open === 'N07', 'Lost cover scene');
+    doc().querySelectorAll('#cap-left button')[3].click();
+    const example = doc().querySelector('#cap-examples a');
+    assert(new URL(example.href).searchParams.get('case') === 'N07', 'Topic link lost the recording');
+    const speaker = doc().querySelector('#scene-output a');
+    assert(new URL(speaker.href).searchParams.get('case') === 'N07', 'Cover link lost the recording');
+    doc().querySelector('#filters [data-group=T]').click();
+    const picker = doc().querySelector('#case-select');
+    picker.value = 'T02';
+    picker.dispatchEvent(new Event('change'));
+    doc().querySelector('button[data-lang=zh]').click();
+    const shared = new URL(doc().location.href);
+    assert(shared.searchParams.get('lang') === 'zh', 'Share URL lost Chinese');
+    assert(shared.searchParams.get('case') === 'T02' && shared.hash === '#library', 'Stale share URL');
+    frame.contentWindow.history.back();
+    await wait(() => selected() === 'T01', 'Back did not restore the previous recording');
+    await checkCase(shared.search + shared.hash, 'T02');
+    assert(doc().documentElement.lang === 'zh-CN', 'Shared case did not open in Chinese');
+    doc().querySelector('button[data-lang=en]').click();
+    await checkCase('?case=unknown#demos', 'C01');
     const checkLocale = (lang, label) => {
       assert(doc().documentElement.lang === (lang === 'en' ? 'en' : 'zh-CN'), 'Expected language ' + lang);
       assert(doc().querySelector('button[data-lang="' + lang + '"][aria-pressed="true"]'), 'Wrong active button');
