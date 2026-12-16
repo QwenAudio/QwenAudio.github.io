@@ -25,7 +25,7 @@ const choices = p => Object.entries(p).sort((a,b)=>b[1]-a[1]);
 const sumLevel = p => p.reduce((sum,v,i)=>sum+i*v,0);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const initialCase=new URLSearchParams(location.search).get('case');
-let active='C01', scene=Math.max(0,groups.findIndex(g=>g.id===initialCase)), running=!reduced.matches, elapsed=0, visible=true, lastTick=-2;
+let active=byId(initialCase)?.id ?? 'C01', scene=Math.max(0,groups.findIndex(g=>g.id===initialCase)), running=!reduced.matches, elapsed=0, visible=true, lastTick=-2;
 const totalScene=8600;
 
 const heroAudio=$('hero-audio');
@@ -176,7 +176,7 @@ function renderHeroAnswers(c){
   const frame=scene===3?streamFrame():-1;
   const heading=scene===0?labels[best]:scene===1?(c.result?'True':'False')+' · '+speakers[best]:scene===2?c.mos[0].toFixed(3)+' / 5':'';
   const sub=scene===0?pct(probs[best]):scene===1?tr('模型概率 ','Model probability ')+pct(probs[best]):scene===2?tr('模型评分 · 1–5 分','Model rating · 1–5'):'';
-  $('scene-output').innerHTML=`<strong id="hero-value">${esc(heading)}</strong><div class="signal-meta"><span id="hero-detail">${esc(sub)}</span><a href="#library" data-open="${c.id}">${tr('查看样例','View case')} ↗</a></div><span class="your-pick" role="status">${picked===null?'':esc(tr('你的选择','Your choice')+' · '+labels[picked])}</span>`;
+  $('scene-output').innerHTML=`<strong id="hero-value">${esc(heading)}</strong><div class="signal-meta"><span id="hero-detail">${esc(sub)}</span><a href="${esc(caseLink(c.id))}" data-open="${c.id}">${tr('查看样例','View case')} ↗</a></div><span class="your-pick" role="status">${picked===null?'':esc(tr('你的选择','Your choice')+' · '+labels[picked])}</span>`;
   if(scene===3)updateHeroValue(frame);
 }
 function pinHero(){
@@ -209,7 +209,7 @@ $('rail').onclick=e=>{
   if(needsSoundGesture){needsSoundGesture=false;heroAudio.muted=false;}
   showScene(+b.dataset.scene,true);
 };
-$('scene-output').onclick=e=>{const a=e.target.closest('a');if(a)selectCase(a.dataset.open);};
+$('scene-output').onclick=e=>{const a=e.target.closest('a');if(a)selectCase(a.dataset.open,e);};
 const canvas=$('sculpt'), ctx=canvas.getContext('2d');
 let width=0,height=0,phase=0,previous=0;
 // Each decision type has its own view of the archived recording and output.
@@ -314,10 +314,31 @@ function animate(now){
 }
 reduced.addEventListener('change',()=>{running=!reduced.matches;renderStage();});
 
-function selectCase(id){
-  if(!byId(id))return;
-  active=id;renderList();renderReader();
+function caseLink(id){
+  // The downloadable page can change its fragment but not its file URL query.
+  if(location.protocol==='file:')return '#library';
+  const url=new URL(location.href);
+  url.searchParams.set('case',id);
+  url.searchParams.set('lang',tr('zh','en'));
+  url.hash='library';
+  return url.href;
 }
+function selectCase(id,event){
+  if(!byId(id))return;
+  if(event&&(event.button||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey))return;
+  if(location.protocol!=='file:'){
+    event?.preventDefault();
+    const href=caseLink(id);
+    if(href!==location.href)history.pushState(null,'',href);
+  }
+  active=id;renderList();renderReader();
+  if(event)$('library').scrollIntoView();
+}
+window.addEventListener('popstate',()=>{
+  if(location.protocol==='file:')return;
+  const id=byId(new URLSearchParams(location.search).get('case'))?.id ?? 'C01';
+  if(id!==active){active=id;renderList();renderReader();}
+});
 function renderList(){
   const group=active[0],list=cases.filter(c=>c.id[0]===group);
   const guides={

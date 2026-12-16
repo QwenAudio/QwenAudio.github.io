@@ -61,9 +61,9 @@
     section.querySelector('#cap-direction').textContent=t(...d.title);
     section.querySelector('#cap-question').textContent=t(...(record.displayQuestion ?? displayQuestions[id]));
     examples.replaceChildren(...d.cases.map(([key,zh,en])=>{
-      const link=document.createElement('a');link.href='#library';link.textContent='▷ '+t(zh,en);
+      const link=document.createElement('a');link.href=caseLink(key);link.textContent='▷ '+t(zh,en);
       link.setAttribute('aria-label',t('试听','Listen to')+' · '+t(zh,en));
-      link.onclick=()=>{running=false;selectCase(key);renderMotion();schedule();};return link;
+      link.onclick=e=>{running=false;selectCase(key,e);renderMotion();schedule();};return link;
     }));
     renderMotion();
   }
