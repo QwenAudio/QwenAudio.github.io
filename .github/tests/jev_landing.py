@@ -89,6 +89,12 @@ PROBE = """<!doctype html><meta charset="utf-8">
       for (const study of ['confidence', 'banking-calls', 'speech-commands', 'fleurs', 'listener-votes', 'speech-quality']) {
         assert(doc().querySelector('a[href="' + study + '/?lang=' + lang + '"]'), 'Missing ' + lang + ' link for ' + study);
       }
+      const local = doc().querySelector('.hero .actions a[href^="https://github.com/"]');
+      const repo = 'https://github.com/QwenAudio/Qwen-Audio-Jev';
+      const path = lang === 'en' ? '#try-tiny-on-cpu' : '/blob/main/README.zh-CN.md#在-cpu-上试用-tiny';
+      assert(local && local.getAttribute('href') === repo + path, 'Wrong CPU example for ' + lang);
+      assert(local.innerText.trim() === (lang === 'en' ? 'Run Tiny on CPU (GitHub)' : '用 CPU 运行 Tiny（GitHub）'),
+             'Wrong CPU link label for ' + lang);
     };
     checkLocale('en', 'Read paper');
     const hero = doc().querySelector('.hero .actions');
