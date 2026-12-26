@@ -34,6 +34,16 @@ PROBE = """<!doctype html><meta charset="utf-8">
     doc().location.pathname === path && doc().location.hash === hash && localized();
   const target = element => element.getBoundingClientRect().top;
   const workbenchReady = hash => ready(workbench, hash) && doc().querySelector(hash);
+  const checkRecordingLinks = (demo, lang) => {
+    const section = doc().querySelector('section[aria-labelledby="own-audio"]');
+    const link = section?.querySelector('a[aria-describedby="upload-note"]');
+    assert(link?.href === 'https://funaudiollm-qwen-audio-jev.hf.space/?demo=' + demo,
+           'Wrong hosted task for ' + demo);
+    assert(section.querySelector('#upload-note')?.innerText.includes(lang === 'zh' ? '上传' : 'uploads'),
+           'Missing localized upload notice for ' + demo);
+    assert(section.querySelector('a[href^="https://github.com/"]')?.innerText.includes('CPU'),
+           'Missing local alternative for ' + demo);
+  };
   let previousTop;
   try {
     for (const hash of ['#demos', '#library']) {
@@ -61,6 +71,9 @@ PROBE = """<!doctype html><meta charset="utf-8">
     };
     await checkCase('?case=N07#library', 'N07');
     assert(doc().querySelector('#scene-output [data-open]').dataset.open === 'N07', 'Lost cover scene');
+    // The case picker can be ready before the deferred capability panel.
+    await wait(() => doc().querySelectorAll('#cap-left button').length >= 4,
+               'Missing capability buttons for N07');
     doc().querySelectorAll('#cap-left button')[3].click();
     const example = doc().querySelector('#cap-examples a');
     assert(new URL(example.href).searchParams.get('case') === 'N07', 'Topic link lost the recording');
@@ -158,6 +171,13 @@ PROBE = """<!doctype html><meta charset="utf-8">
            'First recording should reveal the four-way tie');
     for (const lang of ['zh', 'en']) {
       await openHome('?lang=' + lang);
+      const turn = doc().querySelector('#library a[href="turn-completion/?lang=' + lang + '"]');
+      assert(turn, 'Missing turn completion example');
+      turn.click();
+      await wait(() => ready('/qwen-audio-jev/turn-completion/', '') && doc().querySelectorAll('.pick').length === 2,
+                 'Missing turn completion players');
+      checkRecordingLinks('turn-completion', lang);
+      await openHome('?lang=' + lang);
       const captions = doc().querySelector('#library a[href="caption-gaps/?lang=' + lang + '"]');
       assert(captions, 'Missing caption link');
       captions.click();
@@ -243,7 +263,7 @@ PROBE = """<!doctype html><meta charset="utf-8">
       assert(sync && sync.getAttribute('href') === 'sync.html?lang=' + lang, 'Missing subtitle sync');
       sync.click();
       await wait(() => ready('/qwen-audio-jev/caption-gaps/sync.html', '') &&
-        doc().querySelector('#solution'), 'No sync exercise');
+        doc().querySelector('#solution')?.textContent.trim(), 'No sync exercise');
       assert(doc().documentElement.lang === (lang === 'en' ? 'en' : 'zh-CN'), 'Sync lost language');
       const byId = id => doc().getElementById(id);
       mediaHelp();
@@ -279,6 +299,7 @@ PROBE = """<!doctype html><meta charset="utf-8">
       assert(doc().querySelector('a[href="../caption-gaps/?lang=' + lang + '"]'), 'Missing speech-to-caption link');
       assert(timestamps() === '0.80,4.80,6.08,9.51', 'Incorrect default timestamps');
       assert(doc().querySelector('#offline').getAttribute('href') === 'jev-speech-regions.zip', 'Missing offline download');
+      checkRecordingLinks('speech-activity', lang);
       adjust(80);
       doc().querySelector('#context').click();
       assert(timestamps() === '0.96,4.32,6.24,9.51', 'Incorrect tight timestamps');
@@ -300,6 +321,7 @@ PROBE = """<!doctype html><meta charset="utf-8">
       await wait(() => ready(path, '') && doc().querySelectorAll('.clip .pick').length === 3,
                  'Missing quality players');
       assert(doc().documentElement.lang === (lang === 'en' ? 'en' : 'zh-CN'), 'Wrong language');
+      checkRecordingLinks('tiny-score', lang);
       const limit = doc().querySelector('#replay-count');
       const chapters = doc().querySelector('#chapters a[download]');
       const guide = doc().querySelector('#chapter-guide');

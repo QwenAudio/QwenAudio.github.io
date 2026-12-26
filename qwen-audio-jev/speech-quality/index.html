@@ -68,12 +68,19 @@
     </div>
   </section>
   <p class="note" data-en="These saved CPU scores range from 1 (very poor) to 5 (excellent). Tiny heard only the audio. Even a clear recording can have an incorrect transcript. Your pick stays on this page.">这里展示的是 CPU 预先算出的音质分，1 分最差，5 分最好。Tiny 只听音频，清晰的录音也可能被转写错。你的选择只留在本页。</p>
+  <section class="practice" aria-labelledby="own-audio">
+    <h2 id="own-audio" data-en="How clear is your recording?">你的录音听起来清楚吗？</h2>
+    <p id="upload-note" data-en="Clear the sample in the Hugging Face Space. Choosing a file or recording uploads your audio there (0.1–30 s). Select Decide with Tiny for one overall quality rating from 1 to 5.">先在 Hugging Face Space 清除样例。选择文件或录音就会上传音频（0.1–30 秒）。点击 Decide with Tiny，查看整段录音的音质评分（1–5 分）。</p>
+    <div class="links">
+      <a class="primary" href="https://funaudiollm-qwen-audio-jev.hf.space/?demo=tiny-score" target="_blank" rel="noopener noreferrer" aria-describedby="upload-note" data-en="Rate a clip online ↗">在线评音质 ↗</a>
+      <a id="chapter-guide" href="https://github.com/QwenAudio/Qwen-Audio-Jev/blob/997bdebd9ffb8e24bcc3f0fb1cf4cddb0e97dfaa/docs/transcript-review.md#没有字幕时按秒复听" data-href-en="https://github.com/QwenAudio/Qwen-Audio-Jev/blob/997bdebd9ffb8e24bcc3f0fb1cf4cddb0e97dfaa/docs/transcript-review.md#review-a-recording-without-subtitles" data-en="Rate segments locally on CPU">用本机 CPU 分段评分</a>
+    </div>
+  </section>
   <section class="practice" id="chapters">
     <h2 data-en="Find the hardest part to hear, even without subtitles">没有字幕，怎样找到最听不清的几秒？</h2>
     <p data-en="Tiny rated three seconds at a time. The chapters follow the recording. Replay 1 marks the lowest score. Pick a clip above to listen in score order.">Tiny 每三秒评一次音质。章节按录音时间排列，Replay 1 标出分数最低的一段。在上方选出一段后，可以按分数从低到高连续复听。</p>
     <div class="links">
       <a class="primary" download="jev-audio-chapters.zip" href="jev-audio-chapters.zip" data-en="Chapter ZIP ↓ 603.5 KiB">下载章节包 ↓  ZIP · 603.5 KiB</a>
-      <a id="chapter-guide" href="https://github.com/QwenAudio/Qwen-Audio-Jev/blob/997bdebd9ffb8e24bcc3f0fb1cf4cddb0e97dfaa/docs/transcript-review.md#没有字幕时按秒复听" data-href-en="https://github.com/QwenAudio/Qwen-Audio-Jev/blob/997bdebd9ffb8e24bcc3f0fb1cf4cddb0e97dfaa/docs/transcript-review.md#review-a-recording-without-subtitles" data-en="Rate my WAV on CPU →">用 CPU 给自己的 WAV 评分 →</a>
     </div>
     <p class="how" data-en="Unzip and open rated.mka in a player that lists Matroska chapters. Or open windows/player.html and choose chapter-clips/demo.wav. The sample uses saved ratings and needs no model.">解压后，用支持 Matroska 章节的播放器打开 rated.mka。也可打开 windows/player.html，选择 chapter-clips/demo.wav。示例使用保存的评分，无需安装模型。</p>
     <details>

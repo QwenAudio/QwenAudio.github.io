@@ -36,6 +36,14 @@
     <p id="message" role="status"></p>
     <noscript>Enable JavaScript to change the regions. The WAV and the offline ZIP work without the chart.</noscript>
   </section>
+  <section class="card" aria-labelledby="own-audio">
+    <h2 id="own-audio" data-zh="自己的录音里，什么时候有人说话？">When is someone speaking in your recording?</h2>
+    <p id="upload-note" data-zh="先在 Hugging Face Space 清除样例。选择文件或录音就会上传音频（0.1–30 秒）。点击 Analyze speech activity，查看每 160 毫秒的人声概率。">Clear the sample in the Hugging Face Space. Choosing a file or recording uploads your audio there (0.1–30 s). Select Analyze speech activity to see the probability of speech every 160 ms.</p>
+    <div class="links">
+      <a class="primary" href="https://funaudiollm-qwen-audio-jev.hf.space/?demo=speech-activity" target="_blank" rel="noopener noreferrer" aria-describedby="upload-note" data-zh="在线检测人声 ↗">Detect speech online ↗</a>
+      <a id="guide" href="https://github.com/QwenAudio/Qwen-Audio-Jev/blob/e01f44cb1627ba4324e089ca35d3539b14c1eb22/docs/speech-regions.md" data-href-zh="https://github.com/QwenAudio/Qwen-Audio-Jev/blob/e01f44cb1627ba4324e089ca35d3539b14c1eb22/docs/speech-regions.md#中文指南" data-zh="用本机 CPU 导出语音片段时间">Export regions locally on CPU</a>
+    </div>
+  </section>
   <section class="export">
     <h2 data-zh="在原时间轴上转写">Keep the original timeline</h2>
     <p data-zh="把下方的起止秒数传给 Whisper 的 clip_timestamps。也可以在 Audacity 打开原录音，导入标签。">Pass these start and end times in seconds to Whisper’s clip_timestamps, or open the WAV in Audacity and import the labels.</p>
@@ -45,7 +53,6 @@
       <a download="labels.txt" id="labels" data-zh="Audacity 标签">Audacity labels</a>
       <a download="regions.json" id="json" data-zh="区间 JSON">Regions JSON</a>
     </div>
-    <p><a id="guide" href="https://github.com/QwenAudio/Qwen-Audio-Jev/blob/e01f44cb1627ba4324e089ca35d3539b14c1eb22/docs/speech-regions.md" data-href-zh="https://github.com/QwenAudio/Qwen-Audio-Jev/blob/e01f44cb1627ba4324e089ca35d3539b14c1eb22/docs/speech-regions.md#中文指南" data-zh="在本机处理自己的录音 →">Use your own recording on CPU →</a></p>
     <p><a href="../caption-gaps/" data-href-en="../caption-gaps/?lang=en" data-href-zh="../caption-gaps/?lang=zh" data-zh="字幕只标了第一遍，试着找出漏掉的第二遍 →">Only the first reading has a caption. Find the missing line →</a></p>
     <a id="offline" download href="jev-speech-regions.zip" data-zh="下载默认设置的离线试听包（ZIP）">Download the offline exercise with default settings (ZIP)</a>
   </section>
