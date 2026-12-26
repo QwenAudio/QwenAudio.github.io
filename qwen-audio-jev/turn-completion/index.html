@@ -46,12 +46,17 @@
     </div>
   </section>
   <p class="note" data-zh="浅紫色区域是补上的静音，原录音中的停顿可能不同。这里回放的是 Tiny 在 CPU 上对整段录音的判断。你的选择只留在本页。">The shaded tail marks the added silence. Pauses in the original clips may differ. These are saved CPU predictions on whole clips. Your choice stays on this page.</p>
-  <div class="links">
-    <a class="primary" href="https://github.com/QwenAudio/Qwen-Audio-Jev/blob/main/examples/tasks/turn_completion/README.md#try-your-own-wav-on-cpu" data-zh="用自己的 WAV 在 CPU 上试试 →">Try your own WAV on CPU →</a>
-    <button type="button" id="share" data-zh="复制试听链接">Copy listening link</button>
-    <span role="status" id="status"></span>
-    <input id="copy-link" readonly hidden aria-label="Listening link" data-aria-zh="试听链接">
-  </div>
+  <section class="practice" aria-labelledby="own-audio">
+    <h2 id="own-audio" data-zh="试试自己的停顿">Try a pause in your own speech</h2>
+    <p id="upload-note" data-zh="在 Hugging Face Space 选择文件或录音就会上传音频（0.1–30 秒）。点击 Check turn，查看说话人已经说完的概率。">Choosing a file or recording in the Hugging Face Space uploads your audio there (0.1–30 s). Select Check turn to see how likely the speaker is to have finished.</p>
+    <div class="links">
+      <a class="primary" href="https://funaudiollm-qwen-audio-jev.hf.space/?demo=turn-completion" target="_blank" rel="noopener noreferrer" aria-describedby="upload-note" data-zh="在线判断该不该接话 ↗">Check a turn online ↗</a>
+      <a href="https://github.com/QwenAudio/Qwen-Audio-Jev/blob/main/examples/tasks/turn_completion/README.md#try-your-own-wav-on-cpu" data-zh="用本机 CPU 判断">Run locally on CPU</a>
+      <button type="button" id="share" data-zh="复制试听链接">Copy listening link</button>
+      <span role="status" id="status"></span>
+      <input id="copy-link" readonly hidden aria-label="Listening link" data-aria-zh="试听链接">
+    </div>
+  </section>
   <details>
     <summary data-zh="补静音前后，模型判断有变化吗？">Did the extra silence change the decision?</summary>
     <p data-zh="两段录音在 50% 阈值下的判断都没变。下表显示说话人已说完的概率，点击字母可下载补过静音的 WAV。">Both decisions stayed the same at 50%. Compare the completion probabilities below. Select a letter to download the padded WAV.</p>

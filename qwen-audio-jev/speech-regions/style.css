@@ -30,6 +30,8 @@ audio { width:100%; display:block; margin:14px 0 }
 #message:empty { margin:0 }
 code { display:block; color:#282979; padding:12px; background:#f1f2fc; border-radius:10px; overflow-wrap:anywhere }
 .links { margin-top:16px; gap:8px 18px }
+.primary { background:#4345c5; color:white; padding:10px 16px; border-radius:22px; font-weight:650; text-decoration:none }
+.primary:hover { background:#3738ae }
 a[aria-disabled=true] { color:#626880 }
 footer { color:#495272; margin:26px 0 42px }
 @media(max-width:600px) {
