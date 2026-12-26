@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reply or wait? · Qwen-Audio-Jev</title>
+  <meta name="description" content="Hear two short clips with the same 512 ms of added silence. Pick the speaker who sounds finished and compare your choice with Jev-Tiny.">
+  <meta property="og:title" content="Reply or wait? · 该接话了吗？">
+  <meta property="og:description" content="Two speakers. An extra 512 ms of silence each. When would you reply?">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://qwenaudio.github.io/qwen-audio-jev/turn-completion/">
+  <meta property="og:image" content="https://qwenaudio.github.io/qwen-audio-jev/assets/qwen-mark.png">
+  <link rel="canonical" href="https://qwenaudio.github.io/qwen-audio-jev/turn-completion/">
+  <link rel="icon" href="../assets/qwen-mark.png">
+  <link rel="stylesheet" href="../speech-quality/listen.css">
+  <link rel="stylesheet" href="turn.css">
+  <script defer src="../language.js"></script>
+  <script defer src="turn.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../?lang=en#library" data-href-zh="../?lang=zh#library">
+    <img alt="" width="27" height="27" src="../assets/qwen-mark.png"> Qwen-Audio-Jev
+  </a>
+  <div class="languages">
+    <button type="button" data-lang="en" lang="en">EN</button>
+    <button type="button" data-lang="zh" lang="zh-CN">中文</button>
+  </div>
+</header>
+<main>
+  <div class="intro">
+    <p class="kicker">LISTENING LAB <span>/</span> JEV-TINY</p>
+    <h1 data-zh="该接话，还是继续听？">Reply or wait?</h1>
+    <p data-zh="两段录音末尾都加了 512 毫秒静音。听完后，选出你觉得已经说完的那个人，再看 Jev-Tiny 怎么判断。">We added 512 ms of silence to the end of each recording. Listen to both, then pick the speaker who sounds finished. See how Jev-Tiny heard it.</p>
+  </div>
+  <section class="deck" aria-label="Two recordings" data-aria-zh="两段录音">
+    <div id="clips"></div>
+    <noscript>Play the recordings · 试听录音 <a href="a.wav">A</a> / <a href="b.wav">B</a></noscript>
+    <p id="error" role="alert" hidden data-zh="音频播放失败，请重试或下载下方的 WAV。">Playback failed. Try again or download the WAV files below.</p>
+    <div class="answer" id="result" hidden>
+      <div>
+        <h2 id="outcome" tabindex="-1"></h2>
+        <p data-zh="百分比表示说话人已说完的概率。以 50% 为例，听完 A 应继续等，听完 B 可以接话。">The percentages show how likely Tiny thinks each speaker is to have finished. With a 50% threshold, it would wait after A and reply after B.</p>
+      </div>
+      <button type="button" id="reset" data-zh="重新选择">Try again</button>
+    </div>
+  </section>
+  <p class="note" data-zh="浅紫色区域是补上的静音，原录音中的停顿可能不同。这里回放的是 Tiny 在 CPU 上对整段录音的判断。你的选择只留在本页。">The shaded tail marks the added silence. Pauses in the original clips may differ. These are saved CPU predictions on whole clips. Your choice stays on this page.</p>
+  <div class="links">
+    <a class="primary" href="https://github.com/QwenAudio/Qwen-Audio-Jev/blob/main/examples/tasks/turn_completion/README.md#try-your-own-wav-on-cpu" data-zh="用自己的 WAV 在 CPU 上试试 →">Try your own WAV on CPU →</a>
+    <button type="button" id="share" data-zh="复制试听链接">Copy listening link</button>
+    <span role="status" id="status"></span>
+    <input id="copy-link" readonly hidden aria-label="Listening link" data-aria-zh="试听链接">
+  </div>
+  <details>
+    <summary data-zh="补静音前后，模型判断有变化吗？">Did the extra silence change the decision?</summary>
+    <p data-zh="两段录音在 50% 阈值下的判断都没变。下表显示说话人已说完的概率，点击字母可下载补过静音的 WAV。">Both decisions stayed the same at 50%. Compare the completion probabilities below. Select a letter to download the padded WAV.</p>
+    <table>
+      <thead><tr><th data-zh="录音">Clip</th><th data-zh="原音">Original</th><th>+512 ms</th></tr></thead>
+      <tbody id="scores"></tbody>
+    </table>
+    <p data-zh="A 和 B 是 Smart Turn v3.2 训练集里的第 4 和第 1 个仓库样例。每段 16 kHz 录音末尾补了 8,192 个零采样点。实际对话的判断阈值和响应延迟需要单独测量。">A and B are repository examples 4 and 1 from the Smart Turn v3.2 training split. Each 16 kHz clip ends with 8,192 added zero samples. Calibrate thresholds and measure latency separately on real conversations.</p>
+    <a href="https://github.com/QwenAudio/Qwen-Audio-Jev/blob/main/examples/tasks/turn_completion/README.md#same-pause-different-decisions" data-zh="在 CPU 上复现全部五组结果">Reproduce all five pairs on CPU</a>
+  </details>
+</main>
+<footer>
+  <a href="https://github.com/QwenAudio/Qwen-Audio-Jev" data-zh="在 GitHub 查看 Qwen-Audio-Jev ↗">Qwen-Audio-Jev on GitHub ↗</a>
+  <p><a href="https://huggingface.co/datasets/pipecat-ai/smart-turn-data-v3.2-train">Smart Turn v3.2</a> · Pipecat AI and dataset contributors · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    <span data-zh="录音已转为单声道 WAV，末尾添加静音。">Converted to mono WAV with silence added.</span>
+    <a href="https://github.com/QwenAudio/Qwen-Audio-Jev/blob/a788ffe09d582dfb5b5c5a4156edf92170434c42/examples/tasks/turn_completion/audio_sources.json" data-zh="样例 4 和 1 的来源">Sources for samples 4 and 1</a>
+  </p>
+</footer>
+</body>
+</html>
