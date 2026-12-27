@@ -13,13 +13,27 @@
 
   function updateText() {
     document.title = text('该接话，还是继续听？', 'Reply or wait?') + ' · Qwen-Audio-Jev';
-    get('status').textContent = '';
-    get('copy-link').hidden = true;
+    get('status').textContent = get('result-status').textContent = '';
+    get('copy-link').hidden = get('result-link').hidden = true;
+    get('prompt').hidden = !get('result').hidden;
     if (choice) {
+      get('reset').textContent = text('重新选择', 'Try again');
       get('outcome').textContent = choice === 'B'
         ? text('你和 Tiny 都选了 B', 'You and Tiny both picked B')
         : text('你选了 A，Tiny 选了 B', 'You picked A. Tiny picked B.');
+    } else {
+      get('outcome').textContent = text('Jev-Tiny 的判断', 'Jev-Tiny’s decision');
+      get('reset').textContent = text('自己选一次', 'Pick a speaker');
     }
+  }
+
+  // Only share the public predictions. The listener's choice stays in memory.
+  function updateAddress(hash = location.hash) {
+    if (location.protocol === 'file:') return;
+    const url = new URL(location.href);
+    url.searchParams.set('lang', text('zh', 'en'));
+    url.hash = hash;
+    history.replaceState(history.state, '', url);
   }
 
   function reveal(label) {
@@ -30,7 +44,10 @@
     });
     get('result').hidden = false;
     updateText();
-    get('outcome').focus();
+    if (label) {
+      updateAddress('#result');
+      get('outcome').focus();
+    }
   }
 
   const players = clips.map(({label, seconds, scores, peaks}) => {
@@ -93,7 +110,7 @@
     players.forEach(({audio}) => audio.pause());
   });
 
-  get('reset').addEventListener('click', () => {
+  function reset() {
     choice = null;
     get('result').hidden = true;
     players.forEach(({audio, pick, rating}) => {
@@ -102,24 +119,40 @@
       pick.hidden = false;
       rating.hidden = true;
     });
+    updateText();
+  }
+
+  get('reset').addEventListener('click', () => {
+    reset();
+    updateAddress('');
     players[0].pick.focus();
   });
 
-  get('share').addEventListener('click', async () => {
+  async function copyLink(hash, status, field) {
     const url = new URL(document.querySelector('link[rel=canonical]').href);
     url.searchParams.set('lang', text('zh', 'en'));
+    url.hash = hash;
     try {
       await navigator.clipboard.writeText(url.href);
-      get('copy-link').hidden = true;
-      get('status').textContent = text('链接已复制', 'Link copied');
+      field.hidden = true;
+      status.textContent = text('链接已复制', 'Link copied');
     } catch {
-      const field = get('copy-link');
-      get('status').textContent = '';
+      status.textContent = '';
       field.value = url.href;
       field.hidden = false;
       field.select();
     }
+  }
+  get('share').addEventListener('click', () => copyLink('', get('status'), get('copy-link')));
+  get('share-result').addEventListener('click', () => copyLink('#result', get('result-status'), get('result-link')));
+  document.addEventListener('jev-language', () => {
+    updateAddress();
+    updateText();
   });
-  document.addEventListener('jev-language', updateText);
-  updateText();
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#result') reveal(null);
+    else if (!get('result').hidden) reset();
+  });
+  if (location.hash === '#result') reveal(null);
+  else updateText();
 })();

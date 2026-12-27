@@ -31,7 +31,7 @@
   <div class="intro">
     <p class="kicker">LISTENING LAB <span>/</span> JEV-TINY</p>
     <h1 data-zh="该接话，还是继续听？">Reply or wait?</h1>
-    <p data-zh="两段录音末尾都加了 512 毫秒静音。听完后，选出你觉得已经说完的那个人，再看 Jev-Tiny 怎么判断。">We added 512 ms of silence to the end of each recording. Listen to both, then pick the speaker who sounds finished. See how Jev-Tiny heard it.</p>
+    <p><span data-zh="两段录音末尾都加了 512 毫秒静音。">We added 512 ms of silence to the end of each recording.</span> <span id="prompt" data-zh="听完后，选出你觉得已经说完的那个人，再看 Jev-Tiny 怎么判断。">Listen to both, then pick the speaker who sounds finished. See how Jev-Tiny heard it.</span></p>
   </div>
   <section class="deck" aria-label="Two recordings" data-aria-zh="两段录音">
     <div id="clips"></div>
@@ -41,6 +41,11 @@
       <div>
         <h2 id="outcome" tabindex="-1"></h2>
         <p data-zh="百分比表示说话人已说完的概率。以 50% 为例，听完 A 应继续等，听完 B 可以接话。">The percentages show how likely Tiny thinks each speaker is to have finished. With a 50% threshold, it would wait after A and reply after B.</p>
+        <div class="links">
+          <button type="button" id="share-result" data-zh="复制模型结果链接">Copy link to Tiny’s results</button>
+          <span role="status" id="result-status"></span>
+          <input id="result-link" readonly hidden aria-label="Model results link" data-aria-zh="模型结果链接">
+        </div>
       </div>
       <button type="button" id="reset" data-zh="重新选择">Try again</button>
     </div>

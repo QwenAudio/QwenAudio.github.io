@@ -177,6 +177,21 @@ PROBE = """<!doctype html><meta charset="utf-8">
       await wait(() => ready('/qwen-audio-jev/turn-completion/', '') && doc().querySelectorAll('.pick').length === 2,
                  'Missing turn completion players');
       checkRecordingLinks('turn-completion', lang);
+      assert(doc().querySelector('#result').hidden, 'The original link must keep the answer hidden');
+      const otherLang = lang === 'zh' ? 'en' : 'zh';
+      doc().querySelector('[data-lang=' + otherLang + ']').click();
+      assert(doc().location.search === '?lang=' + otherLang, 'Language change left a stale link');
+      doc().querySelector('.pick').click();
+      assert(doc().location.hash === '#result', 'The result needs a shareable address');
+      const beforeReload = doc();
+      frame.contentWindow.location.reload();
+      await wait(() => doc() !== beforeReload && ready('/qwen-audio-jev/turn-completion/', '#result') &&
+        doc().querySelectorAll('.rating:not([hidden])').length === 2, 'Missing shared predictions');
+      assert(doc().querySelector('#outcome').textContent ===
+        (otherLang === 'zh' ? 'Jev-Tiny 的判断' : 'Jev-Tiny’s decision'), 'Shared link exposed a personal answer');
+      doc().querySelector('#reset').click();
+      assert(!doc().location.hash && doc().querySelectorAll('.pick:not([hidden])').length === 2,
+             'Reset should restore the listening exercise');
       await openHome('?lang=' + lang);
       const captions = doc().querySelector('#library a[href="caption-gaps/?lang=' + lang + '"]');
       assert(captions, 'Missing caption link');
