@@ -35,6 +35,10 @@
     <h2 data-zh="只在本机处理">On your device</h2>
     <label><b data-zh="字幕或转写 · UTF-8，最多 1 MiB">Captions or transcript · UTF-8, up to 1 MiB</b><input id="trackFile" type="file" accept=".srt,.vtt,.json"></label>
     <p data-zh="选择编号 SRT、普通 WebVTT 或带时间的 Whisper、Transformers、whisper.cpp、FunASR JSON。仅支持纯文本，合并连续空白，不保留样式和字幕编号。">Use numbered SRT, plain WebVTT or timed Whisper, Transformers, whisper.cpp or FunASR JSON. Plain text only. Whitespace is folded, styles and cue IDs are not preserved.</p>
+    <p>
+      <a href="https://funaudiollm-sensevoice-web.static.hf.space/" data-href-zh="https://funaudiollm-sensevoice-web.static.hf.space/?lang=zh" target="_blank" rel="noopener noreferrer" data-zh="还没字幕？用 SenseVoice 生成 SRT ↗">No captions? Create an SRT with SenseVoice ↗</a>
+      <span data-zh="在新标签页选择同一段音视频（0.25 秒至 5 分钟，最大 32 MB）。在本机转写后下载 SRT，回到这里载入。首次转写需下载约 256 MB。">In the new tab, select the same clip (0.25 s to 5 min, up to 32 MB). Transcribe it locally, save the SRT and load it here. The first run downloads about 256 MB.</span>
+    </p>
     <label><b data-zh="音频或视频 · 可选">Audio or video · optional</b><input id="mediaFile" type="file" accept=".mp4,.webm,.mp3,.m4a,.wav"></label>
     <label><b data-zh="Jev-Tiny 人声概率 vad.json · 可选">Jev-Tiny speech probabilities (vad.json) · optional</b><input id="vadFile" type="file" accept=".json"></label>
     <p data-zh="仅对比人声时需要同一条单声道 16 kHz PCM16 WAV（最多 20 MiB）和对应的预测（最多 4 MiB）。">Speech comparison needs the same mono 16 kHz PCM16 WAV (up to 20 MiB) and its complete predictions (up to 4 MiB).</p>
