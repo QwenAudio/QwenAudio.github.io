@@ -67,6 +67,25 @@
     <p data-zh="A 和 B 是 Smart Turn v3.2 训练集里的第 4 和第 1 个仓库样例。每段 16 kHz 录音末尾补了 8,192 个零采样点。实际对话的判断阈值和响应延迟需要单独测量。">A and B are repository examples 4 and 1 from the Smart Turn v3.2 training split. Each 16 kHz clip ends with 8,192 added zero samples. Calibrate thresholds and measure latency separately on real conversations.</p>
     <a href="https://github.com/QwenAudio/Qwen-Audio-Jev/blob/main/examples/tasks/turn_completion/README.md#same-pause-different-decisions" data-zh="在 CPU 上复现全部五组结果">Reproduce all five pairs on CPU</a>
   </details>
+  <section class="practice" id="pipecat" aria-labelledby="pipecat-heading">
+    <h2 id="pipecat-heading" data-zh="Pipecat 会在什么时候接话？">When does Pipecat end the turn?</h2>
+    <p data-zh="34 秒回放。给原始样音各补 200 毫秒静音，看看 Jev-Tiny 会在哪一段触发 Pipecat 的轮次结束事件。">Watch the 34-second replay. This time we added 200 ms of silence to each original clip. See which one triggers Pipecat’s stop event with Jev-Tiny.</p>
+    <video controls playsinline preload="none" width="1280" height="720" poster="pipecat.webp" aria-labelledby="pipecat-heading">
+      <source src="pipecat.mp4" type="video/mp4">
+      <source src="pipecat.webm" type="video/webm">
+      <track kind="captions" srclang="en" label="English" src="pipecat.en.vtt">
+      <track kind="captions" srclang="zh" label="简体中文" src="pipecat.zh.vtt">
+    </video>
+    <div class="links">
+      <a class="primary" href="https://github.com/QwenAudio/Qwen-Audio-Jev/blob/main/examples/tasks/turn_completion/README.md#pipecat-turn-detection" data-zh="运行 Pipecat 示例">Run the Pipecat example</a>
+      <a href="pipecat.mp4" download data-zh="下载 MP4">Download MP4</a>
+    </div>
+    <details>
+      <summary data-zh="查看视频内容和实测结果">Read the replay and results</summary>
+      <p data-zh="A 用西班牙语谈到说犹太西班牙语的人数。B 用阿拉伯语讲到中世纪的卢森堡王朝。视频字幕概述录音内容。">A speaks in Spanish about the number of Judeo-Spanish speakers. B speaks in Arabic about the House of Luxembourg in the Middle Ages. The video captions summarize the speech.</p>
+      <p data-zh="接入 Pipecat 的 Jev-Tiny 在 CPU 上给 A 的说完概率为 12.4%，继续听。B 为 99.8%，超过 50% 的阈值，触发了轮次结束事件。演示使用预设语音边界，不衡量实时延迟。">With Pipecat and Jev-Tiny on CPU, A scored 12.4% for turn completion. The agent kept listening. B scored 99.8%, above the 50% threshold, so Pipecat emitted a stop event. The replay used scripted speech boundaries and does not measure live latency.</p>
+    </details>
+  </section>
 </main>
 <footer>
   <a href="https://github.com/QwenAudio/Qwen-Audio-Jev" data-zh="在 GitHub 查看 Qwen-Audio-Jev ↗">Qwen-Audio-Jev on GitHub ↗</a>
