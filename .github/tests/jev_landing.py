@@ -280,6 +280,17 @@ PROBE = """<!doctype html><meta charset="utf-8">
       assert(byId('delay').value === '-600' && byId('save-vtt').download === 'synced.vtt', 'Slide correction failed');
       byId('reset').click();
       assert(!byId('save-vtt').hasAttribute('href'), 'Stale download after reset');
+      byId('own').click();
+      const makeSrt = doc().querySelector('#inputs a[href*="sensevoice-web"]');
+      const senseVoice = 'https://funaudiollm-sensevoice-web.static.hf.space/';
+      assert(makeSrt?.offsetWidth && makeSrt.href === senseVoice + (lang === 'zh' ? '?lang=zh' : ''),
+             'Missing localized SenseVoice transcription link');
+      assert(makeSrt.target === '_blank' && makeSrt.relList.contains('noopener'),
+             'Opening the transcription page must preserve file selection');
+      const hint = makeSrt.parentElement.innerText;
+      assert(hint.includes(lang === 'zh' ? '本机' : 'locally') && hint.includes('32 MB') && hint.includes('256 MB'),
+             'Show file and download limits before leaving the editor');
+      assert(doc().documentElement.scrollWidth <= width, 'File picker overflows');
       const checker = doc();
       frame.src = home + '?lang=' + lang + '#library';
       await wait(() => doc() !== checker && ready(home, '#library') &&
