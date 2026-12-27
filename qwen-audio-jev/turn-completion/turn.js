@@ -8,6 +8,7 @@
     {label: 'B', seconds: 6.192, scores: [0.997322, 0.997534],
      peaks: [2,2,2,2,2,96,60,18,50,50,64,40,53,7,44,32,38,43,55,36,2,52,38,33,65,65,44,60,63,25,59,42,12,26,35,26,43,52,59,51,9,6,3,2,9,19,89,59,56,62,74,7,22,42,61,49,36,42,10,84,83,52,55,33,39,37,42,34,12,5,44,56,39,36,9,39,39,52,37,22,28,20,6,30,34,20,5,2,2,2,2,2,2,2,2,2]},
   ];
+  const replay = get('pipecat').querySelector('video');
   let choice = null;
 
   function updateText() {
@@ -71,6 +72,7 @@
         audio.pause();
         return;
       }
+      replay.pause();
       players.forEach(other => { if (other.audio !== audio) other.audio.pause(); });
       get('error').hidden = true;
       try {
@@ -85,6 +87,10 @@
       cursor.setAttribute('transform', 'translate(' + width * audio.currentTime / seconds + ')');
     });
     return {audio, pick, rating: row.querySelector('.rating')};
+  });
+
+  replay.addEventListener('play', () => {
+    players.forEach(({audio}) => audio.pause());
   });
 
   get('reset').addEventListener('click', () => {

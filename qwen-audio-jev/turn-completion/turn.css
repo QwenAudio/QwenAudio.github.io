@@ -15,3 +15,6 @@ th,td {padding:9px 0;text-align:right;border-bottom:1px solid var(--line)}
 th:first-child {text-align:left}
 details p {margin:10px 0}
 @media(max-width:420px){.links {gap:4px 15px}}
+#pipecat {scroll-margin-top:16px}
+#pipecat video {display:block;width:100%;height:auto;aspect-ratio:16/9;background:#10101e;border-radius:14px;margin-top:18px}
+#pipecat details {margin-bottom:0}
