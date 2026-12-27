@@ -4,9 +4,11 @@ body {min-height:100vh}
 .play path {stroke:currentColor;stroke-width:2.5}
 .play rect {fill:#eee9ff}
 .play line {stroke:#241b39;stroke-width:2}
-#share {min-height:44px;padding:0;color:var(--violet);text-decoration:underline;text-underline-offset:3px}
-#copy-link {width:100%;padding:8px}
-#status {color:#115e53}
+#result {scroll-margin-top:max(200px, 60vh)}
+#result .links {margin-top:4px}
+#share,#share-result {min-height:44px;padding:0;color:var(--violet);text-decoration:underline;text-underline-offset:3px}
+#copy-link,#result-link {width:100%;padding:8px}
+#status,#result-status {color:#115e53}
 #error {color:#8e260a}
 .note {margin-bottom:10px}
 details {margin:26px 0}
