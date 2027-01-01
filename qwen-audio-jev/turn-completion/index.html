@@ -38,11 +38,25 @@
     <noscript>Play the recordings · 试听录音 <a href="a.wav">A</a> / <a href="b.wav">B</a></noscript>
     <p id="error" role="alert" hidden data-zh="音频播放失败，请重试或下载下方的 WAV。">Playback failed. Try again or download the WAV files below.</p>
     <div class="answer" id="result" hidden>
-      <div>
+      <div class="comparison">
         <h2 id="outcome" tabindex="-1"></h2>
-        <p data-zh="百分比表示说话人已说完的概率。以 50% 为例，听完 A 应继续等，听完 B 可以接话。">The percentages show how likely Tiny thinks each speaker is to have finished. With a 50% threshold, it would wait after A and reply after B.</p>
+        <p id="instructions" data-zh="百分比是 Tiny 估计的说完概率。达到阈值就接话。调到 15%，谁会被打断？">Tiny estimates how likely each speaker is to have finished. A score at or above the threshold triggers a reply. At 15%, who gets interrupted?</p>
+        <div class="cutoff">
+          <div class="cutoff-head">
+            <label for="threshold" data-zh="接话阈值">Reply threshold</label>
+            <span id="percent" aria-hidden="true"></span>
+          </div>
+          <input type="range" id="threshold" min="0" max="100" value="50" aria-describedby="instructions">
+          <div class="presets" role="group" aria-label="Compare thresholds" data-aria-zh="对比阈值">
+            <button type="button" data-cut="15">15%</button>
+            <button type="button" data-cut="50">50%</button>
+            <button type="button" data-cut="100">100%</button>
+          </div>
+          <p id="effect" role="status"></p>
+        </div>
+        <a id="insight" href="https://www.funasr.com/en/blog/skydive-realtime-voice.html" data-href-zh="https://www.funasr.com/blog/skydive-realtime-voice.html" data-zh="Skydive 解读 · 还没说完，界面可以先做什么？">Skydive walkthrough · What can update while you speak?</a>
         <div class="links">
-          <button type="button" id="share-result" data-zh="复制模型结果链接">Copy link to Tiny’s results</button>
+          <button type="button" id="share-result" data-zh="复制本次阈值和结果链接">Copy link with this threshold</button>
           <span role="status" id="result-status"></span>
           <input id="result-link" readonly hidden aria-label="Model results link" data-aria-zh="模型结果链接">
         </div>
