@@ -189,7 +189,23 @@ PROBE = """<!doctype html><meta charset="utf-8">
         doc().querySelectorAll('.rating:not([hidden])').length === 2, 'Missing shared predictions');
       assert(doc().querySelector('#outcome').textContent ===
         (otherLang === 'zh' ? 'Jev-Tiny 的判断' : 'Jev-Tiny’s decision'), 'Shared link exposed a personal answer');
+      const threshold = doc().querySelector('#threshold');
+      const decisions = () => [...doc().querySelectorAll('.rating .decision')].map(e => e.textContent).join(',');
+      const reply = otherLang === 'zh' ? '接话' : 'Reply';
+      const hold = otherLang === 'zh' ? '继续听' : 'Wait';
+      assert(threshold.value === '50' && decisions() === [hold, reply].join(), 'Wrong default threshold');
+      doc().querySelector('[data-cut="15"]').click();
+      assert(decisions() === [reply, reply].join(), 'Low threshold must interrupt A');
+      assert(new URL(doc().location.href).searchParams.get('threshold') === '0.15', 'Missing shared threshold');
+      const beforeShare = doc();
+      frame.contentWindow.location.reload();
+      await wait(() => doc() !== beforeShare && doc().querySelector('#threshold')?.value === '15' &&
+        decisions() === [reply, reply].join(), 'Shared threshold did not replay');
+      doc().querySelector('[data-cut="100"]').click();
+      assert(decisions() === [hold, hold].join(), 'High threshold should miss B');
       doc().querySelector('#reset').click();
+      assert(!doc().location.search.includes('threshold') && doc().querySelector('#threshold').value === '50',
+             'Reset must clear the shared threshold');
       assert(!doc().location.hash && doc().querySelectorAll('.pick:not([hidden])').length === 2,
              'Reset should restore the listening exercise');
       await openHome('?lang=' + lang);

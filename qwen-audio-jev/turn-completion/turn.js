@@ -9,22 +9,63 @@
      peaks: [2,2,2,2,2,96,60,18,50,50,64,40,53,7,44,32,38,43,55,36,2,52,38,33,65,65,44,60,63,25,59,42,12,26,35,26,43,52,59,51,9,6,3,2,9,19,89,59,56,62,74,7,22,42,61,49,36,42,10,84,83,52,55,33,39,37,42,34,12,5,44,56,39,36,9,39,39,52,37,22,28,20,6,30,34,20,5,2,2,2,2,2,2,2,2,2]},
   ];
   const replay = get('pipecat').querySelector('video');
+  const threshold = get('threshold');
+  const defaultPercent = Number(threshold.defaultValue);
   let choice = null;
+
+  function readPercent() {
+    const value = new URL(location.href).searchParams.get('threshold');
+    if (!/^(0(?:[.]\d{1,2})?|1(?:[.]0{1,2})?)$/.test(value)) return defaultPercent;
+    return Math.round(Number(value) * 100);
+  }
+
+  // Keep default and blind listening links unchanged.
+  function setThresholdParam(url) {
+    const percent = threshold.valueAsNumber;
+    if (url.hash === '#result' && percent !== defaultPercent) {
+      url.searchParams.set('threshold', String(percent / 100));
+    } else {
+      url.searchParams.delete('threshold');
+    }
+  }
+
+  function updateDecisions() {
+    const percent = threshold.valueAsNumber;
+    const replies = clips.map(clip => clip.scores[1] >= percent / 100);
+    get('percent').textContent = percent + '%';
+    threshold.setAttribute('aria-valuetext', percent + '%');
+    for (const button of document.querySelectorAll('[data-cut]')) {
+      button.setAttribute('aria-pressed', button.dataset.cut === threshold.value);
+    }
+    players.forEach(({rating}, i) => {
+      rating.querySelector('.decision').textContent = replies[i] ? text('接话', 'Reply') : text('继续听', 'Wait');
+    });
+    // A is unfinished and B is finished in the source labels.
+    let effect;
+    if (replies[0]) {
+      effect = text('两段都会触发接话。A 还没说完，会被打断。', 'Both trigger a reply. You would interrupt A mid-thought.');
+    } else if (!replies[1]) {
+      effect = text('两段都不会触发接话。B 已说完，却等不到回应。', 'Neither clip triggers a reply, even though B has finished speaking.');
+    } else {
+      effect = text('A 继续听，B 接话。两次判断都符合录音标注。', 'Wait for A and reply to B. Both decisions match the clip labels.');
+    }
+    if (get('effect').textContent !== effect) get('effect').textContent = effect;
+    get('result-status').textContent = '';
+    get('result-link').hidden = true;
+    if (!choice) {
+      get('outcome').textContent = text('Jev-Tiny 的判断', 'Jev-Tiny’s decision');
+    } else {
+      get('outcome').textContent = text('你选了 ' + choice, 'You picked ' + choice);
+    }
+  }
 
   function updateText() {
     document.title = text('该接话，还是继续听？', 'Reply or wait?') + ' · Qwen-Audio-Jev';
     get('status').textContent = get('result-status').textContent = '';
     get('copy-link').hidden = get('result-link').hidden = true;
     get('prompt').hidden = !get('result').hidden;
-    if (choice) {
-      get('reset').textContent = text('重新选择', 'Try again');
-      get('outcome').textContent = choice === 'B'
-        ? text('你和 Tiny 都选了 B', 'You and Tiny both picked B')
-        : text('你选了 A，Tiny 选了 B', 'You picked A. Tiny picked B.');
-    } else {
-      get('outcome').textContent = text('Jev-Tiny 的判断', 'Jev-Tiny’s decision');
-      get('reset').textContent = text('自己选一次', 'Pick a speaker');
-    }
+    get('reset').textContent = choice ? text('重新选择', 'Try again') : text('自己选一次', 'Pick a speaker');
+    if (!get('result').hidden) updateDecisions();
   }
 
   // Only share the public predictions. The listener's choice stays in memory.
@@ -33,11 +74,13 @@
     const url = new URL(location.href);
     url.searchParams.set('lang', text('zh', 'en'));
     url.hash = hash;
+    setThresholdParam(url);
     history.replaceState(history.state, '', url);
   }
 
   function reveal(label) {
     choice = label;
+    threshold.value = label ? defaultPercent : readPercent();
     players.forEach(({pick, rating}) => {
       pick.hidden = true;
       rating.hidden = false;
@@ -72,7 +115,7 @@
       <button type="button" class="pick">${words('选 ' + label, 'Pick ' + label)}</button>
       <div class="rating" hidden>
         <strong class="score">${(scores[1] * 100).toFixed(1)}%</strong><br>
-        ${scores[1] >= 0.5 ? words('接话', 'Reply') : words('继续听', 'Wait')}
+        <span class="decision"></span>
       </div>`;
     get('clips').append(row);
     get('scores').insertAdjacentHTML('beforeend', `
@@ -112,6 +155,7 @@
 
   function reset() {
     choice = null;
+    threshold.value = defaultPercent;
     get('result').hidden = true;
     players.forEach(({audio, pick, rating}) => {
       audio.pause();
@@ -121,6 +165,16 @@
     });
     updateText();
   }
+
+  threshold.addEventListener('input', updateDecisions);
+  threshold.addEventListener('change', () => updateAddress('#result'));
+  document.querySelectorAll('[data-cut]').forEach(button => {
+    button.addEventListener('click', () => {
+      threshold.value = button.dataset.cut;
+      updateDecisions();
+      updateAddress('#result');
+    });
+  });
 
   get('reset').addEventListener('click', () => {
     reset();
@@ -132,6 +186,7 @@
     const url = new URL(document.querySelector('link[rel=canonical]').href);
     url.searchParams.set('lang', text('zh', 'en'));
     url.hash = hash;
+    setThresholdParam(url);
     try {
       await navigator.clipboard.writeText(url.href);
       field.hidden = true;

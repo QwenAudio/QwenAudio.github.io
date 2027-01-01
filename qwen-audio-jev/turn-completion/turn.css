@@ -20,3 +20,19 @@ details p {margin:10px 0}
 #pipecat {scroll-margin-top:16px}
 #pipecat video {display:block;width:100%;height:auto;aspect-ratio:16/9;background:#10101e;border-radius:14px;margin-top:18px}
 #pipecat details {margin-bottom:0}
+
+#result {align-items:flex-start}
+.comparison {width:100%; min-width:0}
+.cutoff {margin:16px 0; padding:16px 18px; background:#f6f4fc; border-radius:16px}
+.cutoff-head,.presets {display:flex; align-items:center; gap:8px}
+.cutoff-head {justify-content:space-between; font-weight:700}
+#percent {font:700 1.1rem var(--mono); color:var(--violet)}
+#threshold {display:block; margin:0; height:40px; width:100%; cursor:pointer; accent-color:var(--violet)}
+.presets button {min-height:40px; padding:5px 16px; border-radius:11px; font:600 .92rem var(--mono); background:white; border:1px solid var(--line)}
+.presets button[aria-pressed=true] {color:white; border-color:var(--violet); background:var(--violet)}
+#effect {margin-top:10px}
+#insight {display:inline-block; color:var(--violet)}
+@media(max-width:520px){
+  .cutoff {padding:12px}
+  .presets button {flex:1; padding:4px; min-height:44px}
+}
